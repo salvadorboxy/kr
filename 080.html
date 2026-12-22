@@ -4029,19 +4029,33 @@
       if (cntEl) cntEl.textContent = liveAttendees.length;
       const headerCntEl = document.getElementById('header-att-count');
       if (headerCntEl) headerCntEl.textContent = liveAttendees.length;
-      chipsWrap.innerHTML = liveAttendees.length ? liveAttendees.map(a => {
-        const isListener = isListenerZoneMember(a && a.name);
-        const isFixed = a.type === '고정멤버' || LIVE_FIXED_SET.has(a.name);
+      const speakerAttendees = liveAttendees.filter(a => !isListenerZoneMember(a && a.name));
+      const regularSpeakerAtt = speakerAttendees.filter(a => a.type === '고정멤버' || LIVE_FIXED_SET.has(a.name));
+      const risingSpeakerAtt = speakerAttendees.filter(a => !(a.type === '고정멤버' || LIVE_FIXED_SET.has(a.name)));
+      const renderSpeakerChip = (a, isRising) => {
         var safeAttr = a.name.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
         var safeText = a.name.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-        const badgeBg = isListener ? '#f1f5f9' : (isFixed ? '#eef2ff' : '#fef3c7');
-        const badgeColor = isListener ? '#334155' : (isFixed ? '#3730a3' : '#92400e');
-        const badgeBorder = isListener ? '#cbd5e1' : (isFixed ? '#c7d2fe' : '#fde68a');
-        const roleLabel = isListener ? '리스너/Listener' : (isFixed ? '스피커·고정/Reg' : '스피커·신규/Guest');
+        const badgeBg = isRising ? '#fef3c7' : '#eef2ff';
+        const badgeColor = isRising ? '#92400e' : '#3730a3';
+        const badgeBorder = isRising ? '#fde68a' : '#c7d2fe';
+        const roleLabel = isRising ? '✨ 라이징 스타 · Rising Star' : '🎤 레귤러 · Regular';
         return '<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:' + badgeBg + ';color:' + badgeColor + ';border:1px solid ' + badgeBorder + ';">' +
-          safeText + ' <span style="font-size:10px;opacity:0.8;">(' + roleLabel + ')</span>' +
+          safeText + ' <span style="font-size:10px;opacity:0.85;">(' + roleLabel + ')</span>' +
           '<button type="button" data-remove-name="' + safeAttr + '" onclick="removeLiveMemberBtn(this)" style="border:none;background:none;color:#e11d48;font-weight:800;cursor:pointer;padding:0 2px;' + (lockInfo.locked ? 'opacity:0.4;' : '') + '">✕</button></span>';
-      }).join('') : '<span style="font-size:12px;color:#94a3b8;">아직 출석 등록된 인원이 없습니다. (No attendees yet.)</span>';
+      };
+      if (!speakerAttendees.length) {
+        chipsWrap.innerHTML = '<span style="font-size:12px;color:#94a3b8;">아직 스피커 출석 등록된 인원이 없습니다. (No speaker attendees yet.)</span>';
+      } else {
+        chipsWrap.innerHTML =
+          '<div style="width:100%;display:flex;flex-direction:column;gap:6px;">' +
+            '<div><div style="font-size:11px;font-weight:800;color:#1e40af;margin-bottom:4px;">🎤 레귤러 멤버 (Regular · ' + regularSpeakerAtt.length + '명)</div><div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+              (regularSpeakerAtt.length ? regularSpeakerAtt.map(a => renderSpeakerChip(a, false)).join('') : '<span style="font-size:11px;color:#94a3b8;">없음</span>') +
+            '</div></div>' +
+            '<div><div style="font-size:11px;font-weight:800;color:#b45309;margin-bottom:4px;">✨ 라이징 스타 (Rising Star · 1회+ 참석 ' + risingSpeakerAtt.length + '명)</div><div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+              (risingSpeakerAtt.length ? risingSpeakerAtt.map(a => renderSpeakerChip(a, true)).join('') : '<span style="font-size:11px;color:#94a3b8;">없음</span>') +
+            '</div></div>' +
+          '</div>';
+      }
       renderAllPresenterSelects();
       renderAdminGuestPromoteSelect();
       renderAdminForceAttendanceUI();
@@ -4177,60 +4191,87 @@
         if (m && m.name) metaMap[m.name.toLowerCase()] = m;
       });
 
-      const countMap = {};
+      const speakerCountMap = {};
+      const listenerCountMap = {};
+      const hasListenerHistorySet = new Set();
+      const hasSpeakerHistorySet = new Set();
+
+      const isSessionListenerRecord = (s, nm) => {
+        const lang = String(LIVE_SONG_LANG || 'KR').toUpperCase();
+        const noNum = parseInt(String((s && s.songNo) || '0').replace(/D/g, ''), 10) || 0;
+        const low = String(nm || '').trim().toLowerCase();
+        return lang === 'KR' && noNum === 75 && KR_075_LISTENER_ZONE_NAMES.has(low);
+      };
+
       LIVE_MEMBERS_META.forEach(m => {
         if (m && m.name && m.name.trim().toLowerCase() !== LIVE_HOST_LOWER) {
-          countMap[m.name] = 0;
+          const nm = m.name.trim();
+          if (isListenerZoneMember(nm)) {
+            listenerCountMap[nm] = 0;
+          } else {
+            speakerCountMap[nm] = 0;
+          }
         }
       });
 
       filtered.forEach(s => {
         (s.attendees || []).forEach(att => {
           const nm = String(att || '').trim();
-          if (nm && nm.toLowerCase() !== LIVE_HOST_LOWER) {
-            countMap[nm] = (countMap[nm] || 0) + 1;
+          if (!nm || nm.toLowerCase() === LIVE_HOST_LOWER) return;
+          if (isSessionListenerRecord(s, nm)) {
+            listenerCountMap[nm] = (listenerCountMap[nm] || 0) + 1;
+            hasListenerHistorySet.add(nm.toLowerCase());
+          } else {
+            speakerCountMap[nm] = (speakerCountMap[nm] || 0) + 1;
+            hasSpeakerHistorySet.add(nm.toLowerCase());
           }
         });
       });
 
-      const list = Object.keys(countMap).map(name => {
-        const count = countMap[name];
-        const rate = totalSessions > 0 ? Math.round((count / totalSessions) * 1000) / 10 : 0;
-        const meta = metaMap[name.toLowerCase()] || {};
-        const effDate = getEffectiveMemberFirstDateInHtml(name);
-        const sortJoinDate = effDate !== '-' ? effDate : (meta.firstDate || '9999-12-31');
-        const zone = isListenerZoneMember(name) ? 'listener' : 'speaker';
-        return {
-          name,
-          zone,
-          icon: meta.icon || '',
-          firstDate: effDate,
-          sortJoinDate,
-          count,
-          totalSessions,
-          rate
-        };
-      });
-
-      list.sort((a, b) => {
-        if (Math.abs(b.rate - a.rate) > 1e-6) return b.rate - a.rate;
-        if (a.sortJoinDate !== b.sortJoinDate) return a.sortJoinDate.localeCompare(b.sortJoinDate);
-        return a.name.localeCompare(b.name, 'ko');
-      });
-
-      let currentRank = 1;
-      for (let i = 0; i < list.length; i++) {
-        if (i > 0 && Math.abs(list[i].rate - list[i - 1].rate) > 1e-6) {
-          currentRank = i + 1;
+      const buildRankedList = (countObj, zoneName) => {
+        const arr = Object.keys(countObj).map(name => {
+          const count = countObj[name];
+          const rate = totalSessions > 0 ? Math.round((count / totalSessions) * 1000) / 10 : 0;
+          const meta = metaMap[name.toLowerCase()] || {};
+          const effDate = getEffectiveMemberFirstDateInHtml(name);
+          const sortJoinDate = effDate !== '-' ? effDate : (meta.firstDate || '9999-12-31');
+          const transitionedFromListener = zoneName === 'speaker' && hasListenerHistorySet.has(name.toLowerCase());
+          return {
+            name,
+            zone: zoneName,
+            transitionedFromListener,
+            icon: meta.icon || '',
+            firstDate: effDate,
+            sortJoinDate,
+            count,
+            totalSessions,
+            rate
+          };
+        });
+        arr.sort((a, b) => {
+          if (Math.abs(b.rate - a.rate) > 1e-6) return b.rate - a.rate;
+          if (a.sortJoinDate !== b.sortJoinDate) return a.sortJoinDate.localeCompare(b.sortJoinDate);
+          return a.name.localeCompare(b.name, 'ko');
+        });
+        let currentRank = 1;
+        for (let i = 0; i < arr.length; i++) {
+          if (i > 0 && Math.abs(arr[i].rate - arr[i - 1].rate) > 1e-6) {
+            currentRank = i + 1;
+          }
+          arr[i].rank = currentRank;
         }
-        list[i].rank = currentRank;
-      }
-      for (let i = 0; i < list.length; i++) {
-        const tieCount = list.filter(x => x.rank === list[i].rank).length;
-        list[i].rankLabel = tieCount > 1 ? ('공동 ' + list[i].rank + '위') : (list[i].rank + '위');
-      }
+        for (let i = 0; i < arr.length; i++) {
+          const tieCount = arr.filter(x => x.rank === arr[i].rank).length;
+          arr[i].rankLabel = tieCount > 1 ? ('공동 ' + arr[i].rank + '위') : (arr[i].rank + '위');
+        }
+        return arr;
+      };
 
-      return { totalSessions, list, refDate };
+      const speakerList = buildRankedList(speakerCountMap, 'speaker');
+      const listenerList = buildRankedList(listenerCountMap, 'listener');
+      const list = speakerList.concat(listenerList);
+
+      return { totalSessions, list, speakerList, listenerList, refDate };
     }
 
     function changeFooterRankPeriod(period) {
@@ -4246,9 +4287,7 @@
     function renderLiveAttendanceRankSection() {
       const container = document.getElementById('live-attendance-rank-section');
       if (!container) return;
-      const { totalSessions, list, refDate } = computeLiveAttendanceRank();
-      const speakerList = list.filter(m => m.zone !== 'listener');
-      const listenerList = list.filter(m => m.zone === 'listener');
+      const { totalSessions, list, speakerList, listenerList, refDate } = computeLiveAttendanceRank();
       const top3 = speakerList.slice(0, 3);
       const restRanks = speakerList.slice(3);
 
@@ -4329,7 +4368,7 @@
                   '<td style="padding:6px;width:74px;font-weight:700;text-align:center;">' + escLiveHtml(m.rankLabel) + '</td>' +
                   '<td style="padding:6px;display:flex;align-items:center;gap:8px;">' +
                     renderAvatar(m, 26) +
-                    '<strong>' + escLiveHtml(m.name) + '</strong>' +
+                    '<strong>' + escLiveHtml(m.name) + '</strong>' + (m.transitionedFromListener ? ' <span style="font-size:10px;padding:1px 6px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:800;">스피커 전환</span>' : '') +
                     '<span style="color:#64748b;font-size:11px;">(가입 ' + escLiveHtml(m.firstDate) + ')</span>' +
                   '</td>' +
                   '<td style="padding:6px;text-align:right;">' + m.count + '/' + m.totalSessions + '회 (<strong>' + m.rate + '%</strong>)</td>' +

@@ -1080,12 +1080,27 @@
             <span style="white-space:nowrap;">👥 참석인원(Attendees): <span id="header-att-count">0</span>명</span>
           </div>
           
-            <div style="margin-top:8px;">
+            <div style="margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
               <a href="https://youtu.be/ayREauImhZg?si=wuigxkQeKGloYaCb" target="_blank" class="sheet-pill-badge" style="display:inline-block; background:#dc2626; color:#ffffff; text-decoration:none; font-size:12px; font-weight:700; padding:5px 14px; border-radius:999px;">
                 ▶ YouTube에서 노래 듣기 (Listen on YouTube)
               </a>
+              <button type="button" onclick="toggleOverseasYtBypass('main')" class="no-print" style="display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:#0f172a;color:#ffffff;border:none;font-weight:700;font-size:12px;cursor:pointer;">
+                🌐 해외 재생/우회 (Overseas Bypass)
+              </button>
             </div>
           
+          
+          <div id="yt-overseas-bypass-panel" class="no-print" style="display:none;width:100%;margin-top:8px;padding:10px 12px;border-radius:12px;background:#0f172a;color:#f8fafc;border:1px solid #334155;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <span id="yt-bypass-title" style="font-size:12.5px;font-weight:800;color:#fde047;">🌐 해외 시청 우회 플레이어 (Overseas Bypass Player)</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <a id="yt-bypass-search-link" href="#" target="_blank" rel="noopener" style="padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:11px;font-weight:700;">🔍 제목 검색 (Search Title)</a>
+                <button type="button" onclick="toggleOverseasYtBypass()" style="padding:4px 10px;border-radius:6px;background:#334155;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;">✕ 닫기 (Close)</button>
+              </div>
+            </div>
+            <div id="yt-bypass-frame-wrap" style="position:relative;width:100%;padding-top:56.25%;background:#020617;border-radius:8px;overflow:hidden;"></div>
+            <div style="margin-top:6px;font-size:11px;color:#cbd5e1;">※ 지역 제한·차단 시 nocookie 임베드 및 제목 검색을 이용하거나 VPN/브라우저 번역을 켜 주세요.</div>
+          </div>
         </div>
 
         
@@ -1110,6 +1125,14 @@
 
           <!-- Admin Edit Panel (Party Status + Study Date + Fixed Member Management, synced with Google Sheets) -->
           <div id="live-admin-edit-panel" style="display:none; background:#f8fafc; border:1px solid #94a3b8; border-radius:10px; padding:10px 12px; margin-bottom:10px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:8px; padding-bottom:8px; border-bottom:1px dashed #fde68a;">
+            <span style="font-size:11.5px; font-weight:800; color:#92400e;">✨ 라이징 스타 기준횟수:</span>
+            <input type="number" id="admin-rising-threshold-input" min="1" max="50" value="2"
+              style="width:64px; padding:4px 6px; border-radius:6px; border:1px solid #f59e0b; font-size:12px; font-weight:800; text-align:center; background:#ffffff;" />
+            <span style="font-size:11px; color:#78350f; font-weight:700;">회 이상 출석 시 선택메뉴 노출</span>
+            <button type="button" onclick="saveAdminRisingStarThreshold()"
+              style="padding:4px 10px; border-radius:6px; border:none; background:#d97706; color:#fff; font-size:11.5px; font-weight:800; cursor:pointer;">저장</button>
+          </div>
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:7px;">
               <div style="font-size:0.84em; font-weight:800; color:#0f172a;">
                 🔐 관리자 설정 편집 (Admin Settings · Google Sheet 연동)
@@ -1269,6 +1292,16 @@
               </div>
             </div>
 
+            <div id="live-rising-star-zone" style="display:none; background:#fffbeb; border:1px solid #fcd34d; border-left:4px solid #d97706; border-radius:8px; padding:8px 10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:5px;">
+                <span style="font-size:0.84em; font-weight:800; color:#92400e;">
+                  ✨ 라이징 스타 선택 (Rising Star · <span id="live-rising-threshold-label">2</span>회+ 출석)
+                </span>
+                <span style="font-size:10.5px; color:#b45309; font-weight:700;">탭하여 출석 체크/취소</span>
+              </div>
+              <div id="live-rising-star-chips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+            </div>
+
             <div style="background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #475569; border-radius:8px; padding:8px 10px;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:5px;">
                 <span style="font-size:0.84em; font-weight:800; color:#1e293b;">
@@ -1372,7 +1405,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="1" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="1" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="1"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="1" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="1" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="1" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="1" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="1" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1408,7 +1455,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="2" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="2" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="2"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="2" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="2" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="2" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="2" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="2" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1444,7 +1505,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="3" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="3" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="3"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="3" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="3" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="3" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="3" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="3" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1480,7 +1555,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="4" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="4" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="4"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="4" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="4" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="4" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="4" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="4" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1516,7 +1605,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="5" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="5" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="5"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="5" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="5" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="5" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="5" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="5" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1552,7 +1655,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="6" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="6" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="6"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="6" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="6" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="6" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="6" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="6" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1588,7 +1705,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="7" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="7" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="7"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="7" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="7" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="7" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="7" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="7" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1619,7 +1750,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="8" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="8" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="8"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="8" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="8" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="8" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="8" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="8" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1655,7 +1800,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="9" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="9" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="9"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="9" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="9" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="9" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="9" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="9" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1691,7 +1850,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="10" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="10" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="10"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="10" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="10" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="10" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="10" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="10" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1722,7 +1895,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="11" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="11" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="11"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="11" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="11" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="11" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="11" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="11" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1753,7 +1940,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="12" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="12" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="12"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="12" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="12" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="12" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="12" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="12" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1789,7 +1990,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="13" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="13" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="13"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="13" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="13" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="13" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="13" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="13" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1825,7 +2040,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="14" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="14" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="14"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="14" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="14" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="14" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="14" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="14" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1856,7 +2085,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="15" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="15" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="15"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="15" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="15" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="15" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="15" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="15" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1887,7 +2130,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="16" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="16" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="16"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="16" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="16" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="16" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="16" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="16" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -1918,7 +2175,21 @@
                   </button>
                   <span class="presenter-status-badge" data-line-no="17" style="font-size:11px; font-weight:700; color:#059669;"></span>
                 </div>
+                <div class="lyric-practice-bar no-print" data-line-no="17" style="margin-top:5px; padding:5px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 연습 단어·표현 (Practice Words &amp; Expressions):</span>
+                  <input type="text" class="lyric-practice-input" data-line-no="17"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveLyricPracticeNoteBtn(this);}"
+                    placeholder="Salvador·스피커 연습할 단어/표현 입력"
+                    style="flex:1; min-width:150px; padding:4px 8px; border-radius:6px; border:1px solid #facc15; background:#ffffff; color:#0f172a; font-size:12px;" />
+                  <button type="button" data-line-no="17" onclick="saveLyricPracticeNoteBtn(this)"
+                    style="padding:3px 9px; border-radius:6px; border:none; background:#ca8a04; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">저장</button>
+                  <button type="button" data-line-no="17" onclick="clearLyricPracticeNoteBtn(this)"
+                    style="padding:3px 7px; border-radius:6px; border:1px solid #fde047; background:#ffffff; color:#854d0e; font-size:11px; font-weight:700; cursor:pointer;"
+                    title="연습 메모 삭제">✕</button>
+                  <span class="lyric-practice-saved-badge" data-line-no="17" style="font-size:10.5px; font-weight:700; color:#15803d;"></span>
+                </div>
                 <div class="presenter-print-only" data-line-no="17" style="display:none; margin-top:4px; font-size:11.5px; font-weight:700; color:#1e40af;"></div>
+                <div class="practice-print-only" data-line-no="17" style="display:none; margin-top:2px; font-size:11px; font-weight:700; color:#854d0e;"></div>
               
                       </td>
                     </tr>
@@ -2290,16 +2561,16 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
         </div>
 
         <div class="att-rule-box" data-pdf-keep-with-next="true" style="font-size:11.5px; font-weight:700; color:#4338ca; background:#eef2ff; border:1px solid #c7d2fe; border-radius:8px; padding:6px 10px; margin-bottom:10px;">
-          📌 [인도네시아어 (Indonesian)] 출석률 랭킹은 1번째 노래(No.001)부터 별도 집계됩니다 · 출석 미입력(0명) 곡 제외. (ID ranking from Song #001)
+          📌 [한국어 (Korean)] 출석률 랭킹은 73번째 노래(No.073)부터 별도 집계됩니다 · 출석 미입력(0명) 곡 제외. (KR ranking from Song #073)
         </div>
         <div class="print-block att-podium-grid" data-pdf-atomic="att-podium" style="display:grid; grid-template-columns:repeat(1, 1fr); gap:10px; margin-bottom:10px; break-inside:avoid; page-break-inside:avoid;">
           
               <div style="display:flex; align-items:center; gap:10px; padding:10px; border-radius:10px; background:#fffbeb; border:1px solid #fcd34d;">
-                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEoUlEQVR4AeyZW4jUVhjH/yeZzOzsusLaC9aullqsUESKbaG7fWgrLVJoqyKCN3xQ0DfBFx/0QXxQ0SffvKOgqKAoCiqCCiKKCLoqIl5RvKAieN3Zy0xmjucsZnEmWeLGZL4kfsMcknxnzvmS348vySRGYRskNzoGBvhDSoAFkOIHWAALICZAnJ4rgAUQEyBOzxXAAogJEKfnCmABBARilJIrgFgGC2ABxASI03MFsABiAsTpuQJYADEB4vRcASyAmABxeq6AT0cA8ZHGND1XALEYFsACiAkQp+cKYAHEBIjTcwWwAGICxOm5AlgAMQHi9FwBEQvwm54F+BGKuJ8FRAzYb3oW4Eco4v5YCsi2b0TD5Mv+7f8O5CbuhzVhJcyvJkaMKprpYylANH8Ho2W8fxv2I8xRU2GNX4rcpOPIz3qO3J/7YA7/IxpaEcwaSwHBjlNAZFtgfjMNub+PIvf7boim1mBT1XFUigS8R81sgPntDDRMOgnz63/e64jfajoFvOMsho5Btn1TrCUkSkD53l4UT8/tb6Urq1B5dg6wu94hdy/0acj6aTXE0O/dnTGIJEqALL2GfWdHfytdXIaew23oPjAW5bt7gHKPJ1KjZRysHxZ59lEHEyVgIFiy8BC9p2ai1LEcsvgKQM1HmDBb/4Xxxa81HfSbBv0uhLcHpatrUX5wEJBl16SicQTMUVNccepAqgRomPb19dAVodermmHB/LK9KhSHjdQJ0Bdl3bzgiqaRMD7/xauLLJY6AZpk5eU1dUHu1avVTf1RM9StaXWQdiuVAuSb2+oy4L4jEmYWorGVlnhN9nQK6H4C2J01h6o21d0QrCFqJT7fVAqID17/PWEB/owi/QULiBSv/+SpFCDyw4GMx7leSqBi+1Op4y+M8HLFZyZ9p6PveGr3SFaKkJ13a8Ok26kUYKg3ZVDvBFxk1XOiSuc9V5gykDoB+rGz+GyCYipUq/7Kwn1Unp6uDhJvpU6ANXYhjObRbqyygsrzDnecOJIqAfr1o34VCfXgrZar7HmmnpQerg2Tb6dGQGbMfGR/26IeNYzwgCrVqecUyo+OevTRhhItQDS1whq3BA3/XUC2bcMA8AH9eNq+sZGW9ADZEyUgM3oW8rNf97XGOQXkp9+H9fMaGPqia2Q8D1EWX0K/Oy4/PunZTx1MlACYeQirua8h06jYue90VLD/K0tvYF9bB/vGhv5Y3FaSJWAQ9PRpp3R+MUqXVgxiVP1/mjoBsvgC9q1t6DnSppZbIyf6sQkSLkA927ELfRfZ8oNDKJ5dgO5dw1A8M68v9rFw6jE+lgJ6j/2Fru3iA5qBrp1D0L13JHpPTIZ9c3M9mIWaI5YCQj3CmE/GAogFsQAWQEyAOD1XAAsgJkCcniuABRATIE6fzAoghhZmehYQJs0Ac7GAANDCHMICwqQZYC4WEABamENYQJg0A8zFAgJAC3MICwiTZoC5WEAAaGEOYQFh0gwwFwsIAC3MIYMQEGZansshwAIcEkRLFkAE3knLAhwSREsWQATeScsCHBJESxZABN5JywIcEkRLFkAE3knLAhwSREsW4AM+6u63AAAA//+r/KKMAAAABklEQVQDAN2l6/C92E2aAAAAAElFTkSuQmCC" style="width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid #ffffff;" />
+                <img src="data:image/png;base64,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" style="width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid #ffffff;" />
                 <div>
                   <div style="font-size:11px; font-weight:800; color:#3b5bdb;">🥇 공동 1위</div>
-                  <div style="font-size:14px; font-weight:800; color:#0f172a;">Dee</div>
-                  <div style="font-size:11px; color:#475569;">출석 (Attended) 2/2 (<strong>100%</strong>) · 가입 (Joined) -</div>
+                  <div style="font-size:14px; font-weight:800; color:#0f172a;">Sharon</div>
+                  <div style="font-size:11px; color:#475569;">출석 (Attended) 2/2 (<strong>100%</strong>) · 가입 (Joined) 2025-02-09</div>
                 </div>
               </div>
             
@@ -2308,7 +2579,7 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
                 <div>
                   <div style="font-size:11px; font-weight:800; color:#3b5bdb;">🥇 공동 1위</div>
                   <div style="font-size:14px; font-weight:800; color:#0f172a;">Dinda</div>
-                  <div style="font-size:11px; color:#475569;">출석 (Attended) 2/2 (<strong>100%</strong>) · 가입 (Joined) -</div>
+                  <div style="font-size:11px; color:#475569;">출석 (Attended) 2/2 (<strong>100%</strong>) · 가입 (Joined) 2025-08-31</div>
                 </div>
               </div>
             
@@ -2316,8 +2587,8 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
                 <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAGRUlEQVR4Aeyae0xWZRzHv4IChoF4z9vUFopammGmUHk3i5m2ZurMOdtqa81s0y62av7RpvVP/lN2ccsutkqNGkwICYQXkOKehFSiEhAXEWEw7tDzO9tLr/AeXl7p8HuO/RjP3vOe5/I7z/fz/s55fr/n+Iw+crJbCp8GPpA/VgUEAKv8gAAQAMwKMJsXDxAAzAowmxcPEADMCjCbFw8QAAwKaGRSPIAZhgAQAMwKMJsXDxAAzAowmxcPEADMCjCbFw8QAMwKMJsXD/j/AGCeqabmxQOYwQgAAcCsALN58QABwKwAs3nxAAHArACzefEAAcCsALN58QCLAXgaXgB4UsjiegFgscCehrc1gLXTJ+Gp0OnYMGsKRo0Y7mmuWtbbCkDUzMk4+VgESnZG4dpzT+Dr9ctwZEU4jq1ZgtJdG1CmSuqTq7BnYahtgNgCQPjEMUjYuByfKqFXTp2IEH8/DOv1e6bvgcoL5o8NxltL5iNn6zoDRK9m2n3VHsD2OTNwfN1SEATfYSTzwDQcP9IfbyoQCZuWG30H1mvoW2kNYPW0iXgtPAwk5s1IQ7jCJ4zB+8vvw9I7xt3MEJb30RYAPVT3L56LyYEjByVCZ3c3sqvrkPH31UGNY1VnbQHsDJuJOSFBbudd09yKg1lFmPfFaYR8eMooj8ek4sviK6htaevp062OUitqsM+Rp470/NcWwL0TQjByuG8f1SqbWvB8UhYOZRehoqm5pz6lvAYvJGdj4fE4fFJYgpaOTvxWW49X0wrQ2N7R0063A20BTB3l/tZTfL0BZ/6qMtWRxN6nfvHb4jOwJzUXxXUNpm11qNAWQLDfiEHpk1RWjayqa4MaYyg6awugvq3d7fxnjw4CrY7cVtrwpLYAyhr/vb+76jopMABHVi62RZDlet1mx9oCSFfLxiaTh+fYAD8jyCrY9gj2Lppjm7SDOwjaAjiqVjKZVbXodnfV6hwFWdNuvw2vq1ihcPt6Ix8UOXm8qrHXv7YASMbDeb+jpL6RDvstQeqBTRnR6KhInNu82rg9USDXbydNKrUGQGv7PSm5uKCWkmae4Koj5Ypmq+CNckApKiv6tMojudbreKw1ABLMoSLZNd8l4+PzF9FgsjKidq6Fbk8zgwLxTsQCHFLFtU63Y+0BkGAUXL2Slo+10Wfx+YXLN6QbqN6sBKhIekfYDLxx/zyzJuznbQHAqRJFtbvP5hjphgOZ53Gpocn0Ie3sE+DrC7oV0WaO85xOn/8hgKGbFnnEe+oBveireOz48RzS1JK1ravL9ALGqb2BjWrb0rQBY4UtAbjqFXOpAlE/pGBbXAZ+Vck3dw9reiaEjQl27abNse0BOJVMVAm6LafTUXD1uvPUDZ8h/iPw0BT94oRbBgCpTelpyv93dLnzA2qhX9EaAK3pTzwagV1zZw1YuVa1D9Dl8dE84OEsb6gtAIpkD0bcg5VqX/jtZXfj8MOLPOZ8qA+lI/x8+k6rrrUdFNhZrqiXBvpeqZcDWNX83ciFeFDldugBSkvJHSqqpVdNDjww3+0+Me0df7Ai3O0bEHRDyqnWc29ASwAUOG28cwooteAKmN6O2L0gFPkqC0oJOIdKN1DJ3brOeA+I1vq9+1B/2kP+vqScDrUrWgJYMG40/FUAZabWcJ9hhhfMGxsMKjNU2sHf1/1U2lV88O0fpf1uY5rZGYrz7q96KCz3Y2NnQqaRcmjp7OynlecqeiUl+mK58QaF59Y8LbQEQJHuiyrl8LIjf8CZ0N7y0RgfqQTesz/9YulbEb3tevtdSwDOSVDibek3Z/BSSg5yauowEI9oVsvQhNJKbIp1YH96gXMobT+1BuBU7VjRZaw6lYS7jsXimcSfcVTtlsVfqUShSj1QSS6vNs5RXehnsdisIuIsG7wRQfOzBQC6UCp0Wzn1Zxn2OvKwJS4dkScSjbIpxmGcozpqQ23tUmwFwC6ienOdAsAbtSxoKwAsENWbIQWAN2pZ0FYAWCCqN0MKAG/UsqCtALBAVG+GtCcAb2aoeVsBwAxIAAgAZgWYzYsHCABmBZjNiwcIAGYFmM2LBwgAZgWYzYsH2AcA85XeoubFA5jBCgABwKwAs3nxAAHArACzefEAAcCsALN58QABwKwAs3nxAA8ArK7+BwAA///GoXjnAAAABklEQVQDAIFDcl93ht64AAAAAElFTkSuQmCC" style="width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid #ffffff;" />
                 <div>
                   <div style="font-size:11px; font-weight:800; color:#3b5bdb;">🥇 공동 1위</div>
-                  <div style="font-size:14px; font-weight:800; color:#0f172a;">Sharon</div>
-                  <div style="font-size:11px; color:#475569;">출석 (Attended) 2/2 (<strong>100%</strong>) · 가입 (Joined) -</div>
+                  <div style="font-size:14px; font-weight:800; color:#0f172a;">Sherson</div>
+                  <div style="font-size:11px; color:#475569;">출석 (Attended) 2/2 (<strong>100%</strong>) · 가입 (Joined) 2025-09-21</div>
                 </div>
               </div>
             
@@ -2335,9 +2606,9 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
                     <tr data-pdf-atomic="table-row" style="border-bottom:1px solid #e2e8f0; break-inside:avoid; page-break-inside:avoid;">
                       <td style="padding:6px; width:74px; font-weight:700; text-align:center;">공동 1위</td>
                       <td style="padding:6px; display:flex; align-items:center; gap:8px;">
-                        <img src="data:image/png;base64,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" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
-                        <strong>Sherson</strong>
-                        <span style="color:#64748b; font-size:11px;">(가입 -)</span>
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEoUlEQVR4AeyZW4jUVhjH/yeZzOzsusLaC9aullqsUESKbaG7fWgrLVJoqyKCN3xQ0DfBFx/0QXxQ0SffvKOgqKAoCiqCCiKKCLoqIl5RvKAieN3Zy0xmjucsZnEmWeLGZL4kfsMcknxnzvmS348vySRGYRskNzoGBvhDSoAFkOIHWAALICZAnJ4rgAUQEyBOzxXAAogJEKfnCmABBARilJIrgFgGC2ABxASI03MFsABiAsTpuQJYADEB4vRcASyAmABxeq6AT0cA8ZHGND1XALEYFsACiAkQp+cKYAHEBIjTcwWwAGICxOm5AlgAMQHi9FwBEQvwm54F+BGKuJ8FRAzYb3oW4Eco4v5YCsi2b0TD5Mv+7f8O5CbuhzVhJcyvJkaMKprpYylANH8Ho2W8fxv2I8xRU2GNX4rcpOPIz3qO3J/7YA7/IxpaEcwaSwHBjlNAZFtgfjMNub+PIvf7boim1mBT1XFUigS8R81sgPntDDRMOgnz63/e64jfajoFvOMsho5Btn1TrCUkSkD53l4UT8/tb6Urq1B5dg6wu94hdy/0acj6aTXE0O/dnTGIJEqALL2GfWdHfytdXIaew23oPjAW5bt7gHKPJ1KjZRysHxZ59lEHEyVgIFiy8BC9p2ai1LEcsvgKQM1HmDBb/4Xxxa81HfSbBv0uhLcHpatrUX5wEJBl16SicQTMUVNccepAqgRomPb19dAVodermmHB/LK9KhSHjdQJ0Bdl3bzgiqaRMD7/xauLLJY6AZpk5eU1dUHu1avVTf1RM9StaXWQdiuVAuSb2+oy4L4jEmYWorGVlnhN9nQK6H4C2J01h6o21d0QrCFqJT7fVAqID17/PWEB/owi/QULiBSv/+SpFCDyw4GMx7leSqBi+1Op4y+M8HLFZyZ9p6PveGr3SFaKkJ13a8Ok26kUYKg3ZVDvBFxk1XOiSuc9V5gykDoB+rGz+GyCYipUq/7Kwn1Unp6uDhJvpU6ANXYhjObRbqyygsrzDnecOJIqAfr1o34VCfXgrZar7HmmnpQerg2Tb6dGQGbMfGR/26IeNYzwgCrVqecUyo+OevTRhhItQDS1whq3BA3/XUC2bcMA8AH9eNq+sZGW9ADZEyUgM3oW8rNf97XGOQXkp9+H9fMaGPqia2Q8D1EWX0K/Oy4/PunZTx1MlACYeQirua8h06jYue90VLD/K0tvYF9bB/vGhv5Y3FaSJWAQ9PRpp3R+MUqXVgxiVP1/mjoBsvgC9q1t6DnSppZbIyf6sQkSLkA927ELfRfZ8oNDKJ5dgO5dw1A8M68v9rFw6jE+lgJ6j/2Fru3iA5qBrp1D0L13JHpPTIZ9c3M9mIWaI5YCQj3CmE/GAogFsQAWQEyAOD1XAAsgJkCcniuABRATIE6fzAoghhZmehYQJs0Ac7GAANDCHMICwqQZYC4WEABamENYQJg0A8zFAgJAC3MICwiTZoC5WEAAaGEOYQFh0gwwFwsIAC3MIYMQEGZansshwAIcEkRLFkAE3knLAhwSREsWQATeScsCHBJESxZABN5JywIcEkRLFkAE3knLAhwSREsW4AM+6u63AAAA//+r/KKMAAAABklEQVQDAN2l6/C92E2aAAAAAElFTkSuQmCC" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
+                        <strong>Dee</strong>
+                        <span style="color:#64748b; font-size:11px;">(가입 2026-02-01)</span>
                       </td>
                       <td style="padding:6px; text-align:right;">2/2회 (<strong>100%</strong>)</td>
                     </tr>
@@ -2345,9 +2616,9 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
                     <tr data-pdf-atomic="table-row" style="border-bottom:1px solid #e2e8f0; break-inside:avoid; page-break-inside:avoid;">
                       <td style="padding:6px; width:74px; font-weight:700; text-align:center;">공동 5위</td>
                       <td style="padding:6px; display:flex; align-items:center; gap:8px;">
-                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAFhElEQVR4AeyaS28bVRTHTxw7cZyH7dhO3IQ+BQUJEaBqG0IoqIJFxQKxQOIrsOEjsOQ7FNh0y3vBhkWlqhISEoIskhJEVRRBH5A0LzdJndROwv1bGfd6asfu9DrnjHoiX8+9d2bOyfz+PsfXZyaSuvjtrjY+BhHSP1YCKgArfiIVQAVgJsDsXiNABWAmwOxeI0AFYCbA7F4jQAVgICDIpUYAsxgqgArATIDZvUaACsBMgNm9RoAKwEyA2b1GgArATIDZvUbA0yMA85UKda8RwCyMCqACMBNgdq8RoAIwE2B2rxGgAjATYHavEaACMBNgdq8R0GYBmplXAZoRavN+FaDNgJuZVwGaEWrz/tAJ8OnEGP30wdt129fvTtKzyb42I3NrPlQCAO6Fo3l6MZOs28aHB+lsPuOWUJuthUqAt54ZouFEvCGSvq4YTagADfk88Q7ATcSiDe10mD2nTRT07XOMOUTUKzQRAKhIPYDsEdw1nZ1dvJvO3iuf6KELRw/tjeRvQiPAeydGabS3p4bonfUi3TLNnhzoitLrh7L2lOh+aARA+kGOt2ne3rhPvy8V7CmKdHTQqaF0zZzkQSgEQPoZy6bITj9IPdOLBbq2XKAHOzs1jI/0J+h9EzE1k0IHoRDgncPDdNhAtRlubm/T9dU1mjURsFEq27soaVZDkyO5mjmpg1AIAJiAakNcLD6g3+aX6fLNeZq/v2nvqqShsWyyZk7qIBQCnDFLS+R2G+LcvXWaurtC6+bTP1fYsHdV+scH+kKxGhIvAJaUI77VT3lnl2ZM6qmQNm/1vgdS3TEaD8GPMvECTI5kKd3dZTA/fBXLZfpj+V51YmphhQpbpeoYnVgkQihNoC+5iRfgrEk/0Yi9/iG6W9yiX/5bqnL98e9/6c5GsTr2OscGeunNUdlfxqIFwOrnmMnlHlBv++fKGt0orHvDynZmcZVqfxMTZXq66Q3hqyHRAkwaeGmTyyuE996w5kfO3xtWN9PmOwGpqTphOl0mDSGCTFfsS7QAr+ZSFDMQbXrI9cj59hz6WJJiaYq+3U6YCEKBzp6T1BcrAHL3yVT/I6yWNrcoaaLiw5NHyG7Ppftpwfd7ACfnEt10zkQS+hKbQwHcXh5yN3K43+oL6QG6eP503Vbvkx7v7KQzQ4N+M2LGYgV4OZsi5HAXpFDGPpVLuzDl3IZIAQALn3RXVztkVkPnhC5HRQoAWIDmSoB4tJNQTXVlz6UdkQKMD2cI0OwLRfnh6u0F+vL6P/u2K7cWqOQrT8POK9mUyCcmIvjnJDU8+fC8WdH4/6e1Uokuzc7RR1d+3bd9fu0vWvWVJWAr3xun86asjb6kJk4AQAIsPySUnFF69s/7x43KEj3RqMjakDgBXjMVzISB5Qc7a4pvKD375+uN65UlUE3C9wAirN45XHOiBACclzKP3kjZLG/TtKn1tAqpXlkC5+YTcZL24JYoAfDglb/2D3Br5qYLCnDot9IalSVwUx8391uxcVDHiBIAK5V6D16h1Izc3ioU3CnDHTP/8UhD+LWMm/z+fUHHT3qeGAEABXAAyb4olJiR0+25Vvq4Y4alq//YvLAHt8QIgC/Yia8uU/qz72raoBl/fHXKz7Hp+JOfZyj3xfc1tmD7+KUf6JsbN5uef1AHiBHgoC5Ymh8VgFkRFUAFYCbA7F4jQAVgJsDsXiNABWAmwOw+nBHADM2lexXAJc0AtlSAANBcnqICuKQZwJYKEACay1NUAJc0A9hSAQJAc3mKCuCSZgBbKkAAaC5PUQFc0gxgSwUIAM3lKY8hgEu3assjoAJ4JJi2KgATeM+tCuCRYNqqAEzgPbcqgEeCaasCMIH33KoAHgmmrQrABN5zqwJ4JJi2KkAT8O3e/T8AAAD//yjPG68AAAAGSURBVAMA2QIoX0gzq9wAAAAASUVORK5CYII=" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
-                        <strong>Antonella</strong>
-                        <span style="color:#64748b; font-size:11px;">(가입 -)</span>
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACsUlEQVR4AeyavUpdQRhFR6+5cNOE/JEIIZA+CeQRkiYkpEuRV0iRPECCoFY2toJaib2IjdpoI4K2For2/lQiinpVUFEYUDxwnDkzZ8/gEoYjHr/Zd9ZiN8Pt3PrWd8HSMeg0/EgJIECK3xgEIEBMQBxPAxAgJiCOpwEIEBMQx9MABAgIJBRJA8QyEIAAMQFxPA1AgJiAOJ4GIEBMQBxPAxAgJiCOpwEPR4D4pInG0wCxGAQgQExAHE8DECAmII6nAQgQExDH0wAEiAmI42lAZAFl2yOgjFDk9wiIDLhsewSUEYr8PmkBT/7+MC+GfldeT3t+Rcbov33SAhrdz8yjd68qr643z/0JRZ5MWkDksyexPQLEGhCAAHcC7YVVszc4eWsdTi2b4/mVwtVeWncPqWkiywacH53cAb0/MntLyE1BB2NzNeF0j8lSQOkxM/oHBIhlIQABYgLieBqAAHcCrc8fzOuJf6Xr5egf03z/1j2gxoksG9DR7DIdrea9lmk0asTpHpWlAPdjpjuBALEbBCDAnUDRXdDNqwf7+/7wjDnb2HQPqHEiYAPq+9RFd0FFF3HtxTVzcXxa3wfzSMpSgMc5kx1BgFgNAhAgJiCOpwEIEBMQx2fZgMdfP5nu6d57r6uLu9aXj2LUxfFZCig+Sp5/RYDYGwIqCqg6joCqBCvOJy1g9/+42f7eX3nt/By4/h5RRVZRxpMWEOXEiW2KALEQBCBATEAcTwMQICYgjqcBCBATEMfn2QAxtJDxCAhJ02MvBHhACzmCgJA0PfZCgAe0kCMICEnTYy8EeEALOYKAkDQ99kKAB7SQIwgISdNjLwR4QAs54iAgZCx7WQIIsCRETwSIwNtYBFgSoicCROBtLAIsCdETASLwNhYBloToiQAReBuLAEtC9ERACfjYry8BAAD//yLf738AAAAGSURBVAMAmQfUEIuGw7oAAAAASUVORK5CYII=" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
+                        <strong>Edwina</strong>
+                        <span style="color:#64748b; font-size:11px;">(가입 2025-01-19)</span>
                       </td>
                       <td style="padding:6px; text-align:right;">1/2회 (<strong>50%</strong>)</td>
                     </tr>
@@ -2355,9 +2626,9 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
                     <tr data-pdf-atomic="table-row" style="border-bottom:1px solid #e2e8f0; break-inside:avoid; page-break-inside:avoid;">
                       <td style="padding:6px; width:74px; font-weight:700; text-align:center;">공동 5위</td>
                       <td style="padding:6px; display:flex; align-items:center; gap:8px;">
-                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACsUlEQVR4AeyavUpdQRhFR6+5cNOE/JEIIZA+CeQRkiYkpEuRV0iRPECCoFY2toJaib2IjdpoI4K2For2/lQiinpVUFEYUDxwnDkzZ8/gEoYjHr/Zd9ZiN8Pt3PrWd8HSMeg0/EgJIECK3xgEIEBMQBxPAxAgJiCOpwEIEBMQx9MABAgIJBRJA8QyEIAAMQFxPA1AgJiAOJ4GIEBMQBxPAxAgJiCOpwEPR4D4pInG0wCxGAQgQExAHE8DECAmII6nAQgQExDH0wAEiAmI42lAZAFl2yOgjFDk9wiIDLhsewSUEYr8PmkBT/7+MC+GfldeT3t+Rcbov33SAhrdz8yjd68qr643z/0JRZ5MWkDksyexPQLEGhCAAHcC7YVVszc4eWsdTi2b4/mVwtVeWncPqWkiywacH53cAb0/MntLyE1BB2NzNeF0j8lSQOkxM/oHBIhlIQABYgLieBqAAHcCrc8fzOuJf6Xr5egf03z/1j2gxoksG9DR7DIdrea9lmk0asTpHpWlAPdjpjuBALEbBCDAnUDRXdDNqwf7+/7wjDnb2HQPqHEiYAPq+9RFd0FFF3HtxTVzcXxa3wfzSMpSgMc5kx1BgFgNAhAgJiCOpwEIEBMQx2fZgMdfP5nu6d57r6uLu9aXj2LUxfFZCig+Sp5/RYDYGwIqCqg6joCqBCvOJy1g9/+42f7eX3nt/By4/h5RRVZRxpMWEOXEiW2KALEQBCBATEAcTwMQICYgjqcBCBATEMfn2QAxtJDxCAhJ02MvBHhACzmCgJA0PfZCgAe0kCMICEnTYy8EeEALOYKAkDQ99kKAB7SQIwgISdNjLwR4QAs54iAgZCx7WQIIsCRETwSIwNtYBFgSoicCROBtLAIsCdETASLwNhYBloToiQAReBuLAEtC9ERACfjYry8BAAD//yLf738AAAAGSURBVAMAmQfUEIuGw7oAAAAASUVORK5CYII=" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
-                        <strong>Edwina</strong>
-                        <span style="color:#64748b; font-size:11px;">(가입 -)</span>
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAFhElEQVR4AeyaS28bVRTHTxw7cZyH7dhO3IQ+BQUJEaBqG0IoqIJFxQKxQOIrsOEjsOQ7FNh0y3vBhkWlqhISEoIskhJEVRRBH5A0LzdJndROwv1bGfd6asfu9DrnjHoiX8+9d2bOyfz+PsfXZyaSuvjtrjY+BhHSP1YCKgArfiIVQAVgJsDsXiNABWAmwOxeI0AFYCbA7F4jQAVgICDIpUYAsxgqgArATIDZvUaACsBMgNm9RoAKwEyA2b1GgArATIDZvUbA0yMA85UKda8RwCyMCqACMBNgdq8RoAIwE2B2rxGgAjATYHavEaACMBNgdq8R0GYBmplXAZoRavN+FaDNgJuZVwGaEWrz/tAJ8OnEGP30wdt129fvTtKzyb42I3NrPlQCAO6Fo3l6MZOs28aHB+lsPuOWUJuthUqAt54ZouFEvCGSvq4YTagADfk88Q7ATcSiDe10mD2nTRT07XOMOUTUKzQRAKhIPYDsEdw1nZ1dvJvO3iuf6KELRw/tjeRvQiPAeydGabS3p4bonfUi3TLNnhzoitLrh7L2lOh+aARA+kGOt2ne3rhPvy8V7CmKdHTQqaF0zZzkQSgEQPoZy6bITj9IPdOLBbq2XKAHOzs1jI/0J+h9EzE1k0IHoRDgncPDdNhAtRlubm/T9dU1mjURsFEq27soaVZDkyO5mjmpg1AIAJiAakNcLD6g3+aX6fLNeZq/v2nvqqShsWyyZk7qIBQCnDFLS+R2G+LcvXWaurtC6+bTP1fYsHdV+scH+kKxGhIvAJaUI77VT3lnl2ZM6qmQNm/1vgdS3TEaD8GPMvECTI5kKd3dZTA/fBXLZfpj+V51YmphhQpbpeoYnVgkQihNoC+5iRfgrEk/0Yi9/iG6W9yiX/5bqnL98e9/6c5GsTr2OscGeunNUdlfxqIFwOrnmMnlHlBv++fKGt0orHvDynZmcZVqfxMTZXq66Q3hqyHRAkwaeGmTyyuE996w5kfO3xtWN9PmOwGpqTphOl0mDSGCTFfsS7QAr+ZSFDMQbXrI9cj59hz6WJJiaYq+3U6YCEKBzp6T1BcrAHL3yVT/I6yWNrcoaaLiw5NHyG7Ppftpwfd7ACfnEt10zkQS+hKbQwHcXh5yN3K43+oL6QG6eP503Vbvkx7v7KQzQ4N+M2LGYgV4OZsi5HAXpFDGPpVLuzDl3IZIAQALn3RXVztkVkPnhC5HRQoAWIDmSoB4tJNQTXVlz6UdkQKMD2cI0OwLRfnh6u0F+vL6P/u2K7cWqOQrT8POK9mUyCcmIvjnJDU8+fC8WdH4/6e1Uokuzc7RR1d+3bd9fu0vWvWVJWAr3xun86asjb6kJk4AQAIsPySUnFF69s/7x43KEj3RqMjakDgBXjMVzISB5Qc7a4pvKD375+uN65UlUE3C9wAirN45XHOiBACclzKP3kjZLG/TtKn1tAqpXlkC5+YTcZL24JYoAfDglb/2D3Br5qYLCnDot9IalSVwUx8391uxcVDHiBIAK5V6D16h1Izc3ioU3CnDHTP/8UhD+LWMm/z+fUHHT3qeGAEABXAAyb4olJiR0+25Vvq4Y4alq//YvLAHt8QIgC/Yia8uU/qz72raoBl/fHXKz7Hp+JOfZyj3xfc1tmD7+KUf6JsbN5uef1AHiBHgoC5Ymh8VgFkRFUAFYCbA7F4jQAVgJsDsXiNABWAmwOw+nBHADM2lexXAJc0AtlSAANBcnqICuKQZwJYKEACay1NUAJc0A9hSAQJAc3mKCuCSZgBbKkAAaC5PUQFc0gxgSwUIAM3lKY8hgEu3assjoAJ4JJi2KgATeM+tCuCRYNqqAEzgPbcqgEeCaasCMIH33KoAHgmmrQrABN5zqwJ4JJi2KkAT8O3e/T8AAAD//yjPG68AAAAGSURBVAMA2QIoX0gzq9wAAAAASUVORK5CYII=" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
+                        <strong>Antonella</strong>
+                        <span style="color:#64748b; font-size:11px;">(가입 2026-12-06)</span>
                       </td>
                       <td style="padding:6px; text-align:right;">1/2회 (<strong>50%</strong>)</td>
                     </tr>
@@ -2365,9 +2636,9 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
                     <tr data-pdf-atomic="table-row" style="border-bottom:1px solid #e2e8f0; break-inside:avoid; page-break-inside:avoid;">
                       <td style="padding:6px; width:74px; font-weight:700; text-align:center;">공동 7위</td>
                       <td style="padding:6px; display:flex; align-items:center; gap:8px;">
-                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEo0lEQVR4AeyaSWgTURjHv4ypqdm0RUUEF1zBg2hdqehBbWtBEbogXlRU9CKoBxEPgiDqwYMHL26guFtBqIoLam3Rg+KCaCkqKJRqsbV72oYmmY7z0jbMy6Smi+n3zfiFvOS9770338z/l3/mZSZKbf4RjQueBgrwA1UBBoAqPwADYADICiCnZwcwAGQFkNOzAxgAsgLI6dkBDABBAUIp2QHIMBgAA0BWADk9O4ABICuAnJ4dwACQFUBOzw5gAMgKIKdnB/w/AJCPlGh6dgAyGAbAAJAVQE7PDmAAyAogp2cHMABkBZDTswMYALICyOnZASkGkGzzDCCZQinuZwApFjjZ5hlAMoVS3M8AUixwss2TBaBkemHs3g1S8RavSHY8sX5PUbY0V2zLv3sdgFOJjaFQobU3BkUUTzq487Kk4lo6xzCi/6p7/RLwb8+R5rpzsyBS0wAQ6e5/IkIPWQBD1cKVNRP8O3NN0ztKX0Hng7emOHbAVgCckzNh3IECcIx2Srp2vf8GbeceSzEqDdsAcHhckHF4Eyhj3ZK2kep6aD5xW4pRatgGQMahYnBOmyhp293aCc1Hb4HW0SXFKTVsAcC/Kw/Ed39MWL2ihSLQcvIORGqb9Bbdp+UBuPMXgWfjcllhDaDt7CMQ3/1yB72WpQGMnj8domt7hyxsx93X0PnwnRwk2rIsALHiyThYmHjFo3/6iept2i1LAnC40npWPBle6YCor3ikne1tWBLAOP2TH7/i0cIqNB8rIb3i6dVceqMLQNPPpNKu9jTEJYb05XN7GoZXR9oocC2ZDVZ70AXgiDuz6sqmzZ4MnsJsvZb46S1aAeIHWeJemlG6ABLoFb3EYOYSG6no5wTfltWxthUqlgIQL6jaGIgPRa+AOqfLv4hNgwgFLAtArW+Fxv0XIPSpWpJTuEScJ6Qg4cY/BDByR6kFQ9B8vATUhjZou/gUQJWv8bsWz4L0ZQO7dzBye504k/UA6GK3nr4H4a+10SMKf/4BwYrKaN344tNvyBjbVOuWAxC4Vg7BclnwwJXnpvW/c8p4GMwtTCxAlgIQ/vIT2m++MGml1rWAuP4T3yGWrIp/THyYVNtSALSI2q94gRsVIE7MxgGK3w2+bWuNIXJ1SwH4q3r6zfbA5TLTEPfaBZA2Y5IpTiVgHwC6osGyjxCqqtFrhqdTAd+OHEOAVtVWAIS0gUvPzMvShTMgfeU80U2u2A5AqLIagi+rTEL7tq4xxSgEbAdAiCpcIH6siXpfETdwvJtX9TXJvNsSQHRZev+NSWRvQTYomV5TfDiB4c61JQAhSvt1fVn6u1VUY0VcqvYTW5aSBaCFIxD+XicVdRB/MdG6whC4Wi7NF9tzTp1AygVkAai/WqBhzxmptJwqjX2aB1IJPvkgzY9ub9956G5qH8j0ERlDFsCIHD2BJAwAGQIDYADICiCnZwcwAGQFkNOzAxjAEBSw0RR2ADJMBsAAkBVATs8OYADICiCnZwcwAGQFkNOzAxgAsgLI6dkB1gGAvKc2Tc8OQAbLABgAsgLI6dkBDABZAeT07AAGgKwAcnp2AANAVgA5PTsgCYBUd/8BAAD//1nmLyQAAAAGSURBVAMAo1ILH+h482UAAAAASUVORK5CYII=" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
-                        <strong>Kay</strong>
-                        <span style="color:#64748b; font-size:11px;">(가입 -)</span>
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEuklEQVR4Aeya+UtVQRTHT68sacFMyyWtqPAHI5CQyOwniwqlXyLoz+jfSYogSMhKkfYiKmz5oeWHQFvcem7Pfd+eT582x7xy71sYwcYz177y5t0zZ+6dc+/3887cmcHA7us1iyhyGgQIf6IKAICo/EQAAADCCgiHRwYAgLACwuGRAQAgrIBweGQAAAgoYFFIZIAwDAAAAGEFhMMjAwBAWAHh8MgAABBWQDg8MgAAhBUQDo8M+H8ACD+ppeGRAcJgAAAAhBUQDo8MAABhBYTDIwMAQFgB4fDIAAAQVkA4PDLAMABd9wCgU8hwOwAYFljXPQDoFDLcbh2AyrJien/lbFypulBCO1O2rEqOa0UFVJ+gj5qKUjqWkbaqPtbrJOsAhKbCVJC+a0koFsspp3My6eLBHK0uDOnykTw6roR2ruVjoapHogvUODSm7WM9T7AOQNXPIAXHp+I0SNuWogBkx/ljHVcLDtCRtJ2xbhqbnaOalq44v7TDOgAtY5P0sqOX5hYWPNpsUrWTWRlUnLVHWck/5w9k044EQ9WnviF60NKZ/EKhFusAsA51bd0Umpph01Oyd6RSxaFcj89dOZefRUV7092uJXssMkdPg6El27YvKwF86Rum1539tLC46NErJRCgsrx9SV/G5QpOZupWzzVc+a7G/ds/gmxaV6wEwCrVtXVR33SYTU/h8Z3HeY9TVY6qcf9MbiYFNvFgpRzLn6m5eapptW/sX749shZAffcAfewZJG8O0NL4zuO88wDO8dLh/ZS/a/vfquu7aXSCqps6XB67TGsBsEx3lXADM7NsegqP8zzeu52nsjModfNmt4vC0Sg9+h2iSZUFngaLKlYDeNXZRx9CA3FZkK6mpKW5e1dkZBgMZcWxbDSNTNCNhtblmp0HqwGwZI/V7GV0NsLmSol9GSd6+UbUNPaFms7a/OvnB7IeQK1aPH1WsyK+WXdxXsbJXr7tajF3Tw1h7mtstK0HwKLdb+6kUbWSZdsp29Viq0SN+4levryIexLsIV7UOefbevQFAF7Bfhsc8WjIk01eGZcfyol7+XZMTBO/wD0XWFrxBQDWjmczPKdn2yl5atp5ImblG1WLtzdd/fRrZNw5zeqjbwDwXL5BrWjdanIWxC68QpMzVN1s77zfff9s+wYAz2aet/dSeD7K952w8NYFT115KyPhCRY6fQOAtbvZ2EpNamXLdqIyGI5Yu+mW6H7Z9w8BcHdmC2dBndop5RVubCTesnjX3U+cAbFtNtd9BYCF/No/TCPql862u0yr7Ya3av/I7fOD7TsAyUTlDOD5f7J2W/0bBoCtAuvuCwB0ChluBwDDAuu6BwCdQobbAcCwwLruAUCnkOF2ADAssK57ANAppGlfazMArFXBNV7vOwD87yqFd55RemWtp+Tfeki8Zb1GPdb9ct8BWHeFDAcEAMMC67oHAJ1ChtsBwLDAuu4BQKeQ4XYAMCywrnsA0ClkuB0ADAus696fAHRP5aN2ABCGBQAAIKyAcHhkAAAIKyAcHhkAAMIKCIdHBgCAsALC4ZEB/gEgfKcbNDwyQBgsAACAsALC4ZEBACCsgHB4ZAAACCsgHB4ZAADCCgiHRwZoAJhu/gMAAP//F/xc0QAAAAZJREFUAwArovtQh46j3QAAAABJRU5ErkJggg==" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
+                        <strong>Yunizar</strong>
+                        <span style="color:#64748b; font-size:11px;">(가입 2025-11-30)</span>
                       </td>
                       <td style="padding:6px; text-align:right;">0/2회 (<strong>0%</strong>)</td>
                     </tr>
@@ -2375,9 +2646,9 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
                     <tr data-pdf-atomic="table-row" style="border-bottom:1px solid #e2e8f0; break-inside:avoid; page-break-inside:avoid;">
                       <td style="padding:6px; width:74px; font-weight:700; text-align:center;">공동 7위</td>
                       <td style="padding:6px; display:flex; align-items:center; gap:8px;">
-                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEuklEQVR4Aeya+UtVQRTHT68sacFMyyWtqPAHI5CQyOwniwqlXyLoz+jfSYogSMhKkfYiKmz5oeWHQFvcem7Pfd+eT582x7xy71sYwcYz177y5t0zZ+6dc+/3887cmcHA7us1iyhyGgQIf6IKAICo/EQAAADCCgiHRwYAgLACwuGRAQAgrIBweGQAAAgoYFFIZIAwDAAAAGEFhMMjAwBAWAHh8MgAABBWQDg8MgAAhBUQDo8M+H8ACD+ppeGRAcJgAAAAhBUQDo8MAABhBYTDIwMAQFgB4fDIAAAQVkA4PDLAMABd9wCgU8hwOwAYFljXPQDoFDLcbh2AyrJien/lbFypulBCO1O2rEqOa0UFVJ+gj5qKUjqWkbaqPtbrJOsAhKbCVJC+a0koFsspp3My6eLBHK0uDOnykTw6roR2ruVjoapHogvUODSm7WM9T7AOQNXPIAXHp+I0SNuWogBkx/ljHVcLDtCRtJ2xbhqbnaOalq44v7TDOgAtY5P0sqOX5hYWPNpsUrWTWRlUnLVHWck/5w9k044EQ9WnviF60NKZ/EKhFusAsA51bd0Umpph01Oyd6RSxaFcj89dOZefRUV7092uJXssMkdPg6El27YvKwF86Rum1539tLC46NErJRCgsrx9SV/G5QpOZupWzzVc+a7G/ds/gmxaV6wEwCrVtXVR33SYTU/h8Z3HeY9TVY6qcf9MbiYFNvFgpRzLn6m5eapptW/sX749shZAffcAfewZJG8O0NL4zuO88wDO8dLh/ZS/a/vfquu7aXSCqps6XB67TGsBsEx3lXADM7NsegqP8zzeu52nsjModfNmt4vC0Sg9+h2iSZUFngaLKlYDeNXZRx9CA3FZkK6mpKW5e1dkZBgMZcWxbDSNTNCNhtblmp0HqwGwZI/V7GV0NsLmSol9GSd6+UbUNPaFms7a/OvnB7IeQK1aPH1WsyK+WXdxXsbJXr7tajF3Tw1h7mtstK0HwKLdb+6kUbWSZdsp29Viq0SN+4levryIexLsIV7UOefbevQFAF7Bfhsc8WjIk01eGZcfyol7+XZMTBO/wD0XWFrxBQDWjmczPKdn2yl5atp5ImblG1WLtzdd/fRrZNw5zeqjbwDwXL5BrWjdanIWxC68QpMzVN1s77zfff9s+wYAz2aet/dSeD7K952w8NYFT115KyPhCRY6fQOAtbvZ2EpNamXLdqIyGI5Yu+mW6H7Z9w8BcHdmC2dBndop5RVubCTesnjX3U+cAbFtNtd9BYCF/No/TCPql862u0yr7Ya3av/I7fOD7TsAyUTlDOD5f7J2W/0bBoCtAuvuCwB0ChluBwDDAuu6BwCdQobbAcCwwLruAUCnkOF2ADAssK57ANAppGlfazMArFXBNV7vOwD87yqFd55RemWtp+Tfeki8Zb1GPdb9ct8BWHeFDAcEAMMC67oHAJ1ChtsBwLDAuu4BQKeQ4XYAMCywrnsA0ClkuB0ADAus696fAHRP5aN2ABCGBQAAIKyAcHhkAAAIKyAcHhkAAMIKCIdHBgCAsALC4ZEB/gEgfKcbNDwyQBgsAACAsALC4ZEBACCsgHB4ZAAACCsgHB4ZAADCCgiHRwZoAJhu/gMAAP//F/xc0QAAAAZJREFUAwArovtQh46j3QAAAABJRU5ErkJggg==" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
-                        <strong>Yunizar</strong>
-                        <span style="color:#64748b; font-size:11px;">(가입 -)</span>
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEo0lEQVR4AeyaSWgTURjHv4ypqdm0RUUEF1zBg2hdqehBbWtBEbogXlRU9CKoBxEPgiDqwYMHL26guFtBqIoLam3Rg+KCaCkqKJRqsbV72oYmmY7z0jbMy6Smi+n3zfiFvOS9770338z/l3/mZSZKbf4RjQueBgrwA1UBBoAqPwADYADICiCnZwcwAGQFkNOzAxgAsgLI6dkBDABBAUIp2QHIMBgAA0BWADk9O4ABICuAnJ4dwACQFUBOzw5gAMgKIKdnB/w/AJCPlGh6dgAyGAbAAJAVQE7PDmAAyAogp2cHMABkBZDTswMYALICyOnZASkGkGzzDCCZQinuZwApFjjZ5hlAMoVS3M8AUixwss2TBaBkemHs3g1S8RavSHY8sX5PUbY0V2zLv3sdgFOJjaFQobU3BkUUTzq487Kk4lo6xzCi/6p7/RLwb8+R5rpzsyBS0wAQ6e5/IkIPWQBD1cKVNRP8O3NN0ztKX0Hng7emOHbAVgCckzNh3IECcIx2Srp2vf8GbeceSzEqDdsAcHhckHF4Eyhj3ZK2kep6aD5xW4pRatgGQMahYnBOmyhp293aCc1Hb4HW0SXFKTVsAcC/Kw/Ed39MWL2ihSLQcvIORGqb9Bbdp+UBuPMXgWfjcllhDaDt7CMQ3/1yB72WpQGMnj8domt7hyxsx93X0PnwnRwk2rIsALHiyThYmHjFo3/6iept2i1LAnC40npWPBle6YCor3ikne1tWBLAOP2TH7/i0cIqNB8rIb3i6dVceqMLQNPPpNKu9jTEJYb05XN7GoZXR9oocC2ZDVZ70AXgiDuz6sqmzZ4MnsJsvZb46S1aAeIHWeJemlG6ABLoFb3EYOYSG6no5wTfltWxthUqlgIQL6jaGIgPRa+AOqfLv4hNgwgFLAtArW+Fxv0XIPSpWpJTuEScJ6Qg4cY/BDByR6kFQ9B8vATUhjZou/gUQJWv8bsWz4L0ZQO7dzBye504k/UA6GK3nr4H4a+10SMKf/4BwYrKaN344tNvyBjbVOuWAxC4Vg7BclnwwJXnpvW/c8p4GMwtTCxAlgIQ/vIT2m++MGml1rWAuP4T3yGWrIp/THyYVNtSALSI2q94gRsVIE7MxgGK3w2+bWuNIXJ1SwH4q3r6zfbA5TLTEPfaBZA2Y5IpTiVgHwC6osGyjxCqqtFrhqdTAd+OHEOAVtVWAIS0gUvPzMvShTMgfeU80U2u2A5AqLIagi+rTEL7tq4xxSgEbAdAiCpcIH6siXpfETdwvJtX9TXJvNsSQHRZev+NSWRvQTYomV5TfDiB4c61JQAhSvt1fVn6u1VUY0VcqvYTW5aSBaCFIxD+XicVdRB/MdG6whC4Wi7NF9tzTp1AygVkAai/WqBhzxmptJwqjX2aB1IJPvkgzY9ub9956G5qH8j0ERlDFsCIHD2BJAwAGQIDYADICiCnZwcwAGQFkNOzAxjAEBSw0RR2ADJMBsAAkBVATs8OYADICiCnZwcwAGQFkNOzAxgAsgLI6dkB1gGAvKc2Tc8OQAbLABgAsgLI6dkBDABZAeT07AAGgKwAcnp2AANAVgA5PTsgCYBUd/8BAAD//1nmLyQAAAAGSURBVAMAo1ILH+h482UAAAAASUVORK5CYII=" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
+                        <strong>Kay</strong>
+                        <span style="color:#64748b; font-size:11px;">(가입 2026-12-20)</span>
                       </td>
                       <td style="padding:6px; text-align:right;">0/2회 (<strong>0%</strong>)</td>
                     </tr>
@@ -3437,6 +3708,36 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
       }
     }
 
+    const LIVE_YT_MAIN_URL = "https://youtu.be/ayREauImhZg?si=wuigxkQeKGloYaCb";
+    const LIVE_YT_ORIG_URL = "";
+    const LIVE_YT_QUERY = "Chestnut Yanggaeng 비비 (BIBI)";
+    function extractYouTubeId(u) {
+      const m = String(u || "").match(/(?:youtu.be/|youtube.com/(?:watch?v=|embed/|shorts/|live/))([A-Za-z0-9_-]{6,})/);
+      return m ? m[1] : "";
+    }
+    function toggleOverseasYtBypass(kind) {
+      const panel = document.getElementById("yt-overseas-bypass-panel");
+      const wrap = document.getElementById("yt-bypass-frame-wrap");
+      const titleEl = document.getElementById("yt-bypass-title");
+      const searchEl = document.getElementById("yt-bypass-search-link");
+      if (!panel || !wrap) return;
+      const targetUrl = (kind === "orig" && LIVE_YT_ORIG_URL) ? LIVE_YT_ORIG_URL : LIVE_YT_MAIN_URL;
+      if (!kind && panel.style.display === "block") {
+        panel.style.display = "none";
+        wrap.innerHTML = "";
+        return;
+      }
+      const vid = extractYouTubeId(targetUrl);
+      if (titleEl) titleEl.textContent = (kind === "orig" ? "🎼 원곡 해외 우회 재생 (Original Bypass)" : "🌐 해외 시청 우회 재생 (Overseas Bypass)");
+      if (searchEl) searchEl.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(LIVE_YT_QUERY);
+      if (vid) {
+        wrap.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>';
+      } else {
+        wrap.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#e2e8f0;font-size:12.5px;">영상 ID를 인식하지 못했습니다. 위 [🔍 제목 검색 (Search Title)]를 눌러 시청하세요.</div>';
+      }
+      panel.style.display = "block";
+    }
+
     function escLiveHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
@@ -3966,6 +4267,66 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
       return earliest || '-';
     }
 
+    const LIVE_RISING_THRESHOLD_KEY = 'salvador_rising_star_min_' + LIVE_SONG_LANG;
+    let liveRisingStarThreshold = (() => {
+      try {
+        const v = parseInt(localStorage.getItem(LIVE_RISING_THRESHOLD_KEY) || '2', 10);
+        return (!isNaN(v) && v >= 1) ? v : 2;
+      } catch (_) { return 2; }
+    })();
+
+    function saveAdminRisingStarThreshold() {
+      const inp = document.getElementById('admin-rising-threshold-input');
+      const val = Math.max(1, Math.min(50, parseInt((inp && inp.value) || '2', 10) || 2));
+      liveRisingStarThreshold = val;
+      if (inp) inp.value = String(val);
+      try { localStorage.setItem(LIVE_RISING_THRESHOLD_KEY, String(val)); } catch (_) {}
+      renderLiveAttendanceUI();
+    }
+
+    function getRisingStarCandidatesInHtml() {
+      const threshold = Math.max(1, parseInt(liveRisingStarThreshold || 2, 10) || 2);
+      const countMap = {};
+      (Array.isArray(liveAttHistory) ? liveAttHistory : []).forEach(s => {
+        (Array.isArray(s && s.attendees) ? s.attendees : []).forEach(nm => {
+          const clean = String(nm || '').trim();
+          if (!clean || clean.toLowerCase() === LIVE_HOST_LOWER) return;
+          if (isListenerZoneMember(clean)) return;
+          countMap[clean] = (countMap[clean] || 0) + 1;
+        });
+      });
+      liveAttendees.forEach(a => {
+        const clean = String((a && a.name) || '').trim();
+        if (!clean || clean.toLowerCase() === LIVE_HOST_LOWER) return;
+        if (isListenerZoneMember(clean)) return;
+        if (!(clean in countMap)) countMap[clean] = 1;
+      });
+      return Object.keys(countMap)
+        .filter(name => !LIVE_FIXED_SET.has(name) && countMap[name] >= threshold)
+        .map(name => ({ name, count: countMap[name] }))
+        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'ko'));
+    }
+
+    function toggleLiveRisingStarMember(btn) {
+      const name = btn ? String(btn.getAttribute('data-member-name') || '').trim() : '';
+      if (!name) return;
+      if (checkAttendanceAllowedWithAlert()) return;
+      const idx = liveAttendees.findIndex(a => a.name === name);
+      if (idx >= 0) {
+        liveAttendees.splice(idx, 1);
+        renderLiveAttendanceUI();
+        syncAttendanceToSheet('remove', name, '신규');
+      } else {
+        liveAttendees.push({ name: name, type: '신규' });
+        renderLiveAttendanceUI();
+        const promoted = checkAndAutoPromoteGuestsInHtml(true);
+        syncAttendanceToSheet('add', name, LIVE_FIXED_SET.has(name) ? '고정멤버' : '신규');
+        if (promoted.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+          alert('🎉 축하합니다! "' + name + '" 님이 출석 ' + livePromotionDays + '일 이상을 달성하여 정규멤버(고정멤버)로 자동 승급되었습니다!');
+        }
+      }
+    }
+
     function renderLiveAttendanceUI() {
       const chipsWrap = document.getElementById('live-attendees-chips');
       const listenerWrap = document.getElementById('live-listener-zone-chips');
@@ -3994,6 +4355,34 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
         }
       });
 
+      const thresholdInp = document.getElementById('admin-rising-threshold-input');
+      if (thresholdInp && document.activeElement !== thresholdInp) {
+        thresholdInp.value = String(liveRisingStarThreshold);
+      }
+      const thresholdLbl = document.getElementById('live-rising-threshold-label');
+      if (thresholdLbl) thresholdLbl.textContent = String(liveRisingStarThreshold);
+      const risingZone = document.getElementById('live-rising-star-zone');
+      const risingChips = document.getElementById('live-rising-star-chips');
+      const candidates = getRisingStarCandidatesInHtml();
+      if (risingZone && risingChips) {
+        if (candidates.length > 0) {
+          risingZone.style.display = 'block';
+          risingChips.innerHTML = candidates.map(c => {
+            const isPresent = presentSet.has(c.name);
+            const safeAttr = escLiveHtml(c.name);
+            return '<button type="button" data-member-name="' + safeAttr + '" onclick="toggleLiveRisingStarMember(this)" ' +
+              'style="padding:6px 12px; border-radius:999px; font-size:12px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation; ' +
+              (isPresent
+                ? 'background:#d97706; color:#ffffff; border:1px solid #b45309;'
+                : 'background:#ffffff; color:#92400e; border:1px solid #f59e0b;') + '">' +
+              (isPresent ? '✓ ' : '') + '✨ ' + safeAttr + ' <span style="font-size:10px;opacity:0.85;">(' + c.count + '회)</span></button>';
+          }).join('');
+        } else {
+          risingZone.style.display = 'none';
+          risingChips.innerHTML = '';
+        }
+      }
+
       const listenerItems = liveAttendees.filter(a => isListenerZoneMember(a && a.name));
       if (listenerCntEl) listenerCntEl.textContent = listenerItems.length;
       if (listenerWrap) {
@@ -4009,19 +4398,33 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
       if (cntEl) cntEl.textContent = liveAttendees.length;
       const headerCntEl = document.getElementById('header-att-count');
       if (headerCntEl) headerCntEl.textContent = liveAttendees.length;
-      chipsWrap.innerHTML = liveAttendees.length ? liveAttendees.map(a => {
-        const isListener = isListenerZoneMember(a && a.name);
-        const isFixed = a.type === '고정멤버' || LIVE_FIXED_SET.has(a.name);
+      const speakerAttendees = liveAttendees.filter(a => !isListenerZoneMember(a && a.name));
+      const regularSpeakerAtt = speakerAttendees.filter(a => a.type === '고정멤버' || LIVE_FIXED_SET.has(a.name));
+      const risingSpeakerAtt = speakerAttendees.filter(a => !(a.type === '고정멤버' || LIVE_FIXED_SET.has(a.name)));
+      const renderSpeakerChip = (a, isRising) => {
         var safeAttr = a.name.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
         var safeText = a.name.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-        const badgeBg = isListener ? '#f1f5f9' : (isFixed ? '#eef2ff' : '#fef3c7');
-        const badgeColor = isListener ? '#334155' : (isFixed ? '#3730a3' : '#92400e');
-        const badgeBorder = isListener ? '#cbd5e1' : (isFixed ? '#c7d2fe' : '#fde68a');
-        const roleLabel = isListener ? '리스너/Listener' : (isFixed ? '스피커·고정/Reg' : '스피커·신규/Guest');
+        const badgeBg = isRising ? '#fef3c7' : '#eef2ff';
+        const badgeColor = isRising ? '#92400e' : '#3730a3';
+        const badgeBorder = isRising ? '#fde68a' : '#c7d2fe';
+        const roleLabel = isRising ? '✨ 라이징 스타 · Rising Star' : '🎤 레귤러 · Regular';
         return '<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:' + badgeBg + ';color:' + badgeColor + ';border:1px solid ' + badgeBorder + ';">' +
-          safeText + ' <span style="font-size:10px;opacity:0.8;">(' + roleLabel + ')</span>' +
+          safeText + ' <span style="font-size:10px;opacity:0.85;">(' + roleLabel + ')</span>' +
           '<button type="button" data-remove-name="' + safeAttr + '" onclick="removeLiveMemberBtn(this)" style="border:none;background:none;color:#e11d48;font-weight:800;cursor:pointer;padding:0 2px;' + (lockInfo.locked ? 'opacity:0.4;' : '') + '">✕</button></span>';
-      }).join('') : '<span style="font-size:12px;color:#94a3b8;">아직 출석 등록된 인원이 없습니다. (No attendees yet.)</span>';
+      };
+      if (!speakerAttendees.length) {
+        chipsWrap.innerHTML = '<span style="font-size:12px;color:#94a3b8;">아직 스피커 출석 등록된 인원이 없습니다. (No speaker attendees yet.)</span>';
+      } else {
+        chipsWrap.innerHTML =
+          '<div style="width:100%;display:flex;flex-direction:column;gap:6px;">' +
+            '<div><div style="font-size:11px;font-weight:800;color:#1e40af;margin-bottom:4px;">🎤 레귤러 멤버 (Regular · ' + regularSpeakerAtt.length + '명)</div><div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+              (regularSpeakerAtt.length ? regularSpeakerAtt.map(a => renderSpeakerChip(a, false)).join('') : '<span style="font-size:11px;color:#94a3b8;">없음</span>') +
+            '</div></div>' +
+            '<div><div style="font-size:11px;font-weight:800;color:#b45309;margin-bottom:4px;">✨ 라이징 스타 (Rising Star · 1회+ 참석 ' + risingSpeakerAtt.length + '명)</div><div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+              (risingSpeakerAtt.length ? risingSpeakerAtt.map(a => renderSpeakerChip(a, true)).join('') : '<span style="font-size:11px;color:#94a3b8;">없음</span>') +
+            '</div></div>' +
+          '</div>';
+      }
       renderAllPresenterSelects();
       renderAdminGuestPromoteSelect();
       renderAdminForceAttendanceUI();
@@ -4157,60 +4560,87 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
         if (m && m.name) metaMap[m.name.toLowerCase()] = m;
       });
 
-      const countMap = {};
+      const speakerCountMap = {};
+      const listenerCountMap = {};
+      const hasListenerHistorySet = new Set();
+      const hasSpeakerHistorySet = new Set();
+
+      const isSessionListenerRecord = (s, nm) => {
+        const lang = String(LIVE_SONG_LANG || 'KR').toUpperCase();
+        const noNum = parseInt(String((s && s.songNo) || '0').replace(/D/g, ''), 10) || 0;
+        const low = String(nm || '').trim().toLowerCase();
+        return lang === 'KR' && noNum === 75 && KR_075_LISTENER_ZONE_NAMES.has(low);
+      };
+
       LIVE_MEMBERS_META.forEach(m => {
         if (m && m.name && m.name.trim().toLowerCase() !== LIVE_HOST_LOWER) {
-          countMap[m.name] = 0;
+          const nm = m.name.trim();
+          if (isListenerZoneMember(nm)) {
+            listenerCountMap[nm] = 0;
+          } else {
+            speakerCountMap[nm] = 0;
+          }
         }
       });
 
       filtered.forEach(s => {
         (s.attendees || []).forEach(att => {
           const nm = String(att || '').trim();
-          if (nm && nm.toLowerCase() !== LIVE_HOST_LOWER) {
-            countMap[nm] = (countMap[nm] || 0) + 1;
+          if (!nm || nm.toLowerCase() === LIVE_HOST_LOWER) return;
+          if (isSessionListenerRecord(s, nm)) {
+            listenerCountMap[nm] = (listenerCountMap[nm] || 0) + 1;
+            hasListenerHistorySet.add(nm.toLowerCase());
+          } else {
+            speakerCountMap[nm] = (speakerCountMap[nm] || 0) + 1;
+            hasSpeakerHistorySet.add(nm.toLowerCase());
           }
         });
       });
 
-      const list = Object.keys(countMap).map(name => {
-        const count = countMap[name];
-        const rate = totalSessions > 0 ? Math.round((count / totalSessions) * 1000) / 10 : 0;
-        const meta = metaMap[name.toLowerCase()] || {};
-        const effDate = getEffectiveMemberFirstDateInHtml(name);
-        const sortJoinDate = effDate !== '-' ? effDate : (meta.firstDate || '9999-12-31');
-        const zone = isListenerZoneMember(name) ? 'listener' : 'speaker';
-        return {
-          name,
-          zone,
-          icon: meta.icon || '',
-          firstDate: effDate,
-          sortJoinDate,
-          count,
-          totalSessions,
-          rate
-        };
-      });
-
-      list.sort((a, b) => {
-        if (Math.abs(b.rate - a.rate) > 1e-6) return b.rate - a.rate;
-        if (a.sortJoinDate !== b.sortJoinDate) return a.sortJoinDate.localeCompare(b.sortJoinDate);
-        return a.name.localeCompare(b.name, 'ko');
-      });
-
-      let currentRank = 1;
-      for (let i = 0; i < list.length; i++) {
-        if (i > 0 && Math.abs(list[i].rate - list[i - 1].rate) > 1e-6) {
-          currentRank = i + 1;
+      const buildRankedList = (countObj, zoneName) => {
+        const arr = Object.keys(countObj).map(name => {
+          const count = countObj[name];
+          const rate = totalSessions > 0 ? Math.round((count / totalSessions) * 1000) / 10 : 0;
+          const meta = metaMap[name.toLowerCase()] || {};
+          const effDate = getEffectiveMemberFirstDateInHtml(name);
+          const sortJoinDate = effDate !== '-' ? effDate : (meta.firstDate || '9999-12-31');
+          const transitionedFromListener = zoneName === 'speaker' && hasListenerHistorySet.has(name.toLowerCase());
+          return {
+            name,
+            zone: zoneName,
+            transitionedFromListener,
+            icon: meta.icon || '',
+            firstDate: effDate,
+            sortJoinDate,
+            count,
+            totalSessions,
+            rate
+          };
+        });
+        arr.sort((a, b) => {
+          if (Math.abs(b.rate - a.rate) > 1e-6) return b.rate - a.rate;
+          if (a.sortJoinDate !== b.sortJoinDate) return a.sortJoinDate.localeCompare(b.sortJoinDate);
+          return a.name.localeCompare(b.name, 'ko');
+        });
+        let currentRank = 1;
+        for (let i = 0; i < arr.length; i++) {
+          if (i > 0 && Math.abs(arr[i].rate - arr[i - 1].rate) > 1e-6) {
+            currentRank = i + 1;
+          }
+          arr[i].rank = currentRank;
         }
-        list[i].rank = currentRank;
-      }
-      for (let i = 0; i < list.length; i++) {
-        const tieCount = list.filter(x => x.rank === list[i].rank).length;
-        list[i].rankLabel = tieCount > 1 ? ('공동 ' + list[i].rank + '위') : (list[i].rank + '위');
-      }
+        for (let i = 0; i < arr.length; i++) {
+          const tieCount = arr.filter(x => x.rank === arr[i].rank).length;
+          arr[i].rankLabel = tieCount > 1 ? ('공동 ' + arr[i].rank + '위') : (arr[i].rank + '위');
+        }
+        return arr;
+      };
 
-      return { totalSessions, list, refDate };
+      const speakerList = buildRankedList(speakerCountMap, 'speaker');
+      const listenerList = buildRankedList(listenerCountMap, 'listener');
+      const list = speakerList.concat(listenerList);
+
+      return { totalSessions, list, speakerList, listenerList, refDate };
     }
 
     function changeFooterRankPeriod(period) {
@@ -4226,9 +4656,7 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
     function renderLiveAttendanceRankSection() {
       const container = document.getElementById('live-attendance-rank-section');
       if (!container) return;
-      const { totalSessions, list, refDate } = computeLiveAttendanceRank();
-      const speakerList = list.filter(m => m.zone !== 'listener');
-      const listenerList = list.filter(m => m.zone === 'listener');
+      const { totalSessions, list, speakerList, listenerList, refDate } = computeLiveAttendanceRank();
       const top3 = speakerList.slice(0, 3);
       const restRanks = speakerList.slice(3);
 
@@ -4289,11 +4717,7 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
         '</div>' +
         '<div style="font-size:11.5px;font-weight:700;color:#4338ca;background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;padding:6px 10px;margin-bottom:10px;line-height:1.5;">' +
           '📌 집계 기준: <strong>No.' + String(LIVE_ATT_START_NO).padStart(3, '0') + ' ~ No.' + escLiveHtml(LIVE_SONG_NO || '001') + '</strong> · 파티날짜(<strong>' + escLiveHtml(refDate || '-') + '</strong>) 이전·당일 출석 자동 집계' + (LIVE_ATT_EXCLUDE_ZERO ? ' · 미입력(0명) 곡 제외' : '') + '.' +
-          (LIVE_GSHEET_URL
-            ? (liveHistorySyncedFromSheet
-              ? ' <span style="display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:#dcfce7;color:#166534;border:1px solid #86efac;font-size:10.5px;">☁️ 구글 시트 실시간 누적 연동</span>'
-              : ' <span style="display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-size:10.5px;">📦 내장 기준 (시트 스크립트 업데이트 시 실시간 누적)</span>')
-            : '') +
+
         '</div>' +
         '<div style="font-size:12px;font-weight:800;color:#14532d;margin:4px 0 6px 0;">🎤 스피커 파트 랭킹 (Speaker Part · ' + speakerList.length + '명)</div>' +
         '<div class="print-block att-podium-grid" style="display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;margin-bottom:10px;break-inside:avoid;page-break-inside:avoid;">' +
@@ -4309,7 +4733,7 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
                   '<td style="padding:6px;width:74px;font-weight:700;text-align:center;">' + escLiveHtml(m.rankLabel) + '</td>' +
                   '<td style="padding:6px;display:flex;align-items:center;gap:8px;">' +
                     renderAvatar(m, 26) +
-                    '<strong>' + escLiveHtml(m.name) + '</strong>' +
+                    '<strong>' + escLiveHtml(m.name) + '</strong>' + (m.transitionedFromListener ? ' <span style="font-size:10px;padding:1px 6px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:800;">스피커 전환 (Speaker Transition)</span>' : '') +
                     '<span style="color:#64748b;font-size:11px;">(가입 ' + escLiveHtml(m.firstDate) + ')</span>' +
                   '</td>' +
                   '<td style="padding:6px;text-align:right;">' + m.count + '/' + m.totalSessions + '회 (<strong>' + m.rate + '%</strong>)</td>' +
@@ -4410,6 +4834,11 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
       if (data.presenters && typeof data.presenters === 'object') {
         livePresenters = Object.assign({}, data.presenters);
         safeSetLocal('salvador_presenters_' + LIVE_SONG_NO, JSON.stringify(livePresenters));
+      }
+      if (data.practiceNotes && typeof data.practiceNotes === 'object') {
+        livePracticeNotes = Object.assign({}, livePracticeNotes, data.practiceNotes);
+        persistLivePracticeNotes();
+        renderAllPracticeNoteInputs();
       }
       renderPartyStatusUI();
       renderLiveAttendanceUI();
@@ -4533,6 +4962,80 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
     }
 
     // ==========================================
+    // 4-C. Per-Line Practice Words & Expressions (Salvador / Speakers)
+    // ==========================================
+    const LIVE_PRACTICE_STORAGE_KEY = 'salvador_practice_notes_' + LIVE_SONG_LANG + '_S' + LIVE_SONG_SEASON + '_' + (LIVE_SONG_NO || '001');
+    let livePracticeNotes = (() => {
+      try {
+        const raw = localStorage.getItem(LIVE_PRACTICE_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (_) { return {}; }
+    })();
+
+    function persistLivePracticeNotes() {
+      try { localStorage.setItem(LIVE_PRACTICE_STORAGE_KEY, JSON.stringify(livePracticeNotes || {})); } catch (_) {}
+    }
+
+    function renderAllPracticeNoteInputs() {
+      document.querySelectorAll('.lyric-practice-input').forEach(inp => {
+        const lineNo = String(inp.getAttribute('data-line-no') || '');
+        const val = String((livePracticeNotes && livePracticeNotes[lineNo]) || '');
+        if (document.activeElement !== inp) inp.value = val;
+        const badge = document.querySelector('.lyric-practice-saved-badge[data-line-no="' + lineNo + '"]');
+        if (badge) badge.textContent = val ? '저장됨 ✓' : '';
+        const printEl = document.querySelector('.practice-print-only[data-line-no="' + lineNo + '"]');
+        if (printEl) {
+          printEl.textContent = val ? ('📝 연습 단어·표현: ' + val) : '';
+          printEl.style.display = val ? 'block' : 'none';
+        }
+      });
+    }
+
+    async function postPracticeNoteToSheet(lineNo, noteText) {
+      if (!LIVE_GSHEET_URL) return;
+      try {
+        await fetch(LIVE_GSHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'savePracticeNote',
+            songKey: LIVE_SONG_ID,
+            lang: LIVE_SONG_LANG,
+            season: LIVE_SONG_SEASON,
+            songNo: LIVE_SONG_NO,
+            lineNo: String(lineNo),
+            note: String(noteText || '')
+          })
+        });
+      } catch (_) {}
+    }
+
+    function saveLyricPracticeNoteBtn(btn) {
+      const lineNo = String((btn && btn.getAttribute('data-line-no')) || '');
+      if (!lineNo) return;
+      const inp = document.querySelector('.lyric-practice-input[data-line-no="' + lineNo + '"]');
+      const val = inp ? String(inp.value || '').trim() : '';
+      if (val) livePracticeNotes[lineNo] = val;
+      else delete livePracticeNotes[lineNo];
+      persistLivePracticeNotes();
+      renderAllPracticeNoteInputs();
+      postPracticeNoteToSheet(lineNo, val);
+    }
+
+    function clearLyricPracticeNoteBtn(btn) {
+      const lineNo = String((btn && btn.getAttribute('data-line-no')) || '');
+      if (!lineNo) return;
+      delete livePracticeNotes[lineNo];
+      persistLivePracticeNotes();
+      const inp = document.querySelector('.lyric-practice-input[data-line-no="' + lineNo + '"]');
+      if (inp) inp.value = '';
+      renderAllPracticeNoteInputs();
+      postPracticeNoteToSheet(lineNo, '');
+    }
+
+    // ==========================================
     // 5. Per-Line Presenter Selection / Edit / Save (Synced with Attended Members & Google Sheets)
     // ==========================================
     function renderAllPresenterSelects() {
@@ -4619,6 +5122,7 @@ Attach '뿐이다' directly after nouns, and '-(으)ㄹ 뿐이다' after verb or
         }
       });
       renderLiveSentencesFromPresenters();
+      renderAllPracticeNoteInputs();
     }
 
     function makeLiveSmallTtsBtns(txt, lang, title) {

@@ -1080,15 +1080,17 @@
             <span style="white-space:nowrap;">👥 참석인원(Attendees): <span id="header-att-count">7</span>명</span>
           </div>
           
-            <div style="margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px;">
-              <a href="https://youtu.be/EZUWqZ0d3OI?si=fYJP4kNH8sW6EZK9" target="_blank" class="sheet-pill-badge" style="display:inline-block; background:#dc2626; color:#ffffff; text-decoration:none; font-size:12px; font-weight:700; padding:5px 14px; border-radius:999px;">
-                ▶ YouTube에서 노래 듣기 (Listen on YouTube)
-              </a>
-              <button type="button" onclick="toggleOverseasYtBypass('main')" class="no-print" style="display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:#0f172a;color:#ffffff;border:none;font-weight:700;font-size:12px;cursor:pointer;">
-                🌐 해외 재생/우회 (Overseas Bypass)
-              </button>
+            <div style="margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:7px;">
+              
+                <a href="https://youtu.be/EZUWqZ0d3OI?si=fYJP4kNH8sW6EZK9" target="_blank" class="sheet-pill-badge" style="display:inline-flex; align-items:center; gap:4px; background:#dc2626; color:#ffffff; text-decoration:none; font-size:12px; font-weight:700; padding:6px 14px; border-radius:999px; box-shadow:0 1px 3px rgba(220,38,38,0.28);">
+                  ▶ 학습곡 YouTube 듣기 (Study Song)
+                </a>
+                <button type="button" onclick="toggleOverseasYtBypass('main')" class="no-print" style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:#1e293b;color:#ffffff;border:none;font-weight:700;font-size:11.5px;cursor:pointer;">
+                  🌐 해외 우회
+                </button>
+              
+              
             </div>
-          
           
           <div id="yt-overseas-bypass-panel" class="no-print" style="display:none;width:100%;margin-top:8px;padding:10px 12px;border-radius:12px;background:#0f172a;color:#f8fafc;border:1px solid #334155;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
@@ -1252,87 +1254,93 @@
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:10px;">
-            <!-- SPEAKER ZONE -->
-            <div style="background:#ffffff; border:1.5px solid #86efac; border-left:5px solid #16a34a; border-radius:10px; padding:9px 11px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:7px;">
-                <span style="font-size:0.88em; font-weight:900; color:#14532d;">🎤 Speaker Zone (정기멤버 · 신규멤버 1회 · Rising Star 2회+)</span>
-                <span style="font-size:10.5px; color:#15803d; font-weight:700;">각 행 발표자 선택 리스트 전용</span>
+          <div style="display:grid; grid-template-columns:1fr; gap:9px; margin-bottom:10px;">
+            <!-- SECTION 1: 정기멤버 출석체크란 (Regular Members Only) -->
+            <div style="background:#eef2ff; border:1.5px solid #a5b4fc; border-left:5px solid #4f46e5; border-radius:10px; padding:9px 11px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                <span style="font-size:0.88em; font-weight:900; color:#312e81;">👑 1) 정기멤버 출석체크란 (Regular Members Check-in)</span>
+                <span style="font-size:10.5px; color:#4338ca; font-weight:700;">탭하여 출석 체크/취소 · 발표자 리스트 자동 연동</span>
               </div>
-
-              <div style="font-size:0.8em; font-weight:800; color:#1e40af; margin-bottom:4px;">
-                ① 정기멤버 (Regular Members · 탭하여 체크인/취소):
-              </div>
-              <div id="live-fixed-members-wrap" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+              <div id="live-fixed-members-wrap" style="display:flex; flex-wrap:wrap; gap:6px;">
                 
                   <button type="button" class="live-member-btn" data-member-name="Edwina" onclick="toggleLiveFixedMember(this)"
-                    style="padding:6px 12px; border-radius:999px; border:1px solid #cbd5e1; background:#ffffff; color:#334155; font-size:0.84em; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+                    style="padding:6px 12px; border-radius:999px; border:1px solid #a5b4fc; background:#ffffff; color:#312e81; font-size:0.84em; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
                     Edwina
                   </button>
                 
                   <button type="button" class="live-member-btn" data-member-name="Sharon" onclick="toggleLiveFixedMember(this)"
-                    style="padding:6px 12px; border-radius:999px; border:1px solid #cbd5e1; background:#ffffff; color:#334155; font-size:0.84em; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+                    style="padding:6px 12px; border-radius:999px; border:1px solid #a5b4fc; background:#ffffff; color:#312e81; font-size:0.84em; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
                     Sharon
                   </button>
                 
                   <button type="button" class="live-member-btn" data-member-name="Dinda" onclick="toggleLiveFixedMember(this)"
-                    style="padding:6px 12px; border-radius:999px; border:1px solid #cbd5e1; background:#ffffff; color:#334155; font-size:0.84em; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+                    style="padding:6px 12px; border-radius:999px; border:1px solid #a5b4fc; background:#ffffff; color:#312e81; font-size:0.84em; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
                     Dinda
                   </button>
                 
                   <button type="button" class="live-member-btn" data-member-name="Sherson" onclick="toggleLiveFixedMember(this)"
-                    style="padding:6px 12px; border-radius:999px; border:1px solid #cbd5e1; background:#ffffff; color:#334155; font-size:0.84em; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+                    style="padding:6px 12px; border-radius:999px; border:1px solid #a5b4fc; background:#ffffff; color:#312e81; font-size:0.84em; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
                     Sherson
                   </button>
                 
                   <button type="button" class="live-member-btn" data-member-name="Yunizar" onclick="toggleLiveFixedMember(this)"
-                    style="padding:6px 12px; border-radius:999px; border:1px solid #cbd5e1; background:#ffffff; color:#334155; font-size:0.84em; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+                    style="padding:6px 12px; border-radius:999px; border:1px solid #a5b4fc; background:#ffffff; color:#312e81; font-size:0.84em; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
                     Yunizar
                   </button>
                 
                   <button type="button" class="live-member-btn" data-member-name="Dee" onclick="toggleLiveFixedMember(this)"
-                    style="padding:6px 12px; border-radius:999px; border:1px solid #cbd5e1; background:#ffffff; color:#334155; font-size:0.84em; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+                    style="padding:6px 12px; border-radius:999px; border:1px solid #a5b4fc; background:#ffffff; color:#312e81; font-size:0.84em; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
                     Dee
                   </button>
                 
+              </div>
+            </div>
+
+            <!-- SECTION 2: 신규멤버 등록 및 출석체크란 (Speaker / Listener 선택 + Rising Star) -->
+            <div style="background:#ecfdf5; border:1.5px solid #6ee7b7; border-left:5px solid #059669; border-radius:10px; padding:9px 11px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                <span style="font-size:0.88em; font-weight:900; color:#065f46;">🌱 2) 신규멤버 등록 및 출석체크란 (New Member &amp; Rising Star)</span>
+                <span style="font-size:10.5px; color:#047857; font-weight:700;">Speaker / Listener 선택 등록 · 동명이인 자동 확인</span>
               </div>
 
               <div id="live-rising-star-zone" style="display:none; background:#fffbeb; border:1px solid #fcd34d; border-left:4px solid #d97706; border-radius:8px; padding:7px 9px; margin-bottom:8px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
                   <span style="font-size:0.8em; font-weight:800; color:#92400e;">
-                    ② Rising Star (<span id="live-rising-threshold-label">2</span>회 이상 출석 · 탭하여 체크인/취소)
+                    ✨ Rising Star 출석체크 (<span id="live-rising-threshold-label">2</span>회 이상 출석 · 탭하여 체크인/취소)
                   </span>
                 </div>
                 <div id="live-rising-star-chips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
               </div>
 
-              <div style="font-size:0.8em; font-weight:800; color:#15803d; margin-bottom:4px;">
-                ③ 신규멤버 (New Speaker · 1회) 직접 등록:
-              </div>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <input type="text" id="live-new-member-input" onclick="checkAttendanceAllowedWithAlert()" onkeydown="if(event.key==='Enter') addLiveNewMember('speaker')" placeholder="Speaker 이름 입력 (Enter Speaker name)"
-                  style="flex:1; min-width:150px; padding:7px 10px; border-radius:8px; border:1px solid #86efac; font-size:15px; background:#ffffff; -webkit-appearance:none;" />
-                <button type="button" id="live-add-member-btn" onclick="addLiveNewMember('speaker')"
-                  style="padding:7px 13px; border-radius:8px; border:none; background:#16a34a; color:#ffffff; font-size:0.82em; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
-                  ＋ Speaker 등록
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <select id="live-new-member-role"
+                  style="padding:7px 9px; border-radius:8px; border:1.5px solid #10b981; background:#ffffff; color:#065f46; font-size:13px; font-weight:800; -webkit-appearance:menulist;">
+                  <option value="speaker">🎤 Speaker</option>
+                  <option value="listener">🎧 Listener</option>
+                </select>
+                <input type="text" id="live-new-member-input" onclick="checkAttendanceAllowedWithAlert()" onkeydown="if(event.key==='Enter') addLiveNewMember()" placeholder="신규멤버 이름 입력 (Enter your name)"
+                  style="flex:1; min-width:140px; padding:7px 10px; border-radius:8px; border:1px solid #6ee7b7; font-size:15px; background:#ffffff; -webkit-appearance:none;" />
+                <button type="button" id="live-add-member-btn" onclick="addLiveNewMember()"
+                  style="padding:7px 13px; border-radius:8px; border:none; background:#059669; color:#ffffff; font-size:0.82em; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+                  ＋ 신규 등록·출석
                 </button>
               </div>
             </div>
 
-            <!-- LISTENER ZONE -->
-            <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-left:5px solid #475569; border-radius:10px; padding:9px 11px;">
+            <!-- SECTION 3: 리스너 멤버등록란 (Listener Dedicated Zone · 정규멤버 승급 불가) -->
+            <div style="background:#faf5ff; border:1.5px solid #d8b4fe; border-left:5px solid #7e22ce; border-radius:10px; padding:9px 11px;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-                <span style="font-size:0.86em; font-weight:900; color:#1e293b;">
-                  🎧 Listener Zone (청취자 전용 · <span id="live-listener-count">0</span>명)
+                <span style="font-size:0.86em; font-weight:900; color:#581c87;">
+                  🎧 3) 리스너 멤버등록란 (Listener Zone · <span id="live-listener-count">0</span>명)
                 </span>
-                <span style="font-size:10.5px; color:#64748b; font-weight:700;">청취자만 별도 구성 · 발표자 리스트 제외</span>
+                <span style="font-size:10.5px; color:#7e22ce; font-weight:700;">출석률 반영 · 정규멤버 승급 불가 · 발표자 제외</span>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:7px;">
-                <input type="text" id="live-new-listener-input" onclick="checkAttendanceAllowedWithAlert()" onkeydown="if(event.key==='Enter') addLiveNewMember('listener')" placeholder="청취자(Listener) 이름 입력"
-                  style="flex:1; min-width:150px; padding:6px 10px; border-radius:8px; border:1px solid #94a3b8; font-size:14px; background:#ffffff; -webkit-appearance:none;" />
+                <input type="text" id="live-new-listener-input" onclick="checkAttendanceAllowedWithAlert()" onkeydown="if(event.key==='Enter') addLiveNewMember('listener')" placeholder="리스너(Listener) 이름 입력"
+                  style="flex:1; min-width:150px; padding:6px 10px; border-radius:8px; border:1px solid #c084fc; font-size:14px; background:#ffffff; -webkit-appearance:none;" />
                 <button type="button" id="live-add-listener-btn" onclick="addLiveNewMember('listener')"
-                  style="padding:6px 12px; border-radius:8px; border:none; background:#475569; color:#ffffff; font-size:0.8em; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
-                  🎧 Listener 등록
+                  style="padding:6px 12px; border-radius:8px; border:none; background:#7e22ce; color:#ffffff; font-size:0.8em; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+                  🎧 리스너 등록
                 </button>
               </div>
               <div id="live-listener-zone-chips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
@@ -4640,7 +4648,7 @@ Use '-아서' for bright vowels (ㅏ, ㅗ), '-어서' for other vowels, and '하
       const seenLower = new Set();
       const collect = (rawName) => {
         const nm = String(rawName || '').trim();
-        if (!nm) return;
+        if (!nm || isListenerZoneMember(nm)) return;
         const lw = nm.toLowerCase();
         if (lw === LIVE_HOST_LOWER || fixedLower.has(lw) || seenLower.has(lw)) return;
         seenLower.add(lw);
@@ -5119,19 +5127,33 @@ Use '-아서' for bright vowels (ㅏ, ㅗ), '-어서' for other vowels, and '하
           safeText + ' <span style="font-size:10px;opacity:0.85;">(' + roleLabel + ')</span>' +
           '<button type="button" data-remove-name="' + safeAttr + '" onclick="removeLiveMemberBtn(this)" style="border:none;background:none;color:#e11d48;font-weight:800;cursor:pointer;padding:0 2px;' + (lockInfo.locked ? 'opacity:0.4;' : '') + '">✕</button></span>';
       };
-      if (!speakerAttendees.length) {
-        chipsWrap.innerHTML = '<span style="font-size:12px;color:#94a3b8;">아직 Speaker Zone 출석 인원이 없습니다. (No speaker attendees yet.)</span>';
+      const renderListenerSummaryChip = (a) => {
+        var safeAttr = a.name.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        var safeText = a.name.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        return '<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe;">' +
+          '🎧 ' + safeText + ' <span style="font-size:10px;opacity:0.85;">(Listener)</span>' +
+          '<button type="button" data-remove-name="' + safeAttr + '" onclick="removeLiveMemberBtn(this)" style="border:none;background:none;color:#e11d48;font-weight:800;cursor:pointer;padding:0 2px;' + (lockInfo.locked ? 'opacity:0.4;' : '') + '">✕</button></span>';
+      };
+      if (!liveAttendees.length) {
+        chipsWrap.innerHTML = '<span style="font-size:12px;color:#94a3b8;">아직 출석 등록된 인원이 없습니다. (No attendees yet.)</span>';
       } else {
         chipsWrap.innerHTML =
-          '<div style="width:100%;display:flex;flex-direction:column;gap:6px;">' +
-            '<div><div style="font-size:11px;font-weight:800;color:#1e40af;margin-bottom:4px;">🎤 정기멤버 (Regular · ' + regularSpeakerAtt.length + '명)</div><div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+          '<div style="width:100%;display:flex;flex-direction:column;gap:7px;">' +
+            '<div style="font-size:11.5px;font-weight:900;color:#0f172a;padding:4px 8px;border-radius:7px;background:#f1f5f9;border:1px solid #cbd5e1;">' +
+              '👥 전체 참석인원: <span style="color:#4f46e5;">' + liveAttendees.length + '명</span> ' +
+              '(🎤 Speaker ' + speakerAttendees.length + '명 · 🎧 Listener ' + listenerItems.length + '명)' +
+            '</div>' +
+            '<div><div style="font-size:11px;font-weight:800;color:#3730a3;margin-bottom:4px;">👑 Regular 정기멤버 (Speaker · ' + regularSpeakerAtt.length + '명)</div><div style="display:flex;flex-wrap:wrap;gap:6px;">' +
               (regularSpeakerAtt.length ? regularSpeakerAtt.map(a => renderSpeakerChip(a, 'regular')).join('') : '<span style="font-size:11px;color:#94a3b8;">없음</span>') +
             '</div></div>' +
-            '<div><div style="font-size:11px;font-weight:800;color:#b45309;margin-bottom:4px;">✨ Rising Star (' + risingMin + '회+ · ' + risingSpeakerAtt.length + '명)</div><div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+            '<div><div style="font-size:11px;font-weight:800;color:#b45309;margin-bottom:4px;">✨ Rising Star (Speaker ' + risingMin + '회+ · ' + risingSpeakerAtt.length + '명)</div><div style="display:flex;flex-wrap:wrap;gap:6px;">' +
               (risingSpeakerAtt.length ? risingSpeakerAtt.map(a => renderSpeakerChip(a, 'rising')).join('') : '<span style="font-size:11px;color:#94a3b8;">없음</span>') +
             '</div></div>' +
-            '<div><div style="font-size:11px;font-weight:800;color:#047857;margin-bottom:4px;">🌱 신규멤버 (New 1회 · ' + newSpeakerAtt.length + '명)</div><div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+            '<div><div style="font-size:11px;font-weight:800;color:#047857;margin-bottom:4px;">🌱 신규멤버 (New Speaker · ' + newSpeakerAtt.length + '명)</div><div style="display:flex;flex-wrap:wrap;gap:6px;">' +
               (newSpeakerAtt.length ? newSpeakerAtt.map(a => renderSpeakerChip(a, 'new')).join('') : '<span style="font-size:11px;color:#94a3b8;">없음</span>') +
+            '</div></div>' +
+            '<div><div style="font-size:11px;font-weight:800;color:#6b21a8;margin-bottom:4px;">🎧 Listener 리스너 (' + listenerItems.length + '명)</div><div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+              (listenerItems.length ? listenerItems.map(renderListenerSummaryChip).join('') : '<span style="font-size:11px;color:#94a3b8;">없음</span>') +
             '</div></div>' +
           '</div>';
       }
@@ -5642,36 +5664,95 @@ Use '-아서' for bright vowels (ㅏ, ㅗ), '-어서' for other vowels, and '하
       }
     }
 
+    function getAllKnownServerMemberNamesLower() {
+      const set = new Set();
+      (liveFixedMembers || []).forEach(n => { const s = String(n || '').trim().toLowerCase(); if (s) set.add(s); });
+      (LIVE_MEMBERS_META || []).forEach(m => { const s = String((m && m.name) || '').trim().toLowerCase(); if (s) set.add(s); });
+      (liveAttHistory || []).forEach(sess => {
+        (Array.isArray(sess && sess.attendees) ? sess.attendees : []).forEach(n => {
+          const s = String(n || '').trim().toLowerCase();
+          if (s) set.add(s);
+        });
+      });
+      (liveAttendees || []).forEach(a => { const s = String((a && a.name) || '').trim().toLowerCase(); if (s) set.add(s); });
+      return set;
+    }
+
+    function generateNumberedNewMemberName(baseName, knownLowerSet) {
+      let num = 2;
+      while (knownLowerSet.has((baseName + num).toLowerCase())) {
+        num++;
+      }
+      return baseName + num;
+    }
+
     function addLiveNewMember(zoneMode) {
       if (!checkAttendanceAllowedWithAlert()) return;
-      const isListener = (zoneMode === 'listener');
-      const input = document.getElementById(isListener ? 'live-new-listener-input' : 'live-new-member-input');
-      const name = (input ? input.value : '').trim();
-      if (!name) return;
-      const lowerNm = name.toLowerCase();
+      const roleSel = document.getElementById('live-new-member-role');
+      const effectiveZone = zoneMode || (roleSel ? roleSel.value : 'speaker');
+      const isListener = (effectiveZone === 'listener');
+      const input = document.getElementById(zoneMode === 'listener' ? 'live-new-listener-input' : 'live-new-member-input');
+      const rawName = (input ? input.value : '').trim();
+      if (!rawName) return;
+
+      const knownSet = getAllKnownServerMemberNamesLower();
+      let finalName = rawName;
+
+      if (knownSet.has(rawName.toLowerCase())) {
+        const isYes = confirm(
+          'Salvador 파티가 처음인가요? (서버에 "' + rawName + '" 이름이 이미 있습니다)\n' +
+          'Is this your first time at Salvador\'s party? (Name "' + rawName + '" already exists on server)\n\n' +
+          '• [확인 / Yes]: 기존 "' + rawName + '" 출석률 집계 및 등급 분류' + (isListener ? ' (리스너는 정규멤버 승급 불가)' : ' (Rising Star / Regular 자동 반영)') + '\n' +
+          '• [취소 / No]: 신규 인원으로 이름 뒤에 번호 자동 부여 (예: ' + generateNumberedNewMemberName(rawName, knownSet) + ')'
+        );
+        if (!isYes) {
+          finalName = generateNumberedNewMemberName(rawName, knownSet);
+        }
+      }
+
+      const lowerNm = finalName.toLowerCase();
       if (isListener) {
         liveListeners.add(lowerNm);
       } else {
         liveListeners.delete(lowerNm);
       }
+
       const existingIdx = liveAttendees.findIndex(a => a && String(a.name || '').trim().toLowerCase() === lowerNm);
-      const type = isListener ? '리스너' : (LIVE_FIXED_SET.has(name) ? '고정멤버' : '신규');
+      let memberType = isListener ? '리스너' : (LIVE_FIXED_SET.has(finalName) ? '고정멤버' : '신규');
+
       if (existingIdx < 0) {
-        liveAttendees.push({ name: name, type: type });
+        liveAttendees.push({ name: finalName, type: memberType });
       } else {
-        liveAttendees[existingIdx].type = type;
+        liveAttendees[existingIdx].type = memberType;
       }
-      renderLiveAttendanceUI();
+
       if (!isListener) {
+        const totalDays = countMemberAttendedDaysInHtml(finalName);
+        const risingMin = Math.max(2, parseInt(liveRisingStarThreshold || 2, 10) || 2);
+        const promoDays = Math.max(1, parseInt(livePromotionDays || 30, 10) || 30);
         const promoted = checkAndAutoPromoteGuestsInHtml(true);
-        const finalType = LIVE_FIXED_SET.has(name) ? '고정멤버' : type;
-        syncAttendanceToSheet('add', name, finalType);
-        if (promoted.some(p => p.name.toLowerCase() === lowerNm)) {
-          alert('🎉 축하합니다! "' + name + '" 님이 출석 ' + livePromotionDays + '일 이상을 달성하여 정규멤버(고정멤버)로 자동 승급되었습니다!\nCongratulations! "' + name + '" has been promoted to Regular Member!');
+        if (LIVE_FIXED_SET.has(finalName) || totalDays >= promoDays) {
+          if (!LIVE_FIXED_SET.has(finalName)) {
+            liveFixedMembers.push(finalName);
+            LIVE_FIXED_SET = new Set(liveFixedMembers);
+            syncFixedMembersToSheet(null);
+          }
+          memberType = '고정멤버';
+          const curIdx = liveAttendees.findIndex(a => a && a.name.toLowerCase() === lowerNm);
+          if (curIdx >= 0) liveAttendees[curIdx].type = '고정멤버';
+        }
+        renderLiveAttendanceUI();
+        syncAttendanceToSheet('add', finalName, memberType);
+        if (promoted.some(p => p.name.toLowerCase() === lowerNm) || (memberType === '고정멤버' && totalDays >= promoDays)) {
+          alert('🎉 축하합니다! "' + finalName + '" 님이 출석 ' + promoDays + '회 이상을 달성하여 Regular(정기멤버)로 승급·고정되었습니다!\nCongratulations! "' + finalName + '" is now permanently a Regular Member!');
+        } else if (memberType !== '고정멤버' && totalDays >= risingMin) {
+          alert('✨ "' + finalName + '" 님은 누적 ' + totalDays + '회 출석으로 Rising Star로 분류되었습니다! (Rising Star: ' + totalDays + ' sessions)');
         }
       } else {
-        syncAttendanceToSheet('add', name, '리스너');
+        renderLiveAttendanceUI();
+        syncAttendanceToSheet('add', finalName, '리스너');
       }
+
       if (input) input.value = '';
     }
 
@@ -5732,18 +5813,55 @@ Use '-아서' for bright vowels (ㅏ, ㅗ), '-어서' for other vowels, and '하
       });
     }
 
+    let livePracticeEditIdx = {};
+
+    function parsePracticeItemsFromRaw(rawVal) {
+      const raw = String(rawVal || '').trim();
+      if (!raw) return [];
+      return raw.split(' | ').map(s => s.trim()).filter(Boolean).map(entry => {
+        const m = entry.match(/^\[([^\]]+)\]\s*(.+)$/);
+        if (m) return { author: m[1].trim(), text: m[2].trim() };
+        return { author: 'Salvador', text: entry };
+      });
+    }
+
+    function serializePracticeItems(items) {
+      return (items || [])
+        .filter(it => it && String(it.text || '').trim())
+        .map(it => '[' + String(it.author || 'Salvador').trim() + '] ' + String(it.text || '').trim())
+        .join(' | ');
+    }
+
     function renderAllPracticeNoteInputs() {
       refreshPracticeAuthorOptions();
       document.querySelectorAll('.lyric-practice-input').forEach(inp => {
         const lineNo = String(inp.getAttribute('data-line-no') || '');
         const rawVal = String((livePracticeNotes && livePracticeNotes[lineNo]) || '');
+        const items = parsePracticeItemsFromRaw(rawVal);
+        const editIdx = (typeof livePracticeEditIdx[lineNo] === 'number') ? livePracticeEditIdx[lineNo] : -1;
         const badge = document.querySelector('.lyric-practice-saved-badge[data-line-no="' + lineNo + '"]');
-        if (badge) badge.textContent = rawVal ? '☁️ 웹서버 백업됨 ✓' : '';
+        if (badge) {
+          if (editIdx >= 0) badge.textContent = '✏️ 항목 #' + (editIdx + 1) + ' 편집 중';
+          else badge.textContent = items.length ? ('☁️ ' + items.length + '개 백업됨 ✓') : '';
+        }
+        const saveBtn = document.querySelector('.lyric-practice-bar[data-line-no="' + lineNo + '"] button[onclick*="saveLyricPracticeNoteBtn"]');
+        if (saveBtn) saveBtn.textContent = editIdx >= 0 ? '💾 수정 저장' : '＋ 추가·백업';
+
         const histEl = document.querySelector('.lyric-practice-history[data-line-no="' + lineNo + '"]');
         if (histEl) {
-          if (rawVal) {
-            const parts = rawVal.split(' | ').map(s => s.trim()).filter(Boolean);
-            histEl.innerHTML = parts.map(p => '<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#ffffff;border:1px solid #f59e0b;color:#78350f;font-size:11px;font-weight:700;">' + escLiveHtml(p) + '</span>').join('');
+          if (items.length) {
+            histEl.innerHTML = items.map((it, idx) => {
+              const isEditing = (editIdx === idx);
+              const isAdmin = it.author.toLowerCase() === 'salvador';
+              const bg = isEditing ? '#fef08a' : (isAdmin ? '#fffbeb' : '#f0f9ff');
+              const bd = isEditing ? '#ca8a04' : (isAdmin ? '#f59e0b' : '#7dd3fc');
+              const fg = isAdmin ? '#78350f' : '#0c4a6e';
+              return '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:' + bg + ';border:1px solid ' + bd + ';color:' + fg + ';font-size:11px;font-weight:700;">' +
+                '<span>' + (isAdmin ? '👑 ' : '🎤 ') + escLiveHtml(it.author) + ': ' + escLiveHtml(it.text) + '</span>' +
+                '<button type="button" data-line-no="' + lineNo + '" data-item-idx="' + idx + '" onclick="editLyricPracticeItem(this.getAttribute(&quot;data-line-no&quot;), Number(this.getAttribute(&quot;data-item-idx&quot;)))" style="border:none;background:none;color:#1d4ed8;cursor:pointer;padding:0 2px;font-size:11px;font-weight:800;" title="편집 (Edit)">✏️</button>' +
+                '<button type="button" data-line-no="' + lineNo + '" data-item-idx="' + idx + '" onclick="deleteLyricPracticeItem(this.getAttribute(&quot;data-line-no&quot;), Number(this.getAttribute(&quot;data-item-idx&quot;)))" style="border:none;background:none;color:#dc2626;cursor:pointer;padding:0 2px;font-size:11px;font-weight:800;" title="삭제 (Delete)">✕</button>' +
+              '</span>';
+            }).join('');
             histEl.style.display = 'flex';
           } else {
             histEl.innerHTML = '';
@@ -5756,6 +5874,42 @@ Use '-아서' for bright vowels (ㅏ, ㅗ), '-어서' for other vowels, and '하
           printEl.style.display = rawVal ? 'block' : 'none';
         }
       });
+    }
+
+    function editLyricPracticeItem(lineNo, idx) {
+      const items = parsePracticeItemsFromRaw(livePracticeNotes[lineNo] || '');
+      if (idx < 0 || idx >= items.length) return;
+      livePracticeEditIdx[lineNo] = idx;
+      const inp = document.querySelector('.lyric-practice-input[data-line-no="' + lineNo + '"]');
+      const authSel = document.querySelector('.lyric-practice-author[data-line-no="' + lineNo + '"]');
+      if (authSel) {
+        const exists = Array.from(authSel.options).some(o => o.value === items[idx].author);
+        if (!exists) {
+          const opt = document.createElement('option');
+          opt.value = items[idx].author;
+          opt.textContent = '🎤 Speaker: ' + items[idx].author;
+          authSel.appendChild(opt);
+        }
+        authSel.value = items[idx].author;
+      }
+      if (inp) {
+        inp.value = items[idx].text;
+        inp.focus();
+      }
+      renderAllPracticeNoteInputs();
+    }
+
+    function deleteLyricPracticeItem(lineNo, idx) {
+      const items = parsePracticeItemsFromRaw(livePracticeNotes[lineNo] || '');
+      if (idx < 0 || idx >= items.length) return;
+      items.splice(idx, 1);
+      delete livePracticeEditIdx[lineNo];
+      const serialized = serializePracticeItems(items);
+      if (serialized) livePracticeNotes[lineNo] = serialized;
+      else delete livePracticeNotes[lineNo];
+      persistLivePracticeNotes();
+      renderAllPracticeNoteInputs();
+      postPracticeNoteToSheet(lineNo, serialized, 'Salvador');
     }
 
     async function postPracticeNoteToSheet(lineNo, noteText, authorName) {
@@ -5787,9 +5941,15 @@ Use '-아서' for bright vowels (ㅏ, ㅗ), '-어서' for other vowels, and '하
       const author = authSel ? String(authSel.value || 'Salvador').trim() : 'Salvador';
       const val = inp ? String(inp.value || '').trim() : '';
       if (!val) return;
-      const tagged = '[' + author + '] ' + val;
-      const prev = String((livePracticeNotes && livePracticeNotes[lineNo]) || '').trim();
-      const combined = prev ? (prev + ' | ' + tagged) : tagged;
+      const items = parsePracticeItemsFromRaw(livePracticeNotes[lineNo] || '');
+      const editIdx = (typeof livePracticeEditIdx[lineNo] === 'number') ? livePracticeEditIdx[lineNo] : -1;
+      if (editIdx >= 0 && editIdx < items.length) {
+        items[editIdx] = { author: author, text: val };
+        delete livePracticeEditIdx[lineNo];
+      } else {
+        items.push({ author: author, text: val });
+      }
+      const combined = serializePracticeItems(items);
       livePracticeNotes[lineNo] = combined;
       if (inp) inp.value = '';
       persistLivePracticeNotes();
@@ -5800,6 +5960,14 @@ Use '-아서' for bright vowels (ㅏ, ㅗ), '-어서' for other vowels, and '하
     function clearLyricPracticeNoteBtn(btn) {
       const lineNo = String((btn && btn.getAttribute('data-line-no')) || '');
       if (!lineNo) return;
+      if (typeof livePracticeEditIdx[lineNo] === 'number') {
+        delete livePracticeEditIdx[lineNo];
+        const inp = document.querySelector('.lyric-practice-input[data-line-no="' + lineNo + '"]');
+        if (inp) inp.value = '';
+        renderAllPracticeNoteInputs();
+        return;
+      }
+      if (!confirm('#' + lineNo + '행의 학습 단어·표현 기록을 모두 삭제할까요?')) return;
       delete livePracticeNotes[lineNo];
       persistLivePracticeNotes();
       const inp = document.querySelector('.lyric-practice-input[data-line-no="' + lineNo + '"]');

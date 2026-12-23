@@ -1129,11 +1129,29 @@
               <button type="button" onclick="openAdminStatusEdit()" style="background:#334155; color:#fff; border:none; border-radius:999px; padding:4px 10px; font-size:11px; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
                 🔐 관리자 편집 (Admin)
               </button>
+              <button type="button" id="btn-admin-top-close" onclick="closeAdminStatusEdit()" style="display:none; background:#e11d48; color:#fff; border:none; border-radius:999px; padding:4px 10px; font-size:11px; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+                ✕ 수정후 닫기 (Close)
+              </button>
             </div>
           </div>
 
           <!-- Admin Edit Panel (Party Status + Study Date + Fixed Member Management, synced with Google Sheets) -->
           <div id="live-admin-edit-panel" style="display:none; background:#f8fafc; border:1px solid #94a3b8; border-radius:10px; padding:10px 12px; margin-bottom:10px;">
+          <!-- Admin Test Mode (Force Unlock All Locked Features & Restore Pre-Test State) -->
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:9px; padding:8px 10px; border-radius:8px; background:#eff6ff; border:1.5px solid #93c5fd;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+              <span style="font-size:11.5px; font-weight:900; color:#1e3a8a;">🧪 관리자 테스트 (Test Mode):</span>
+              <button type="button" id="btn-admin-test-enable" onclick="enableAdminTestMode()"
+                style="padding:4px 10px; border-radius:7px; border:none; background:#2563eb; color:#ffffff; font-size:11.5px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+                🔓 관리자 테스트 (강제활성화)
+              </button>
+              <button type="button" id="btn-admin-test-restore" onclick="restoreFromAdminTestMode()" disabled
+                style="padding:4px 10px; border-radius:7px; border:1px solid #cbd5e1; background:#e2e8f0; color:#64748b; font-size:11.5px; font-weight:800; cursor:not-allowed; -webkit-appearance:none; touch-action:manipulation;">
+                ↺ 복원 (Restore)
+              </button>
+            </div>
+            <span id="admin-test-mode-badge" style="font-size:10.5px; font-weight:800; color:#475569;">대기 중 (파티일자·종결 잠금 강제해제 테스트)</span>
+          </div>
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:8px; padding-bottom:8px; border-bottom:1px dashed #fde68a;">
             <span style="font-size:11.5px; font-weight:800; color:#92400e;">✨ 라이징 스타 기준횟수:</span>
             <input type="number" id="admin-rising-threshold-input" min="1" max="50" value="2"
@@ -4274,7 +4292,78 @@ Use '-아서' for bright vowels (ㅏ, ㅗ), '-어서' for other vowels, and '하
       return Boolean(panel && panel.style.display !== 'none' && panel.style.display !== '');
     }
 
+    let liveAdminTestMode = false;
+    let liveAdminTestSnapshot = null;
+
+    function updateAdminTestModeUI() {
+      const enBtn = document.getElementById('btn-admin-test-enable');
+      const resBtn = document.getElementById('btn-admin-test-restore');
+      const badge = document.getElementById('admin-test-mode-badge');
+      if (enBtn) {
+        enBtn.disabled = liveAdminTestMode;
+        enBtn.style.opacity = liveAdminTestMode ? '0.6' : '1';
+        enBtn.textContent = liveAdminTestMode ? '🧪 테스트 모드 활성 중' : '🔓 관리자 테스트 (강제활성화)';
+      }
+      if (resBtn) {
+        resBtn.disabled = !liveAdminTestMode;
+        resBtn.style.background = liveAdminTestMode ? '#e11d48' : '#e2e8f0';
+        resBtn.style.color = liveAdminTestMode ? '#ffffff' : '#64748b';
+        resBtn.style.borderColor = liveAdminTestMode ? '#be123c' : '#cbd5e1';
+        resBtn.style.cursor = liveAdminTestMode ? 'pointer' : 'not-allowed';
+      }
+      if (badge) {
+        badge.textContent = liveAdminTestMode
+          ? '✅ 강제활성화됨 (테스트 중 서버 미전송 · [↺ 복원]으로 원상복구)'
+          : '대기 중 (파티일자·종결 잠금 강제해제 테스트)';
+        badge.style.color = liveAdminTestMode ? '#b91c1c' : '#475569';
+      }
+    }
+
+    function enableAdminTestMode() {
+      if (liveAdminTestMode) return;
+      liveAdminTestSnapshot = {
+        partyStatus: livePartyStatus,
+        songDate: liveSongDate,
+        attendanceClosed: liveAttendanceClosed,
+        attendees: JSON.parse(JSON.stringify(liveAttendees || [])),
+        listeners: Array.from(liveListeners || []),
+        fixedMembers: (liveFixedMembers || []).slice(),
+        presenters: JSON.parse(JSON.stringify(livePresenters || {})),
+        practiceNotes: JSON.parse(JSON.stringify(livePracticeNotes || {}))
+      };
+      liveAdminTestMode = true;
+      updateAdminTestModeUI();
+      renderLivePartyStatusUI();
+      renderLiveAttendanceUI();
+      renderAllPresenterSelects();
+      renderAllPracticeNoteInputs();
+      setLiveBadge('🧪 관리자 테스트 모드 (강제활성화)', false);
+    }
+
+    function restoreFromAdminTestMode() {
+      if (!liveAdminTestMode || !liveAdminTestSnapshot) return;
+      const snap = liveAdminTestSnapshot;
+      livePartyStatus = snap.partyStatus;
+      liveSongDate = snap.songDate;
+      liveAttendanceClosed = snap.attendanceClosed;
+      liveAttendees = JSON.parse(JSON.stringify(snap.attendees || []));
+      liveListeners = new Set(snap.listeners || []);
+      liveFixedMembers = (snap.fixedMembers || []).slice();
+      LIVE_FIXED_SET = new Set(liveFixedMembers);
+      livePresenters = JSON.parse(JSON.stringify(snap.presenters || {}));
+      livePracticeNotes = JSON.parse(JSON.stringify(snap.practiceNotes || {}));
+      liveAdminTestMode = false;
+      liveAdminTestSnapshot = null;
+      updateAdminTestModeUI();
+      renderLivePartyStatusUI();
+      renderLiveAttendanceUI();
+      renderAllPresenterSelects();
+      renderAllPracticeNoteInputs();
+      setLiveBadge('↺ 테스트 전 상태 복원 완료', true);
+    }
+
     function isPresenterLocked() {
+      if (liveAdminTestMode) return false;
       return livePartyStatus === 'closed' && !isAdminPanelOpen();
     }
 
@@ -4297,6 +4386,9 @@ Use '-아서' for bright vowels (ㅏ, ㅗ), '-어서' for other vowels, and '하
     }
 
     function getAttendanceLockReason() {
+      if (liveAdminTestMode) {
+        return { locked: false, reason: 'admin_test', banner: '', alertMsg: '' };
+      }
       if (livePartyStatus === 'closed') {
         return {
           locked: true,
@@ -4766,12 +4858,17 @@ Use '-아서' for bright vowels (ㅏ, ㅗ), '-어서' for other vowels, and '하
       renderAdminFixedMembersList();
       renderAdminForceAttendanceUI();
       if (panel) panel.style.display = 'block';
+      const topCloseBtn = document.getElementById('btn-admin-top-close');
+      if (topCloseBtn) topCloseBtn.style.display = 'inline-flex';
+      updateAdminTestModeUI();
       renderAllPresenterSelects();
     }
 
     function closeAdminStatusEdit() {
       const panel = document.getElementById('live-admin-edit-panel');
       if (panel) panel.style.display = 'none';
+      const topCloseBtn = document.getElementById('btn-admin-top-close');
+      if (topCloseBtn) topCloseBtn.style.display = 'none';
       renderAllPresenterSelects();
     }
 
@@ -5491,6 +5588,10 @@ Use '-아서' for bright vowels (ㅏ, ㅗ), '-어서' for other vowels, and '하
     }
 
     async function syncAttendanceToSheet(action, name, type) {
+      if (liveAdminTestMode) {
+        setLiveBadge('🧪 테스트 모드 (서버 미전송)', false);
+        return;
+      }
       liveLastLocalEditAt = Date.now();
       safeSetLocal('salvador_att_' + LIVE_SONG_NO, JSON.stringify(liveAttendees));
       if (!LIVE_GSHEET_URL) {
@@ -5920,6 +6021,7 @@ Use '-아서' for bright vowels (ㅏ, ㅗ), '-어서' for other vowels, and '하
     }
 
     async function postPracticeNoteToSheet(lineNo, noteText, authorName) {
+      if (liveAdminTestMode) return;
       if (!LIVE_GSHEET_URL) return;
       try {
         await fetch(LIVE_GSHEET_URL, {

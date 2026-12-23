@@ -1100,13 +1100,13 @@ style="padding:4px 10px; border-radius:7px; border:1px solid #cbd5e1; background
 </div>
 <span id="admin-test-mode-badge" style="font-size:10.5px; font-weight:800; color:#475569;">대기 중 (파티일자·종결 잠금 강제해제 테스트)</span>
 </div>
-<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:8px; padding-bottom:8px; border-bottom:1px dashed #fde68a;">
-<span style="font-size:11.5px; font-weight:800; color:#92400e;">✨ 라이징 스타 기준횟수:</span>
-<input type="number" id="admin-rising-threshold-input" min="1" max="50" value="2"
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:8px; padding:7px 9px; border-radius:8px; background:#fffbeb; border:1px solid #fcd34d;">
+<span style="font-size:11.5px; font-weight:800; color:#92400e;">✨ 라이징 스타 기준 (스피커 참여 · 서버연동):</span>
+<input type="number" id="admin-rising-threshold-input" min="1" max="365" value="2"
 style="width:64px; padding:4px 6px; border-radius:6px; border:1px solid #f59e0b; font-size:12px; font-weight:800; text-align:center; background:#ffffff;" />
-<span style="font-size:11px; color:#78350f; font-weight:700;">회 이상 출석 시 선택메뉴 노출</span>
+<span style="font-size:11px; color:#78350f; font-weight:700;">회 이상 (모든 노래 적용)</span>
 <button type="button" onclick="saveAdminRisingStarThreshold()"
-style="padding:4px 10px; border-radius:6px; border:none; background:#d97706; color:#fff; font-size:11.5px; font-weight:800; cursor:pointer;">저장</button>
+style="padding:4px 10px; border-radius:6px; border:none; background:#d97706; color:#fff; font-size:11.5px; font-weight:800; cursor:pointer;">💾 저장·서버반영</button>
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:7px;">
 <div style="font-size:0.84em; font-weight:800; color:#0f172a;">
@@ -1182,14 +1182,14 @@ style="flex:1; min-width:150px; padding:6px 10px; border-radius:8px; border:1px 
 ＋ 고정멤버 추가 (Add)
 </button>
 </div>
-<!-- Auto-Promotion Threshold Days Setting (Admin) -->
+<!-- Auto-Promotion Threshold Speaker Count Setting (Admin, Server Synced) -->
 <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:8px; padding:7px 9px; border-radius:8px; background:#fefce8; border:1px solid #fde047;">
-<span style="font-size:11.5px; font-weight:800; color:#854d0e; white-space:nowrap;">🏅 정규멤버 승급 기준일 (Auto-Promote Days):</span>
+<span style="font-size:11.5px; font-weight:800; color:#854d0e; white-space:nowrap;">🏅 정규멤버 기준 (스피커 참여 · 서버연동):</span>
 <input type="number" id="live-promotion-days-input" min="1" max="365" value="30"
-style="width:70px; padding:4px 8px; border-radius:8px; border:1px solid #eab308; font-size:13px; font-weight:800; text-align:center; background:#ffffff; color:#0f172a;" />
-<span style="font-size:11.5px; font-weight:700; color:#713f12;">일 이상 (days+)</span>
+style="width:66px; padding:4px 8px; border-radius:8px; border:1px solid #eab308; font-size:13px; font-weight:800; text-align:center; background:#ffffff; color:#0f172a;" />
+<span style="font-size:11.5px; font-weight:700; color:#713f12;">회 이상 (모든 노래 적용)</span>
 <button type="button" onclick="saveAdminPromotionDays()" style="background:#ca8a04; color:#fff; border:none; border-radius:8px; padding:5px 11px; font-size:11.5px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
-💾 기준일 저장 (Save)
+💾 저장·서버반영
 </button>
 </div>
 <!-- Promote Non-Regular (Guest) Member to Regular (Fixed) Member -->
@@ -1209,7 +1209,7 @@ style="width:70px; padding:4px 8px; border-radius:8px; border:1px solid #eab308;
 <div id="live-attendance-lock-banner" style="display:none; background:#fff1f2; border:1px solid #fda4af; color:#9f1239; border-radius:8px; padding:8px 10px; font-size:0.82em; font-weight:700; margin-bottom:9px; line-height:1.45;"></div>
 <!-- Auto-Promotion Rule & Celebration Banner -->
 <div id="live-promotion-notice" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e40af; border-radius:8px; padding:6px 10px; font-size:11.5px; font-weight:700; margin-bottom:8px; line-height:1.4;">
-🏅 비정규멤버 출석 <strong>30일</strong> 이상 달성 시 정규멤버(고정멤버)로 자동 승급됩니다. (Auto-promotion at 30+ attendance days)
+🏅 스피커 참여 <strong>30회</strong> 이상 달성 시 정규멤버 자동 승급 · ✨ 라이징 스타 기준 <strong>2회</strong> (Speaker count · Server synced)
 </div>
 <div id="live-promotion-alert" style="display:none; background:#fefce8; border:1px solid #facc15; color:#854d0e; border-radius:8px; padding:8px 10px; font-size:12px; font-weight:800; margin-bottom:8px; line-height:1.45;"></div>
 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
@@ -3871,15 +3871,15 @@ const LIVE_SONG_NO = "093";
 const LIVE_SONG_KEY = "093_2027-04-25";
 const LIVE_STORAGE_SCOPE = (LIVE_SONG_LANG === "KR" && LIVE_SONG_SEASON === 1) ? LIVE_SONG_NO : (LIVE_SONG_LANG + "_S" + LIVE_SONG_SEASON + "_" + LIVE_SONG_NO);
 const LIVE_HOST_LOWER = "salvador";
-const LIVE_ATT_HISTORY_EMBEDDED = [{"id":"song_1796469739913_4lcy7","season":1,"songNo":"073","songKey":"073_2026-12-06","date":"2026-12-06","attendees":["Dinda","Antonella","Sherson","Sharon","Edwina","Dee"]},{"id":"song_1796548347430_ic9u6","season":1,"songNo":"074","songKey":"074_2026-12-13","date":"2026-12-13","attendees":["Sherson","Sharon","Dinda","Dee"]},{"id":"song_1796559672869_kyfjk","season":1,"songNo":"078","songKey":"078_2027-01-10","date":"2027-01-10","attendees":[]},{"id":"song_1796560342601_85gmi","season":1,"songNo":"076","songKey":"076_2026-12-27","date":"2026-12-27","attendees":[]},{"id":"song_1796603473847_jb7y9","season":1,"songNo":"077","songKey":"077_2027-01-03","date":"2027-01-03","attendees":[]},{"id":"song_1796603498567_8vw2f","season":1,"songNo":"084","songKey":"084_2027-02-21","date":"2027-02-21","attendees":[]},{"id":"song_1796603513593_ta4xp","season":1,"songNo":"079","songKey":"079_2027-01-17","date":"2027-01-17","attendees":[]},{"id":"song_1796607018762_mcduv","season":1,"songNo":"080","songKey":"080_2027-01-24","date":"2027-01-24","attendees":[]},{"id":"song_1796607064451_4plc6","season":1,"songNo":"081","songKey":"081_2027-01-31","date":"2027-01-31","attendees":[]},{"id":"song_1796607079676_00qdg","season":1,"songNo":"082","songKey":"082_2027-02-07","date":"2027-02-07","attendees":[]},{"id":"song_1796607097673_a1avx","season":1,"songNo":"083","songKey":"083_2027-02-14","date":"2027-02-14","attendees":[]},{"id":"song_1796607118657_7033l","season":1,"songNo":"075","songKey":"075_2026-12-20","date":"2026-12-20","attendees":["Dee","Sherson","Sunsun","Sharon","Kay","수민","Olyvia"]},{"id":"song_1796607134579_f4djn","season":1,"songNo":"085","songKey":"085_2027-02-28","date":"2027-02-28","attendees":[]},{"id":"song_1796607150432_5hobf","season":1,"songNo":"086","songKey":"086_2027-03-07","date":"2027-03-07","attendees":[]},{"id":"song_1796607171028_ro12k","season":1,"songNo":"087","songKey":"087_2027-03-14","date":"2027-03-14","attendees":[]},{"id":"song_1796607189790_09u4p","season":1,"songNo":"088","songKey":"088_2027-03-21","date":"2027-03-21","attendees":[]},{"id":"song_1796607206358_2lvng","season":1,"songNo":"089","songKey":"089_2027-03-28","date":"2027-03-28","attendees":[]},{"id":"song_1796607227694_ul89z","season":1,"songNo":"090","songKey":"090_2027-04-04","date":"2027-04-04","attendees":[]},{"id":"song_1796607252696_wwgyp","season":1,"songNo":"091","songKey":"091_2027-04-11","date":"2027-04-11","attendees":[]},{"id":"song_1796607274382_kiui1","season":1,"songNo":"092","songKey":"092_2027-04-18","date":"2027-04-18","attendees":[]},{"id":"song_1796607285728_b4v6h","season":1,"songNo":"093","songKey":"093_2027-04-25","date":"2027-04-25","attendees":[]},{"id":"song_1796607301082_7l2of","season":1,"songNo":"094","songKey":"094_2027-05-02","date":"2027-05-02","attendees":[]},{"id":"song_1796607315855_g5ldk","season":1,"songNo":"095","songKey":"095_2027-05-09","date":"2027-05-09","attendees":[]},{"id":"song_1796607328965_m6swa","season":1,"songNo":"096","songKey":"096_2027-05-16","date":"2027-05-16","attendees":[]},{"id":"song_1796607340465_lsg72","season":1,"songNo":"097","songKey":"097_2027-05-23","date":"2027-05-23","attendees":[]},{"id":"song_1796607353349_uzenl","season":1,"songNo":"098","songKey":"098_2027-05-30","date":"2027-05-30","attendees":[]},{"id":"song_1797249316854_zvwv9","season":1,"songNo":"001","songKey":"001_2025-01-12","date":"2025-01-12","attendees":[]},{"id":"song_1796607364469_ibu58","season":1,"songNo":"099","songKey":"099_2027-06-06","date":"2027-06-06","attendees":[]},{"id":"song_1796607376869_rex5p","season":1,"songNo":"100","songKey":"100_2027-06-13","date":"2027-06-13","attendees":[]},{"id":"song_1797157576427_h1pyw","season":1,"songNo":"102","songKey":"102_2027-06-27","date":"2027-06-27","attendees":[]}];
+const LIVE_ATT_HISTORY_EMBEDDED = [{"id":"song_1796469739913_4lcy7","season":1,"songNo":"073","songKey":"073_2026-12-06","date":"2026-12-06","attendees":["Dinda","Antonella","Sherson","Sharon","Edwina","Dee"],"listenerAttendees":[]},{"id":"song_1796548347430_ic9u6","season":1,"songNo":"074","songKey":"074_2026-12-13","date":"2026-12-13","attendees":["Sherson","Sharon","Dinda","Dee"],"listenerAttendees":[]},{"id":"song_1796559672869_kyfjk","season":1,"songNo":"078","songKey":"078_2027-01-10","date":"2027-01-10","attendees":[],"listenerAttendees":[]},{"id":"song_1796560342601_85gmi","season":1,"songNo":"076","songKey":"076_2026-12-27","date":"2026-12-27","attendees":[],"listenerAttendees":[]},{"id":"song_1796603473847_jb7y9","season":1,"songNo":"077","songKey":"077_2027-01-03","date":"2027-01-03","attendees":[],"listenerAttendees":[]},{"id":"song_1796603498567_8vw2f","season":1,"songNo":"084","songKey":"084_2027-02-21","date":"2027-02-21","attendees":[],"listenerAttendees":[]},{"id":"song_1796603513593_ta4xp","season":1,"songNo":"079","songKey":"079_2027-01-17","date":"2027-01-17","attendees":[],"listenerAttendees":[]},{"id":"song_1796607018762_mcduv","season":1,"songNo":"080","songKey":"080_2027-01-24","date":"2027-01-24","attendees":[],"listenerAttendees":[]},{"id":"song_1796607064451_4plc6","season":1,"songNo":"081","songKey":"081_2027-01-31","date":"2027-01-31","attendees":[],"listenerAttendees":[]},{"id":"song_1796607079676_00qdg","season":1,"songNo":"082","songKey":"082_2027-02-07","date":"2027-02-07","attendees":[],"listenerAttendees":[]},{"id":"song_1796607097673_a1avx","season":1,"songNo":"083","songKey":"083_2027-02-14","date":"2027-02-14","attendees":[],"listenerAttendees":[]},{"id":"song_1796607118657_7033l","season":1,"songNo":"075","songKey":"075_2026-12-20","date":"2026-12-20","attendees":["Dee","Sherson","Sunsun","Sharon","Kay","수민","Olyvia"],"listenerAttendees":["수민","Olyvia"]},{"id":"song_1796607134579_f4djn","season":1,"songNo":"085","songKey":"085_2027-02-28","date":"2027-02-28","attendees":[],"listenerAttendees":[]},{"id":"song_1796607150432_5hobf","season":1,"songNo":"086","songKey":"086_2027-03-07","date":"2027-03-07","attendees":[],"listenerAttendees":[]},{"id":"song_1796607171028_ro12k","season":1,"songNo":"087","songKey":"087_2027-03-14","date":"2027-03-14","attendees":[],"listenerAttendees":[]},{"id":"song_1796607189790_09u4p","season":1,"songNo":"088","songKey":"088_2027-03-21","date":"2027-03-21","attendees":[],"listenerAttendees":[]},{"id":"song_1796607206358_2lvng","season":1,"songNo":"089","songKey":"089_2027-03-28","date":"2027-03-28","attendees":[],"listenerAttendees":[]},{"id":"song_1796607227694_ul89z","season":1,"songNo":"090","songKey":"090_2027-04-04","date":"2027-04-04","attendees":[],"listenerAttendees":[]},{"id":"song_1796607252696_wwgyp","season":1,"songNo":"091","songKey":"091_2027-04-11","date":"2027-04-11","attendees":[],"listenerAttendees":[]},{"id":"song_1796607274382_kiui1","season":1,"songNo":"092","songKey":"092_2027-04-18","date":"2027-04-18","attendees":[],"listenerAttendees":[]},{"id":"song_1796607285728_b4v6h","season":1,"songNo":"093","songKey":"093_2027-04-25","date":"2027-04-25","attendees":[],"listenerAttendees":[]},{"id":"song_1796607301082_7l2of","season":1,"songNo":"094","songKey":"094_2027-05-02","date":"2027-05-02","attendees":[],"listenerAttendees":[]},{"id":"song_1796607315855_g5ldk","season":1,"songNo":"095","songKey":"095_2027-05-09","date":"2027-05-09","attendees":[],"listenerAttendees":[]},{"id":"song_1796607328965_m6swa","season":1,"songNo":"096","songKey":"096_2027-05-16","date":"2027-05-16","attendees":[],"listenerAttendees":[]},{"id":"song_1796607340465_lsg72","season":1,"songNo":"097","songKey":"097_2027-05-23","date":"2027-05-23","attendees":[],"listenerAttendees":[]},{"id":"song_1796607353349_uzenl","season":1,"songNo":"098","songKey":"098_2027-05-30","date":"2027-05-30","attendees":[],"listenerAttendees":[]},{"id":"song_1797249316854_zvwv9","season":1,"songNo":"001","songKey":"001_2025-01-12","date":"2025-01-12","attendees":[],"listenerAttendees":[]},{"id":"song_1796607364469_ibu58","season":1,"songNo":"099","songKey":"099_2027-06-06","date":"2027-06-06","attendees":[],"listenerAttendees":[]},{"id":"song_1796607376869_rex5p","season":1,"songNo":"100","songKey":"100_2027-06-13","date":"2027-06-13","attendees":[],"listenerAttendees":[]},{"id":"song_1797157576427_h1pyw","season":1,"songNo":"102","songKey":"102_2027-06-27","date":"2027-06-27","attendees":[],"listenerAttendees":[]}];
 let liveAttHistory = LIVE_ATT_HISTORY_EMBEDDED.slice();
 let liveHistorySyncedFromSheet = false;
 const LIVE_MEMBERS_META = [{"name":"Dinda","type":"regular","firstDate":"2025-08-31","icon":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEoUlEQVR4AeyZW4jUVhjH/yeZzOzsusLaC9aullqsUESKbaG7fWgrLVJoqyKCN3xQ0DfBFx/0QXxQ0SffvKOgqKAoCiqCCiKKCLoqIl5RvKAieN3Zy0xmjucsZnEmWeLGZL4kfsMcknxnzvmS348vySRGYRskNzoGBvhDSoAFkOIHWAALICZAnJ4rgAUQEyBOzxXAAogJEKfnCmABBARilJIrgFgGC2ABxASI03MFsABiAsTpuQJYADEB4vRcASyAmABxeq6AT0cA8ZHGND1XALEYFsACiAkQp+cKYAHEBIjTcwWwAGICxOm5AlgAMQHi9FwBEQvwm54F+BGKuJ8FRAzYb3oW4Eco4v5YCsi2b0TD5Mv+7f8O5CbuhzVhJcyvJkaMKprpYylANH8Ho2W8fxv2I8xRU2GNX4rcpOPIz3qO3J/7YA7/IxpaEcwaSwHBjlNAZFtgfjMNub+PIvf7boim1mBT1XFUigS8R81sgPntDDRMOgnz63/e64jfajoFvOMsho5Btn1TrCUkSkD53l4UT8/tb6Urq1B5dg6wu94hdy/0acj6aTXE0O/dnTGIJEqALL2GfWdHfytdXIaew23oPjAW5bt7gHKPJ1KjZRysHxZ59lEHEyVgIFiy8BC9p2ai1LEcsvgKQM1HmDBb/4Xxxa81HfSbBv0uhLcHpatrUX5wEJBl16SicQTMUVNccepAqgRomPb19dAVodermmHB/LK9KhSHjdQJ0Bdl3bzgiqaRMD7/xauLLJY6AZpk5eU1dUHu1avVTf1RM9StaXWQdiuVAuSb2+oy4L4jEmYWorGVlnhN9nQK6H4C2J01h6o21d0QrCFqJT7fVAqID17/PWEB/owi/QULiBSv/+SpFCDyw4GMx7leSqBi+1Op4y+M8HLFZyZ9p6PveGr3SFaKkJ13a8Ok26kUYKg3ZVDvBFxk1XOiSuc9V5gykDoB+rGz+GyCYipUq/7Kwn1Unp6uDhJvpU6ANXYhjObRbqyygsrzDnecOJIqAfr1o34VCfXgrZar7HmmnpQerg2Tb6dGQGbMfGR/26IeNYzwgCrVqecUyo+OevTRhhItQDS1whq3BA3/XUC2bcMA8AH9eNq+sZGW9ADZEyUgM3oW8rNf97XGOQXkp9+H9fMaGPqia2Q8D1EWX0K/Oy4/PunZTx1MlACYeQirua8h06jYue90VLD/K0tvYF9bB/vGhv5Y3FaSJWAQ9PRpp3R+MUqXVgxiVP1/mjoBsvgC9q1t6DnSppZbIyf6sQkSLkA927ELfRfZ8oNDKJ5dgO5dw1A8M68v9rFw6jE+lgJ6j/2Fru3iA5qBrp1D0L13JHpPTIZ9c3M9mIWaI5YCQj3CmE/GAogFsQAWQEyAOD1XAAsgJkCcniuABRATIE6fzAoghhZmehYQJs0Ac7GAANDCHMICwqQZYC4WEABamENYQJg0A8zFAgJAC3MICwiTZoC5WEAAaGEOYQFh0gwwFwsIAC3MIYMQEGZansshwAIcEkRLFkAE3knLAhwSREsWQATeScsCHBJESxZABN5JywIcEkRLFkAE3knLAhwSREsW4AM+6u63AAAA//+r/KKMAAAABklEQVQDAN2l6/C92E2aAAAAAElFTkSuQmCC"},{"name":"Edwina","type":"regular","firstDate":"2025-01-19","icon":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACsUlEQVR4AeyavUpdQRhFR6+5cNOE/JEIIZA+CeQRkiYkpEuRV0iRPECCoFY2toJaib2IjdpoI4K2For2/lQiinpVUFEYUDxwnDkzZ8/gEoYjHr/Zd9ZiN8Pt3PrWd8HSMeg0/EgJIECK3xgEIEBMQBxPAxAgJiCOpwEIEBMQx9MABAgIJBRJA8QyEIAAMQFxPA1AgJiAOJ4GIEBMQBxPAxAgJiCOpwEPR4D4pInG0wCxGAQgQExAHE8DECAmII6nAQgQExDH0wAEiAmI42lAZAFl2yOgjFDk9wiIDLhsewSUEYr8PmkBT/7+MC+GfldeT3t+Rcbov33SAhrdz8yjd68qr643z/0JRZ5MWkDksyexPQLEGhCAAHcC7YVVszc4eWsdTi2b4/mVwtVeWncPqWkiywacH53cAb0/MntLyE1BB2NzNeF0j8lSQOkxM/oHBIhlIQABYgLieBqAAHcCrc8fzOuJf6Xr5egf03z/1j2gxoksG9DR7DIdrea9lmk0asTpHpWlAPdjpjuBALEbBCDAnUDRXdDNqwf7+/7wjDnb2HQPqHEiYAPq+9RFd0FFF3HtxTVzcXxa3wfzSMpSgMc5kx1BgFgNAhAgJiCOpwEIEBMQx2fZgMdfP5nu6d57r6uLu9aXj2LUxfFZCig+Sp5/RYDYGwIqCqg6joCqBCvOJy1g9/+42f7eX3nt/By4/h5RRVZRxpMWEOXEiW2KALEQBCBATEAcTwMQICYgjqcBCBATEMfn2QAxtJDxCAhJ02MvBHhACzmCgJA0PfZCgAe0kCMICEnTYy8EeEALOYKAkDQ99kKAB7SQIwgISdNjLwR4QAs54iAgZCx7WQIIsCRETwSIwNtYBFgSoicCROBtLAIsCdETASLwNhYBloToiQAReBuLAEtC9ERACfjYry8BAAD//yLf738AAAAGSURBVAMAmQfUEIuGw7oAAAAASUVORK5CYII="},{"name":"Yunizar","type":"regular","firstDate":"2025-11-30","icon":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEuklEQVR4Aeya+UtVQRTHT68sacFMyyWtqPAHI5CQyOwniwqlXyLoz+jfSYogSMhKkfYiKmz5oeWHQFvcem7Pfd+eT582x7xy71sYwcYz177y5t0zZ+6dc+/3887cmcHA7us1iyhyGgQIf6IKAICo/EQAAADCCgiHRwYAgLACwuGRAQAgrIBweGQAAAgoYFFIZIAwDAAAAGEFhMMjAwBAWAHh8MgAABBWQDg8MgAAhBUQDo8M+H8ACD+ppeGRAcJgAAAAhBUQDo8MAABhBYTDIwMAQFgB4fDIAAAQVkA4PDLAMABd9wCgU8hwOwAYFljXPQDoFDLcbh2AyrJien/lbFypulBCO1O2rEqOa0UFVJ+gj5qKUjqWkbaqPtbrJOsAhKbCVJC+a0koFsspp3My6eLBHK0uDOnykTw6roR2ruVjoapHogvUODSm7WM9T7AOQNXPIAXHp+I0SNuWogBkx/ljHVcLDtCRtJ2xbhqbnaOalq44v7TDOgAtY5P0sqOX5hYWPNpsUrWTWRlUnLVHWck/5w9k044EQ9WnviF60NKZ/EKhFusAsA51bd0Umpph01Oyd6RSxaFcj89dOZefRUV7092uJXssMkdPg6El27YvKwF86Rum1539tLC46NErJRCgsrx9SV/G5QpOZupWzzVc+a7G/ds/gmxaV6wEwCrVtXVR33SYTU/h8Z3HeY9TVY6qcf9MbiYFNvFgpRzLn6m5eapptW/sX749shZAffcAfewZJG8O0NL4zuO88wDO8dLh/ZS/a/vfquu7aXSCqps6XB67TGsBsEx3lXADM7NsegqP8zzeu52nsjModfNmt4vC0Sg9+h2iSZUFngaLKlYDeNXZRx9CA3FZkK6mpKW5e1dkZBgMZcWxbDSNTNCNhtblmp0HqwGwZI/V7GV0NsLmSol9GSd6+UbUNPaFms7a/OvnB7IeQK1aPH1WsyK+WXdxXsbJXr7tajF3Tw1h7mtstK0HwKLdb+6kUbWSZdsp29Viq0SN+4levryIexLsIV7UOefbevQFAF7Bfhsc8WjIk01eGZcfyol7+XZMTBO/wD0XWFrxBQDWjmczPKdn2yl5atp5ImblG1WLtzdd/fRrZNw5zeqjbwDwXL5BrWjdanIWxC68QpMzVN1s77zfff9s+wYAz2aet/dSeD7K952w8NYFT115KyPhCRY6fQOAtbvZ2EpNamXLdqIyGI5Yu+mW6H7Z9w8BcHdmC2dBndop5RVubCTesnjX3U+cAbFtNtd9BYCF/No/TCPql862u0yr7Ya3av/I7fOD7TsAyUTlDOD5f7J2W/0bBoCtAuvuCwB0ChluBwDDAuu6BwCdQobbAcCwwLruAUCnkOF2ADAssK57ANAppGlfazMArFXBNV7vOwD87yqFd55RemWtp+Tfeki8Zb1GPdb9ct8BWHeFDAcEAMMC67oHAJ1ChtsBwLDAuu4BQKeQ4XYAMCywrnsA0ClkuB0ADAus696fAHRP5aN2ABCGBQAAIKyAcHhkAAAIKyAcHhkAAMIKCIdHBgCAsALC4ZEB/gEgfKcbNDwyQBgsAACAsALC4ZEBACCsgHB4ZAAACCsgHB4ZAADCCgiHRwZoAJhu/gMAAP//F/xc0QAAAAZJREFUAwArovtQh46j3QAAAABJRU5ErkJggg=="},{"name":"Dee","type":"regular","firstDate":"2026-02-01","icon":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEoUlEQVR4AeyZW4jUVhjH/yeZzOzsusLaC9aullqsUESKbaG7fWgrLVJoqyKCN3xQ0DfBFx/0QXxQ0SffvKOgqKAoCiqCCiKKCLoqIl5RvKAieN3Zy0xmjucsZnEmWeLGZL4kfsMcknxnzvmS348vySRGYRskNzoGBvhDSoAFkOIHWAALICZAnJ4rgAUQEyBOzxXAAogJEKfnCmABBARilJIrgFgGC2ABxASI03MFsABiAsTpuQJYADEB4vRcASyAmABxeq6AT0cA8ZHGND1XALEYFsACiAkQp+cKYAHEBIjTcwWwAGICxOm5AlgAMQHi9FwBEQvwm54F+BGKuJ8FRAzYb3oW4Eco4v5YCsi2b0TD5Mv+7f8O5CbuhzVhJcyvJkaMKprpYylANH8Ho2W8fxv2I8xRU2GNX4rcpOPIz3qO3J/7YA7/IxpaEcwaSwHBjlNAZFtgfjMNub+PIvf7boim1mBT1XFUigS8R81sgPntDDRMOgnz63/e64jfajoFvOMsho5Btn1TrCUkSkD53l4UT8/tb6Urq1B5dg6wu94hdy/0acj6aTXE0O/dnTGIJEqALL2GfWdHfytdXIaew23oPjAW5bt7gHKPJ1KjZRysHxZ59lEHEyVgIFiy8BC9p2ai1LEcsvgKQM1HmDBb/4Xxxa81HfSbBv0uhLcHpatrUX5wEJBl16SicQTMUVNccepAqgRomPb19dAVodermmHB/LK9KhSHjdQJ0Bdl3bzgiqaRMD7/xauLLJY6AZpk5eU1dUHu1avVTf1RM9StaXWQdiuVAuSb2+oy4L4jEmYWorGVlnhN9nQK6H4C2J01h6o21d0QrCFqJT7fVAqID17/PWEB/owi/QULiBSv/+SpFCDyw4GMx7leSqBi+1Op4y+M8HLFZyZ9p6PveGr3SFaKkJ13a8Ok26kUYKg3ZVDvBFxk1XOiSuc9V5gykDoB+rGz+GyCYipUq/7Kwn1Unp6uDhJvpU6ANXYhjObRbqyygsrzDnecOJIqAfr1o34VCfXgrZar7HmmnpQerg2Tb6dGQGbMfGR/26IeNYzwgCrVqecUyo+OevTRhhItQDS1whq3BA3/XUC2bcMA8AH9eNq+sZGW9ADZEyUgM3oW8rNf97XGOQXkp9+H9fMaGPqia2Q8D1EWX0K/Oy4/PunZTx1MlACYeQirua8h06jYue90VLD/K0tvYF9bB/vGhv5Y3FaSJWAQ9PRpp3R+MUqXVgxiVP1/mjoBsvgC9q1t6DnSppZbIyf6sQkSLkA927ELfRfZ8oNDKJ5dgO5dw1A8M68v9rFw6jE+lgJ6j/2Fru3iA5qBrp1D0L13JHpPTIZ9c3M9mIWaI5YCQj3CmE/GAogFsQAWQEyAOD1XAAsgJkCcniuABRATIE6fzAoghhZmehYQJs0Ac7GAANDCHMICwqQZYC4WEABamENYQJg0A8zFAgJAC3MICwiTZoC5WEAAaGEOYQFh0gwwFwsIAC3MIYMQEGZansshwAIcEkRLFkAE3knLAhwSREsWQATeScsCHBJESxZABN5JywIcEkRLFkAE3knLAhwSREsW4AM+6u63AAAA//+r/KKMAAAABklEQVQDAN2l6/C92E2aAAAAAElFTkSuQmCC"},{"name":"Sherson","type":"regular","firstDate":"2025-09-21","icon":"data:image/png;base64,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"},{"name":"Sharon","type":"regular","firstDate":"2025-02-09","icon":"data:image/png;base64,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"},{"name":"Antonella","type":"irregular","firstDate":"2026-12-06","icon":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAFhElEQVR4AeyaS28bVRTHTxw7cZyH7dhO3IQ+BQUJEaBqG0IoqIJFxQKxQOIrsOEjsOQ7FNh0y3vBhkWlqhISEoIskhJEVRRBH5A0LzdJndROwv1bGfd6asfu9DrnjHoiX8+9d2bOyfz+PsfXZyaSuvjtrjY+BhHSP1YCKgArfiIVQAVgJsDsXiNABWAmwOxeI0AFYCbA7F4jQAVgICDIpUYAsxgqgArATIDZvUaACsBMgNm9RoAKwEyA2b1GgArATIDZvUbA0yMA85UKda8RwCyMCqACMBNgdq8RoAIwE2B2rxGgAjATYHavEaACMBNgdq8R0GYBmplXAZoRavN+FaDNgJuZVwGaEWrz/tAJ8OnEGP30wdt129fvTtKzyb42I3NrPlQCAO6Fo3l6MZOs28aHB+lsPuOWUJuthUqAt54ZouFEvCGSvq4YTagADfk88Q7ATcSiDe10mD2nTRT07XOMOUTUKzQRAKhIPYDsEdw1nZ1dvJvO3iuf6KELRw/tjeRvQiPAeydGabS3p4bonfUi3TLNnhzoitLrh7L2lOh+aARA+kGOt2ne3rhPvy8V7CmKdHTQqaF0zZzkQSgEQPoZy6bITj9IPdOLBbq2XKAHOzs1jI/0J+h9EzE1k0IHoRDgncPDdNhAtRlubm/T9dU1mjURsFEq27soaVZDkyO5mjmpg1AIAJiAakNcLD6g3+aX6fLNeZq/v2nvqqShsWyyZk7qIBQCnDFLS+R2G+LcvXWaurtC6+bTP1fYsHdV+scH+kKxGhIvAJaUI77VT3lnl2ZM6qmQNm/1vgdS3TEaD8GPMvECTI5kKd3dZTA/fBXLZfpj+V51YmphhQpbpeoYnVgkQihNoC+5iRfgrEk/0Yi9/iG6W9yiX/5bqnL98e9/6c5GsTr2OscGeunNUdlfxqIFwOrnmMnlHlBv++fKGt0orHvDynZmcZVqfxMTZXq66Q3hqyHRAkwaeGmTyyuE996w5kfO3xtWN9PmOwGpqTphOl0mDSGCTFfsS7QAr+ZSFDMQbXrI9cj59hz6WJJiaYq+3U6YCEKBzp6T1BcrAHL3yVT/I6yWNrcoaaLiw5NHyG7Ppftpwfd7ACfnEt10zkQS+hKbQwHcXh5yN3K43+oL6QG6eP503Vbvkx7v7KQzQ4N+M2LGYgV4OZsi5HAXpFDGPpVLuzDl3IZIAQALn3RXVztkVkPnhC5HRQoAWIDmSoB4tJNQTXVlz6UdkQKMD2cI0OwLRfnh6u0F+vL6P/u2K7cWqOQrT8POK9mUyCcmIvjnJDU8+fC8WdH4/6e1Uokuzc7RR1d+3bd9fu0vWvWVJWAr3xun86asjb6kJk4AQAIsPySUnFF69s/7x43KEj3RqMjakDgBXjMVzISB5Qc7a4pvKD375+uN65UlUE3C9wAirN45XHOiBACclzKP3kjZLG/TtKn1tAqpXlkC5+YTcZL24JYoAfDglb/2D3Br5qYLCnDot9IalSVwUx8391uxcVDHiBIAK5V6D16h1Izc3ioU3CnDHTP/8UhD+LWMm/z+fUHHT3qeGAEABXAAyb4olJiR0+25Vvq4Y4alq//YvLAHt8QIgC/Yia8uU/qz72raoBl/fHXKz7Hp+JOfZyj3xfc1tmD7+KUf6JsbN5uef1AHiBHgoC5Ymh8VgFkRFUAFYCbA7F4jQAVgJsDsXiNABWAmwOw+nBHADM2lexXAJc0AtlSAANBcnqICuKQZwJYKEACay1NUAJc0A9hSAQJAc3mKCuCSZgBbKkAAaC5PUQFc0gxgSwUIAM3lKY8hgEu3assjoAJ4JJi2KgATeM+tCuCRYNqqAEzgPbcqgEeCaasCMIH33KoAHgmmrQrABN5zqwJ4JJi2KkAT8O3e/T8AAAD//yjPG68AAAAGSURBVAMA2QIoX0gzq9wAAAAASUVORK5CYII="},{"name":"Kay","type":"irregular","firstDate":"2026-12-20","icon":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEo0lEQVR4AeyaSWgTURjHv4ypqdm0RUUEF1zBg2hdqehBbWtBEbogXlRU9CKoBxEPgiDqwYMHL26guFtBqIoLam3Rg+KCaCkqKJRqsbV72oYmmY7z0jbMy6Smi+n3zfiFvOS9770338z/l3/mZSZKbf4RjQueBgrwA1UBBoAqPwADYADICiCnZwcwAGQFkNOzAxgAsgLI6dkBDABBAUIp2QHIMBgAA0BWADk9O4ABICuAnJ4dwACQFUBOzw5gAMgKIKdnB/w/AJCPlGh6dgAyGAbAAJAVQE7PDmAAyAogp2cHMABkBZDTswMYALICyOnZASkGkGzzDCCZQinuZwApFjjZ5hlAMoVS3M8AUixwss2TBaBkemHs3g1S8RavSHY8sX5PUbY0V2zLv3sdgFOJjaFQobU3BkUUTzq487Kk4lo6xzCi/6p7/RLwb8+R5rpzsyBS0wAQ6e5/IkIPWQBD1cKVNRP8O3NN0ztKX0Hng7emOHbAVgCckzNh3IECcIx2Srp2vf8GbeceSzEqDdsAcHhckHF4Eyhj3ZK2kep6aD5xW4pRatgGQMahYnBOmyhp293aCc1Hb4HW0SXFKTVsAcC/Kw/Ed39MWL2ihSLQcvIORGqb9Bbdp+UBuPMXgWfjcllhDaDt7CMQ3/1yB72WpQGMnj8domt7hyxsx93X0PnwnRwk2rIsALHiyThYmHjFo3/6iept2i1LAnC40npWPBle6YCor3ikne1tWBLAOP2TH7/i0cIqNB8rIb3i6dVceqMLQNPPpNKu9jTEJYb05XN7GoZXR9oocC2ZDVZ70AXgiDuz6sqmzZ4MnsJsvZb46S1aAeIHWeJemlG6ABLoFb3EYOYSG6no5wTfltWxthUqlgIQL6jaGIgPRa+AOqfLv4hNgwgFLAtArW+Fxv0XIPSpWpJTuEScJ6Qg4cY/BDByR6kFQ9B8vATUhjZou/gUQJWv8bsWz4L0ZQO7dzBye504k/UA6GK3nr4H4a+10SMKf/4BwYrKaN344tNvyBjbVOuWAxC4Vg7BclnwwJXnpvW/c8p4GMwtTCxAlgIQ/vIT2m++MGml1rWAuP4T3yGWrIp/THyYVNtSALSI2q94gRsVIE7MxgGK3w2+bWuNIXJ1SwH4q3r6zfbA5TLTEPfaBZA2Y5IpTiVgHwC6osGyjxCqqtFrhqdTAd+OHEOAVtVWAIS0gUvPzMvShTMgfeU80U2u2A5AqLIagi+rTEL7tq4xxSgEbAdAiCpcIH6siXpfETdwvJtX9TXJvNsSQHRZev+NSWRvQTYomV5TfDiB4c61JQAhSvt1fVn6u1VUY0VcqvYTW5aSBaCFIxD+XicVdRB/MdG6whC4Wi7NF9tzTp1AygVkAai/WqBhzxmptJwqjX2aB1IJPvkgzY9ub9956G5qH8j0ERlDFsCIHD2BJAwAGQIDYADICiCnZwcwAGQFkNOzAxjAEBSw0RR2ADJMBsAAkBVATs8OYADICiCnZwcwAGQFkNOzAxgAsgLI6dkB1gGAvKc2Tc8OQAbLABgAsgLI6dkBDABZAeT07AAGgKwAcnp2AANAVgA5PTsgCYBUd/8BAAD//1nmLyQAAAAGSURBVAMAo1ILH+h482UAAAAASUVORK5CYII="},{"name":"Sunsun","type":"irregular","firstDate":"2026-12-20","icon":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAGRUlEQVR4Aeyae0xWZRzHv4IChoF4z9vUFopammGmUHk3i5m2ZurMOdtqa81s0y62av7RpvVP/lN2ccsutkqNGkwICYQXkOKehFSiEhAXEWEw7tDzO9tLr/AeXl7p8HuO/RjP3vOe5/I7z/fz/s55fr/n+Iw+crJbCp8GPpA/VgUEAKv8gAAQAMwKMJsXDxAAzAowmxcPEADMCjCbFw8QAAwKaGRSPIAZhgAQAMwKMJsXDxAAzAowmxcPEADMCjCbFw8QAMwKMJsXD/j/AGCeqabmxQOYwQgAAcCsALN58QABwKwAs3nxAAHArACzefEAAcCsALN58QCLAXgaXgB4UsjiegFgscCehrc1gLXTJ+Gp0OnYMGsKRo0Y7mmuWtbbCkDUzMk4+VgESnZG4dpzT+Dr9ctwZEU4jq1ZgtJdG1CmSuqTq7BnYahtgNgCQPjEMUjYuByfKqFXTp2IEH8/DOv1e6bvgcoL5o8NxltL5iNn6zoDRK9m2n3VHsD2OTNwfN1SEATfYSTzwDQcP9IfbyoQCZuWG30H1mvoW2kNYPW0iXgtPAwk5s1IQ7jCJ4zB+8vvw9I7xt3MEJb30RYAPVT3L56LyYEjByVCZ3c3sqvrkPH31UGNY1VnbQHsDJuJOSFBbudd09yKg1lFmPfFaYR8eMooj8ek4sviK6htaevp062OUitqsM+Rp470/NcWwL0TQjByuG8f1SqbWvB8UhYOZRehoqm5pz6lvAYvJGdj4fE4fFJYgpaOTvxWW49X0wrQ2N7R0063A20BTB3l/tZTfL0BZ/6qMtWRxN6nfvHb4jOwJzUXxXUNpm11qNAWQLDfiEHpk1RWjayqa4MaYyg6awugvq3d7fxnjw4CrY7cVtrwpLYAyhr/vb+76jopMABHVi62RZDlet1mx9oCSFfLxiaTh+fYAD8jyCrY9gj2Lppjm7SDOwjaAjiqVjKZVbXodnfV6hwFWdNuvw2vq1ihcPt6Ix8UOXm8qrHXv7YASMbDeb+jpL6RDvstQeqBTRnR6KhInNu82rg9USDXbydNKrUGQGv7PSm5uKCWkmae4Koj5Ypmq+CNckApKiv6tMojudbreKw1ABLMoSLZNd8l4+PzF9FgsjKidq6Fbk8zgwLxTsQCHFLFtU63Y+0BkGAUXL2Slo+10Wfx+YXLN6QbqN6sBKhIekfYDLxx/zyzJuznbQHAqRJFtbvP5hjphgOZ53Gpocn0Ie3sE+DrC7oV0WaO85xOn/8hgKGbFnnEe+oBveireOz48RzS1JK1ravL9ALGqb2BjWrb0rQBY4UtAbjqFXOpAlE/pGBbXAZ+Vck3dw9reiaEjQl27abNse0BOJVMVAm6LafTUXD1uvPUDZ8h/iPw0BT94oRbBgCpTelpyv93dLnzA2qhX9EaAK3pTzwagV1zZw1YuVa1D9Dl8dE84OEsb6gtAIpkD0bcg5VqX/jtZXfj8MOLPOZ8qA+lI/x8+k6rrrUdFNhZrqiXBvpeqZcDWNX83ciFeFDldugBSkvJHSqqpVdNDjww3+0+Me0df7Ai3O0bEHRDyqnWc29ASwAUOG28cwooteAKmN6O2L0gFPkqC0oJOIdKN1DJ3brOeA+I1vq9+1B/2kP+vqScDrUrWgJYMG40/FUAZabWcJ9hhhfMGxsMKjNU2sHf1/1U2lV88O0fpf1uY5rZGYrz7q96KCz3Y2NnQqaRcmjp7OynlecqeiUl+mK58QaF59Y8LbQEQJHuiyrl8LIjf8CZ0N7y0RgfqQTesz/9YulbEb3tevtdSwDOSVDibek3Z/BSSg5yauowEI9oVsvQhNJKbIp1YH96gXMobT+1BuBU7VjRZaw6lYS7jsXimcSfcVTtlsVfqUShSj1QSS6vNs5RXehnsdisIuIsG7wRQfOzBQC6UCp0Wzn1Zxn2OvKwJS4dkScSjbIpxmGcozpqQ23tUmwFwC6ienOdAsAbtSxoKwAsENWbIQWAN2pZ0FYAWCCqN0MKAG/UsqCtALBAVG+GtCcAb2aoeVsBwAxIAAgAZgWYzYsHCABmBZjNiwcIAGYFmM2LBwgAZgWYzYsH2AcA85XeoubFA5jBCgABwKwAs3nxAAHArACzefEAAcCsALN58QABwKwAs3nxAA8ArK7+BwAA///GoXjnAAAABklEQVQDAIFDcl93ht64AAAAAElFTkSuQmCC"},{"name":"수민","type":"irregular","firstDate":"2026-12-20","icon":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAFIUlEQVR4AeyZW2gcVRjH/3Pb3bTUBLVabAnSoOlFWhswLYgSKVb6ICpVUNAXX6ovKoUiFvpQaBWFQFARn6yIIDVWrFi1XilCqaa1NprWW2yhTYsmpsGY7OzO7BznLE7KZLJddma23xn6LRlm59y+Ob/ffDOzOfrUbgje6Bjo4A8pARZAih9gASyAmABxeM4AFkBMgDg8ZwALICZAHJ4zgAUQEFAoJGcAsQwWwAKICRCH5wxgAcQEiMNzBrAAYgLE4TkDWAAxAeLwnAFXjgDimSoanjOAWAwLYAHEBIjDcwawAGICxOE5A1gAMQHi8JwBLICYAHF4zoAmC6g3fOYEaFfdjFx3H3J3vBXarK7n681VyfrMCdDnL4Fx44MwOx4LbUb7fUoCrndSmRMAcz6gW9F5aTo0a0G0XPESXfHzi5yeVlgIzZgXLc+1Ql+4LlKuekHmBOjXdAHmXALaoF+9RnXekfPTIyUKF8gHsH79nYB/u8Hsj9ECffGG2aXKH2dKgNW5GXrrsppQDf8WZC5/qma9ihWZEWB2PgHjpsfnfgAHZP0HtHXLVhiLNwYlyu8zIcDseBTW6u3Qcm11gWr+a6rV3QtjUU/dtio0UF6A1bUT1tpXoc27IcLLG/0W3sSJSLneuhy5nj0wlz0ZqVOtQFkBRvsDKNx7FNaqbf6V3xrhJqbOwvlhB9yTr0CUJ8L1/pFWuA657pdR2HjQvyXd45eo+aeUgOrtwwdeuH8I+bv6UX3lhBYhJ0rjcAZ3oTLyCdxfXod7og/CmYy0g25CvjXl139UlWmu3KLcjzVyAdaaHf5V+g1aHjqDlk2nYHXtgt62AtAMzPUR0+fgfPd0FXxQX82E4zshyheCovBeivB/P+Ru60XLw6N+nGHkN3wOc8Uz4XYER+QCoOf9X7BrIa9+ecXWZiAg7/mlrzfBHX470sz56SWUDz7y/zNBROpnCow8tAVLIV9Z4ZVniqm+kAtwf3sD3uQfl5i/gJg6A+foc7D3r/MlHK7ZtjJyACW/jTvUB2GP1WwnK7zxY3B/fk1+Jd3IBYh/foV3dj/gOWEQ/tXpjR+HM7AVxf52OD++GK6vcSSfBeWBLbD3LoUz+ALk+BCVcGt3Cu7p98JlREfkAuS83dP9EP+egij+icq5L+AceRbFvR2wP7wVzlCvbNLwJkU4329D8f1O2PtWwfGfEd5fhyBKf8MbO4LK77sbHrMZHZQQ4I0eroIq7lmE0md3Q97P5WtmWhOWvxWcY9thf3w7iu9cC/vTHkhBaY2fZBwlBCSZQNb7kgmQ/9mca2lx9lJjs4+plzLJBNRaWjRnLTU2+5h6KTNFAVm/GdCcPwug4T4TlQXMoKD5Qiagcv4rFN9dguk3tYa20oH1ENMjEVqV8182NE4Q1/5gZWSsy1lAJuByTlLlWCyA2A4LYAHEBIjDcwawAGICxOE5AxIKSNqdBSQlmLA/C0gIMGl3FpCUYML+LCAhwKTdMydALiV6EyfhXRgMbWJyOCkLkv6ZE+CNDVTXje19q/3F9otb+dBmEoBJg2ZOQNIJq9afBRAbYQEsgJgAcfhsZgAxtDTDs4A0acYYiwXEgJZmFxaQJs0YY7GAGNDS7MIC0qQZYywWEANaml1YQJo0Y4zFAmJAS7MLC0iTZoyxWEAMaGl2aUBAmmF5rIAACwhIEO1ZABH4ICwLCEgQ7VkAEfggLAsISBDtWQAR+CAsCwhIEO1ZABH4ICwLCEgQ7VlAHfDNrv4PAAD//6lLFPEAAAAGSURBVAMA2/Ry/8XxegMAAAAASUVORK5CYII="},{"name":"Olyvia","type":"irregular","firstDate":"2026-12-20","icon":"data:image/png;base64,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"}];
 let liveRankPeriod = "ALL";
 let liveRankShowAll = false;
 const LIVE_SONG_TITLE = "어른";
-const LIVE_ADMIN_PW_SALT = "sal_093_nc5hi34o";
-const LIVE_ADMIN_PW_HASH = "13ebf34a230baffb4b583a95c85468b15090eb0e6536a6ba99d5034b85170e3f";
+const LIVE_ADMIN_PW_SALT = "sal_093_butdapwn";
+const LIVE_ADMIN_PW_HASH = "ad3c46f3c6bcd32a7d6ea98cab33c603c68e2c41bd89ee73b4d48c9a88c565c0";
 function _liveSha256Hex(str) {
 const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
 let msg;
@@ -3921,6 +3921,7 @@ h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
 return [h0,h1,h2,h3,h4,h5,h6,h7].map(v => v.toString(16).padStart(8, "0")).join("");
 }
 let livePromotionDays = 30;
+const LIVE_EMBEDDED_RISING_MIN = 2;
 const LIVE_ATT_START_NO = 73;
 const LIVE_ATT_EXCLUDE_ZERO = true;
 let liveFixedMembers = ["Edwina","Sharon","Dinda","Sherson","Yunizar","Dee"];
@@ -3977,7 +3978,7 @@ practiceNotes: JSON.parse(JSON.stringify(livePracticeNotes || {}))
 };
 liveAdminTestMode = true;
 updateAdminTestModeUI();
-renderLivePartyStatusUI();
+renderPartyStatusUI();
 renderLiveAttendanceUI();
 renderAllPresenterSelects();
 renderAllPracticeNoteInputs();
@@ -3998,15 +3999,21 @@ livePracticeNotes = JSON.parse(JSON.stringify(snap.practiceNotes || {}));
 liveAdminTestMode = false;
 liveAdminTestSnapshot = null;
 updateAdminTestModeUI();
-renderLivePartyStatusUI();
+renderPartyStatusUI();
 renderLiveAttendanceUI();
 renderAllPresenterSelects();
 renderAllPracticeNoteInputs();
 setLiveBadge('↺ 테스트 전 상태 복원 완료', true);
 }
-function isPresenterLocked() {
+function isLineInteractiveLocked() {
 if (liveAdminTestMode) return false;
-return livePartyStatus === 'closed' && !isAdminPanelOpen();
+return livePartyStatus !== 'ongoing';
+}
+function isPresenterLocked() {
+return isLineInteractiveLocked();
+}
+function isPracticeNoteLocked() {
+return isLineInteractiveLocked();
 }
 function safeGetLocal(key) {
 try { return window.localStorage.getItem(key); } catch (e) { return null; }
@@ -4137,6 +4144,9 @@ btn.classList.toggle('att-locked-control', lockInfo.locked);
 });
 if (typeof renderAllPresenterSelects === 'function') {
 renderAllPresenterSelects();
+}
+if (typeof renderAllPracticeNoteInputs === 'function') {
+renderAllPracticeNoteInputs();
 }
 }
 const LIVE_YT_MAIN_URL = "https://youtu.be/iqe220lkJzc?si=kQy0gOKCeJGxv1Ue";
@@ -4333,35 +4343,44 @@ renderAdminFixedMembersList();
 syncFixedMembersToSheet(null);
 }
 function updateLivePromotionNoticeUI() {
+const risVal = (typeof liveRisingStarThreshold !== 'undefined') ? Math.max(1, parseInt(liveRisingStarThreshold, 10) || 2) : LIVE_EMBEDDED_RISING_MIN;
 const notice = document.getElementById('live-promotion-notice');
 if (notice) {
-notice.innerHTML = '🏅 비정규멤버 출석 <strong>' + livePromotionDays + '일</strong> 이상 달성 시 정규멤버(고정멤버)로 자동 승급됩니다. (Auto-promotion at ' + livePromotionDays + '+ attendance days)';
+notice.innerHTML = '🏅 스피커 참여 <strong>' + livePromotionDays + '회</strong> 이상 달성 시 정규멤버 자동 승급 · ✨ 라이징 스타 기준 <strong>' + risVal + '회</strong> (Speaker count · Server synced)';
 }
 const inp = document.getElementById('live-promotion-days-input');
-if (inp) inp.value = livePromotionDays;
+if (inp && document.activeElement !== inp) inp.value = livePromotionDays;
+const risInp = document.getElementById('admin-rising-threshold-input');
+if (risInp && document.activeElement !== risInp) risInp.value = risVal;
 }
 function countMemberAttendedDaysInHtml(memberName) {
 const targetLower = String(memberName || '').trim().toLowerCase();
 if (!targetLower) return 0;
-const curAttNames = liveAttendees.map(a => String((a && a.name) || '').trim()).filter(Boolean);
+const curSpeakerNames = liveAttendees
+.map(a => String((a && a.name) || '').trim())
+.filter(nm => nm && !isListenerZoneMember(nm));
 const dateSet = new Set();
 let foundCurrent = false;
 liveAttHistory.forEach((s, idx) => {
 const isCur = s.id === LIVE_SONG_ID;
 if (isCur) foundCurrent = true;
-const list = isCur ? curAttNames : (s.attendees || []);
+if (!isCur) {
+const histListeners = new Set((s.listenerAttendees || []).map(x => String(x || '').trim().toLowerCase()));
+if (histListeners.has(targetLower)) return;
+}
+const list = isCur ? curSpeakerNames : (s.attendees || []);
 const dateKey = isCur ? (liveSongDate || ('song_' + LIVE_SONG_ID)) : ((s.date && String(s.date).trim()) ? String(s.date).trim() : ('song_' + (s.id || idx)));
 if (list.some(a => String(a || '').trim().toLowerCase() === targetLower)) {
 dateSet.add(dateKey);
 }
 });
-if (!foundCurrent && curAttNames.some(a => a.toLowerCase() === targetLower)) {
+if (!foundCurrent && curSpeakerNames.some(a => a.toLowerCase() === targetLower)) {
 dateSet.add(liveSongDate || ('song_' + LIVE_SONG_ID));
 }
 return dateSet.size;
 }
 function checkAndAutoPromoteGuestsInHtml(announce) {
-const threshold = Math.max(1, parseInt(livePromotionDays, 10) || 30);
+const threshold = Math.max(1, parseInt(livePromotionDays, 10) || 2);
 const fixedLower = new Set(liveFixedMembers.map(n => String(n || '').trim().toLowerCase()));
 const candidates = [];
 const seenLower = new Set();
@@ -4417,9 +4436,9 @@ return promotedList;
 }
 async function saveAdminPromotionDays() {
 const inp = document.getElementById('live-promotion-days-input');
-const val = parseInt(inp ? inp.value : '30', 10);
+const val = parseInt(inp ? inp.value : '2', 10);
 if (isNaN(val) || val < 1 || val > 365) {
-alert('승급 기준일은 1~365 사이의 숫자로 입력해 주세요.\nPlease enter a number between 1 and 365.');
+alert('정규멤버 기준 스피커 참여 횟수는 1~365 사이의 숫자로 입력해 주세요.\nPlease enter a number between 1 and 365.');
 return;
 }
 livePromotionDays = val;
@@ -4427,30 +4446,32 @@ safeSetLocal('salvador_promotion_days_global', String(livePromotionDays));
 updateLivePromotionNoticeUI();
 const promoted = checkAndAutoPromoteGuestsInHtml(true);
 if (!LIVE_GSHEET_URL) {
-setLiveBadge('승급 기준일 로컬 저장됨 (' + livePromotionDays + '일)', false);
+setLiveBadge('정규멤버 기준 로컬 저장됨 (' + livePromotionDays + '회)', false);
 } else {
-setLiveBadge('승급 기준일 시트 저장 중...', false);
+setLiveBadge('정규멤버 기준 서버 저장 중...', false);
 try {
 await fetch(LIVE_GSHEET_URL, {
 method: 'POST',
 mode: 'no-cors',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
 body: JSON.stringify({
-action: 'updatePromotionDays',
+action: 'updateStudioThresholds',
+scope: 'song',
 songNo: LIVE_SONG_NO,
 songKey: LIVE_SONG_KEY,
+songRegularMinCount: livePromotionDays,
 promotionDays: livePromotionDays
 })
 });
-setLiveBadge('승급 기준일 시트 저장 ✓ (' + livePromotionDays + '일)', false);
+setLiveBadge('정규멤버 기준 서버 반영 ✓ (' + livePromotionDays + '회)', false);
 } catch (e) {
-setLiveBadge('승급 기준일 시트 저장 오류', true);
+setLiveBadge('정규멤버 기준 서버 저장 오류', true);
 }
 }
 if (promoted.length > 0) {
-alert('정규멤버 승급 기준일이 ' + livePromotionDays + '일로 저장되었으며, ' + promoted.map(p => p.name).join(', ') + ' 멤버가 정규멤버로 자동 승급되었습니다!');
+alert('노래 Studio 정규멤버 기준(스피커 ' + livePromotionDays + '회)이 서버에 저장되었으며, ' + promoted.map(p => p.name).join(', ') + ' 멤버가 정규멤버로 자동 승급되었습니다!');
 } else {
-alert('정규멤버 자동 승급 기준일이 ' + livePromotionDays + '일로 저장되었습니다!\nAuto-promotion threshold saved: ' + livePromotionDays + ' days.');
+alert('노래 Studio 정규멤버 기준이 스피커 참여 ' + livePromotionDays + '회로 서버에 저장되었습니다! (모든 노래 자동 적용)\nSong Studio Regular threshold saved to server: ' + livePromotionDays + ' sessions.');
 }
 }
 function openAdminStatusEdit() {
@@ -4467,6 +4488,8 @@ if (sel) sel.value = livePartyStatus;
 if (dateInput) dateInput.value = liveSongDate || '';
 const promoInp = document.getElementById('live-promotion-days-input');
 if (promoInp) promoInp.value = livePromotionDays;
+const risInpOpen = document.getElementById('admin-rising-threshold-input');
+if (risInpOpen && typeof liveRisingStarThreshold !== 'undefined') risInpOpen.value = liveRisingStarThreshold;
 renderAdminFixedMembersList();
 renderAdminForceAttendanceUI();
 if (panel) panel.style.display = 'block';
@@ -4677,20 +4700,48 @@ earliest = normalizeLiveDateYYYYMMDD(liveSongDate);
 }
 return earliest || '-';
 }
-const LIVE_RISING_THRESHOLD_KEY = 'salvador_rising_star_min_' + LIVE_SONG_LANG;
+const LIVE_RISING_THRESHOLD_KEY = 'salvador_song_rising_star_min_global';
 let liveRisingStarThreshold = (() => {
 try {
-const v = parseInt(localStorage.getItem(LIVE_RISING_THRESHOLD_KEY) || '2', 10);
-return (!isNaN(v) && v >= 1) ? v : 2;
-} catch (_) { return 2; }
+const v = parseInt(localStorage.getItem(LIVE_RISING_THRESHOLD_KEY) || '', 10);
+return (!isNaN(v) && v >= 1 && v <= 365) ? v : LIVE_EMBEDDED_RISING_MIN;
+} catch (_) { return LIVE_EMBEDDED_RISING_MIN; }
 })();
-function saveAdminRisingStarThreshold() {
+async function saveAdminRisingStarThreshold() {
 const inp = document.getElementById('admin-rising-threshold-input');
-const val = Math.max(1, Math.min(50, parseInt((inp && inp.value) || '2', 10) || 2));
+const val = parseInt((inp && inp.value) || '2', 10);
+if (isNaN(val) || val < 1 || val > 365) {
+alert('라이징 스타 기준 스피커 참여 횟수는 1~365 사이의 숫자로 입력해 주세요.');
+return;
+}
 liveRisingStarThreshold = val;
 if (inp) inp.value = String(val);
-try { localStorage.setItem(LIVE_RISING_THRESHOLD_KEY, String(val)); } catch (_) {}
+safeSetLocal(LIVE_RISING_THRESHOLD_KEY, String(val));
+updateLivePromotionNoticeUI();
 renderLiveAttendanceUI();
+if (!LIVE_GSHEET_URL) {
+setLiveBadge('라이징 스타 기준 로컬 저장됨 (' + val + '회)', false);
+} else {
+setLiveBadge('라이징 스타 기준 서버 저장 중...', false);
+try {
+await fetch(LIVE_GSHEET_URL, {
+method: 'POST',
+mode: 'no-cors',
+headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify({
+action: 'updateStudioThresholds',
+scope: 'song',
+songNo: LIVE_SONG_NO,
+songKey: LIVE_SONG_KEY,
+songRisingStarMinCount: val
+})
+});
+setLiveBadge('라이징 스타 기준 서버 반영 ✓ (' + val + '회)', false);
+} catch (e) {
+setLiveBadge('라이징 스타 기준 서버 저장 오류', true);
+}
+}
+alert('노래 Studio 라이징 스타 기준이 스피커 참여 ' + val + '회로 서버에 저장되었습니다! (모든 노래 자동 적용)');
 }
 function getRisingStarCandidatesInHtml() {
 const threshold = Math.max(1, parseInt(liveRisingStarThreshold || 2, 10) || 2);
@@ -4803,7 +4854,7 @@ if (headerCntEl) headerCntEl.textContent = liveAttendees.length;
 const speakerAttendees = liveAttendees.filter(a => !isListenerZoneMember(a && a.name));
 const regularSpeakerAtt = speakerAttendees.filter(a => a.type === '고정멤버' || LIVE_FIXED_SET.has(a.name));
 const nonRegularSpeakerAtt = speakerAttendees.filter(a => !(a.type === '고정멤버' || LIVE_FIXED_SET.has(a.name)));
-const risingMin = Math.max(2, parseInt(liveRisingStarThreshold || 2, 10) || 2);
+const risingMin = Math.max(1, parseInt(liveRisingStarThreshold || 2, 10) || 2);
 const risingSpeakerAtt = nonRegularSpeakerAtt.filter(a => countMemberAttendedDaysInHtml(a.name) >= risingMin);
 const newSpeakerAtt = nonRegularSpeakerAtt.filter(a => countMemberAttendedDaysInHtml(a.name) < risingMin);
 const renderSpeakerChip = (a, tier) => {
@@ -5217,10 +5268,22 @@ liveAttendanceClosed = data.meta.attendanceClosed;
 safeSetLocal('salvador_att_closed_' + LIVE_SONG_NO, liveAttendanceClosed ? '1' : '0');
 }
 }
-if (data && data.promotionDays && parseInt(data.promotionDays, 10) >= 1) {
-livePromotionDays = parseInt(data.promotionDays, 10);
+if (data) {
+const srvTh = (data.studioThresholds && typeof data.studioThresholds === 'object') ? data.studioThresholds : {};
+const srvReg = parseInt(srvTh.songRegularMinCount !== undefined ? srvTh.songRegularMinCount : data.promotionDays, 10);
+const srvRis = parseInt(srvTh.songRisingStarMinCount !== undefined ? srvTh.songRisingStarMinCount : data.songRisingStarMinCount, 10);
+let thUpdated = false;
+if (!isNaN(srvReg) && srvReg >= 1 && srvReg <= 365) {
+livePromotionDays = srvReg;
 safeSetLocal('salvador_promotion_days_global', String(livePromotionDays));
-updateLivePromotionNoticeUI();
+thUpdated = true;
+}
+if (!isNaN(srvRis) && srvRis >= 1 && srvRis <= 365) {
+liveRisingStarThreshold = srvRis;
+safeSetLocal(LIVE_RISING_THRESHOLD_KEY, String(liveRisingStarThreshold));
+thUpdated = true;
+}
+if (thUpdated) updateLivePromotionNoticeUI();
 }
 if (Array.isArray(data.fixedMembers) && data.fixedMembers.length > 0) {
 liveFixedMembers = data.fixedMembers.map(n => String(n || '').trim()).filter(Boolean);
@@ -5378,7 +5441,7 @@ liveAttendees[existingIdx].type = memberType;
 }
 if (!isListener) {
 const totalDays = countMemberAttendedDaysInHtml(finalName);
-const risingMin = Math.max(2, parseInt(liveRisingStarThreshold || 2, 10) || 2);
+const risingMin = Math.max(1, parseInt(liveRisingStarThreshold || 2, 10) || 2);
 const promoDays = Math.max(1, parseInt(livePromotionDays || 30, 10) || 30);
 const promoted = checkAndAutoPromoteGuestsInHtml(true);
 if (LIVE_FIXED_SET.has(finalName) || totalDays >= promoDays) {
@@ -5474,18 +5537,61 @@ return (items || [])
 }
 function renderAllPracticeNoteInputs() {
 refreshPracticeAuthorOptions();
+const locked = isPracticeNoteLocked();
+const testOverride = liveAdminTestMode && livePartyStatus !== 'ongoing';
 document.querySelectorAll('.lyric-practice-input').forEach(inp => {
 const lineNo = String(inp.getAttribute('data-line-no') || '');
 const rawVal = String((livePracticeNotes && livePracticeNotes[lineNo]) || '');
 const items = parsePracticeItemsFromRaw(rawVal);
-const editIdx = (typeof livePracticeEditIdx[lineNo] === 'number') ? livePracticeEditIdx[lineNo] : -1;
+const editIdx = (!locked && typeof livePracticeEditIdx[lineNo] === 'number') ? livePracticeEditIdx[lineNo] : -1;
+const bar = inp.closest('.lyric-practice-bar');
+const authSel = bar ? bar.querySelector('.lyric-practice-author') : null;
+const saveBtn = bar ? bar.querySelector('button[onclick*="saveLyricPracticeNoteBtn"]') : null;
+const clearBtn = bar ? bar.querySelector('button[onclick*="clearLyricPracticeNoteBtn"]') : null;
+if (bar) {
+bar.style.background = locked ? '#f1f5f9' : (testOverride ? '#eff6ff' : '#fefce8');
+bar.style.borderColor = locked ? '#cbd5e1' : (testOverride ? '#60a5fa' : '#fde047');
+}
+inp.disabled = locked;
+inp.style.opacity = locked ? '0.6' : '1';
+inp.style.cursor = locked ? 'not-allowed' : 'text';
+inp.style.background = locked ? '#e2e8f0' : '#ffffff';
+inp.placeholder = locked
+? (livePartyStatus === 'before' ? '⏳ 파티중(Ongoing)일 때만 입력 가능' : '🔒 파티종결 — 입력 비활성화')
+: '학습이 필요한 단어나 표현 입력 후 저장 (웹서버 자동 백업)';
+if (authSel) {
+authSel.disabled = locked;
+authSel.style.opacity = locked ? '0.6' : '1';
+authSel.style.cursor = locked ? 'not-allowed' : 'pointer';
+}
+if (saveBtn) {
+saveBtn.disabled = locked;
+saveBtn.style.opacity = locked ? '0.45' : '1';
+saveBtn.style.cursor = locked ? 'not-allowed' : 'pointer';
+saveBtn.textContent = editIdx >= 0 ? '💾 수정 저장' : '＋ 추가·백업';
+}
+if (clearBtn) {
+clearBtn.disabled = locked;
+clearBtn.style.opacity = locked ? '0.35' : '1';
+clearBtn.style.cursor = locked ? 'not-allowed' : 'pointer';
+}
 const badge = document.querySelector('.lyric-practice-saved-badge[data-line-no="' + lineNo + '"]');
 if (badge) {
-if (editIdx >= 0) badge.textContent = '✏️ 항목 #' + (editIdx + 1) + ' 편집 중';
-else badge.textContent = items.length ? ('☁️ ' + items.length + '개 백업됨 ✓') : '';
+if (locked) {
+const lockTxt = livePartyStatus === 'before' ? '⏳ 파티중 활성화 (Before)' : '🔒 파티종결 (Closed)';
+badge.textContent = items.length ? (lockTxt + ' · ' + items.length + '개 기록') : lockTxt;
+badge.style.color = livePartyStatus === 'before' ? '#0369a1' : '#9f1239';
+} else if (testOverride) {
+badge.textContent = (editIdx >= 0 ? '✏️ 편집 중 · ' : '') + '🧪 테스트 강제활성' + (items.length ? (' (' + items.length + '개)') : '');
+badge.style.color = '#1d4ed8';
+} else if (editIdx >= 0) {
+badge.textContent = '✏️ 항목 #' + (editIdx + 1) + ' 편집 중';
+badge.style.color = '#b45309';
+} else {
+badge.textContent = items.length ? ('☁️ ' + items.length + '개 백업됨 ✓') : '';
+badge.style.color = '#15803d';
 }
-const saveBtn = document.querySelector('.lyric-practice-bar[data-line-no="' + lineNo + '"] button[onclick*="saveLyricPracticeNoteBtn"]');
-if (saveBtn) saveBtn.textContent = editIdx >= 0 ? '💾 수정 저장' : '＋ 추가·백업';
+}
 const histEl = document.querySelector('.lyric-practice-history[data-line-no="' + lineNo + '"]');
 if (histEl) {
 if (items.length) {
@@ -5495,10 +5601,13 @@ const isAdmin = it.author.toLowerCase() === 'salvador';
 const bg = isEditing ? '#fef08a' : (isAdmin ? '#fffbeb' : '#f0f9ff');
 const bd = isEditing ? '#ca8a04' : (isAdmin ? '#f59e0b' : '#7dd3fc');
 const fg = isAdmin ? '#78350f' : '#0c4a6e';
+const actionBtns = locked ? '' : (
+'<button type="button" data-line-no="' + lineNo + '" data-item-idx="' + idx + '" onclick="editLyricPracticeItem(this.getAttribute(&quot;data-line-no&quot;), Number(this.getAttribute(&quot;data-item-idx&quot;)))" style="border:none;background:none;color:#1d4ed8;cursor:pointer;padding:0 2px;font-size:11px;font-weight:800;" title="편집 (Edit)">✏️</button>' +
+'<button type="button" data-line-no="' + lineNo + '" data-item-idx="' + idx + '" onclick="deleteLyricPracticeItem(this.getAttribute(&quot;data-line-no&quot;), Number(this.getAttribute(&quot;data-item-idx&quot;)))" style="border:none;background:none;color:#dc2626;cursor:pointer;padding:0 2px;font-size:11px;font-weight:800;" title="삭제 (Delete)">✕</button>'
+);
 return '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:' + bg + ';border:1px solid ' + bd + ';color:' + fg + ';font-size:11px;font-weight:700;">' +
 '<span>' + (isAdmin ? '👑 ' : '🎤 ') + escLiveHtml(it.author) + ': ' + escLiveHtml(it.text) + '</span>' +
-'<button type="button" data-line-no="' + lineNo + '" data-item-idx="' + idx + '" onclick="editLyricPracticeItem(this.getAttribute(&quot;data-line-no&quot;), Number(this.getAttribute(&quot;data-item-idx&quot;)))" style="border:none;background:none;color:#1d4ed8;cursor:pointer;padding:0 2px;font-size:11px;font-weight:800;" title="편집 (Edit)">✏️</button>' +
-'<button type="button" data-line-no="' + lineNo + '" data-item-idx="' + idx + '" onclick="deleteLyricPracticeItem(this.getAttribute(&quot;data-line-no&quot;), Number(this.getAttribute(&quot;data-item-idx&quot;)))" style="border:none;background:none;color:#dc2626;cursor:pointer;padding:0 2px;font-size:11px;font-weight:800;" title="삭제 (Delete)">✕</button>' +
+actionBtns +
 '</span>';
 }).join('');
 histEl.style.display = 'flex';
@@ -5515,6 +5624,10 @@ printEl.style.display = rawVal ? 'block' : 'none';
 });
 }
 function editLyricPracticeItem(lineNo, idx) {
+if (isPracticeNoteLocked()) {
+alert('파티중(Ongoing)일 때만 학습 단어·표현을 편집할 수 있습니다. (관리자 테스트 강제활성화 시 가능)');
+return;
+}
 const items = parsePracticeItemsFromRaw(livePracticeNotes[lineNo] || '');
 if (idx < 0 || idx >= items.length) return;
 livePracticeEditIdx[lineNo] = idx;
@@ -5537,6 +5650,7 @@ inp.focus();
 renderAllPracticeNoteInputs();
 }
 function deleteLyricPracticeItem(lineNo, idx) {
+if (isPracticeNoteLocked()) { alert('파티중(Ongoing)일 때만 삭제할 수 있습니다.'); return; }
 const items = parsePracticeItemsFromRaw(livePracticeNotes[lineNo] || '');
 if (idx < 0 || idx >= items.length) return;
 items.splice(idx, 1);
@@ -5570,6 +5684,7 @@ note: String(noteText || '')
 } catch (_) {}
 }
 function saveLyricPracticeNoteBtn(btn) {
+if (isPracticeNoteLocked()) { alert('파티중(Ongoing)일 때만 학습 단어·표현을 저장할 수 있습니다. (관리자 테스트 강제활성화 시 가능)'); return; }
 const lineNo = String((btn && btn.getAttribute('data-line-no')) || '');
 if (!lineNo) return;
 const inp = document.querySelector('.lyric-practice-input[data-line-no="' + lineNo + '"]');
@@ -5593,6 +5708,7 @@ renderAllPracticeNoteInputs();
 postPracticeNoteToSheet(lineNo, combined, author);
 }
 function clearLyricPracticeNoteBtn(btn) {
+if (isPracticeNoteLocked()) { alert('파티중(Ongoing)일 때만 삭제할 수 있습니다.'); return; }
 const lineNo = String((btn && btn.getAttribute('data-line-no')) || '');
 if (!lineNo) return;
 if (typeof livePracticeEditIdx[lineNo] === 'number') {
@@ -5621,7 +5737,7 @@ if (!nm || isListenerZoneMember(nm)) return;
 if (attendedNames.indexOf(nm) < 0) attendedNames.push(nm);
 });
 const locked = isPresenterLocked();
-const adminOverride = (livePartyStatus === 'closed') && isAdminPanelOpen();
+const adminOverride = liveAdminTestMode && (livePartyStatus !== 'ongoing');
 const selects = document.querySelectorAll('.lyric-presenter-select');
 selects.forEach(sel => {
 const lineNo = String(sel.getAttribute('data-line-no') || '');
@@ -5667,14 +5783,12 @@ clearBtn.style.cursor = locked ? 'not-allowed' : 'pointer';
 const badgeEl = document.querySelector('.presenter-status-badge[data-line-no="' + lineNo + '"]');
 if (badgeEl) {
 if (locked) {
-badgeEl.textContent = '🔒 파티종결 (Closed)';
-badgeEl.style.color = '#9f1239';
+badgeEl.textContent = livePartyStatus === 'before' ? '⏳ 파티중 활성화 (Before Party)' : '🔒 파티종결 (Closed)';
+badgeEl.style.color = livePartyStatus === 'before' ? '#0369a1' : '#9f1239';
 } else if (adminOverride) {
-if (!badgeEl.textContent || badgeEl.textContent.indexOf('파티종결') >= 0) {
-badgeEl.textContent = '👑 관리자 수정가능 (Admin)';
-badgeEl.style.color = '#b45309';
-}
-} else if (badgeEl.textContent.indexOf('파티종결') >= 0 || badgeEl.textContent.indexOf('관리자 수정가능') >= 0) {
+badgeEl.textContent = '🧪 관리자 테스트 강제활성 (Test Mode)';
+badgeEl.style.color = '#1d4ed8';
+} else if (badgeEl.textContent.indexOf('파티종결') >= 0 || badgeEl.textContent.indexOf('파티중 활성화') >= 0 || badgeEl.textContent.indexOf('강제활성') >= 0 || badgeEl.textContent.indexOf('관리자 수정가능') >= 0) {
 badgeEl.textContent = '';
 }
 }
@@ -5803,7 +5917,7 @@ el.style.color = isErr ? '#dc2626' : '#059669';
 }
 async function persistSinglePresenter(lineNo, presenterName) {
 if (isPresenterLocked()) {
-alert('🔒 파티가 종결되어 발표자 입력·수정이 비활성화되었습니다. (수정이 필요하면 [🔐 관리자 편집]을 열어 주세요.)\nThe party has ended. Presenter editing is disabled.');
+alert('파티중(Ongoing)일 때만 발표자 입력·수정이 가능합니다. (관리자 테스트 강제활성화 시 가능)\nPresenter editing is only active during Party Ongoing.');
 renderAllPresenterSelects();
 return;
 }
@@ -5845,7 +5959,7 @@ setPresenterRowStatus(cleanLine, '로컬 저장됨 (Offline)', true);
 }
 function onLyricPresenterSelectChange(sel) {
 if (isPresenterLocked()) {
-alert('🔒 파티가 종결되어 발표자 입력·수정이 비활성화되었습니다.\nThe party has ended. Presenter editing is disabled.');
+alert('파티중(Ongoing)일 때만 발표자 선택이 가능합니다.\nPresenter selection is only active during Party Ongoing.');
 renderAllPresenterSelects();
 return;
 }
@@ -5855,7 +5969,7 @@ persistSinglePresenter(lineNo, val);
 }
 function clearLyricPresenterBtn(btn) {
 if (isPresenterLocked()) {
-alert('🔒 파티가 종결되어 발표자 해제가 비활성화되었습니다.\nThe party has ended. Presenter editing is disabled.');
+alert('파티중(Ongoing)일 때만 발표자 해제가 가능합니다.\nClearing presenter is only active during Party Ongoing.');
 renderAllPresenterSelects();
 return;
 }

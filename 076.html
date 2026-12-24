@@ -621,10 +621,23 @@ tr.lyric-tts-row.karaoke-mode-active .lyric-presenter-bar .presenter-lbl {
   color: #f8fafc !important;
 }
 tr.lyric-tts-row.karaoke-mode-active .lyric-sing-btn {
-  background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4) !important;
+  background: linear-gradient(135deg, #e11d48, #f97316) !important;
   color: #ffffff !important;
   border-color: #fde047 !important;
   animation: karaokeBtnGlow 1.8s ease-in-out infinite;
+}
+.karaoke-exit-btn {
+  background: linear-gradient(135deg, #e11d48, #f97316) !important;
+  border-color: #fde047 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(225, 29, 72, 0.45);
+}
+@keyframes prettyNoticePopIn {
+  0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+#live-pretty-notice-modal .pretty-notice-card {
+  animation: prettyNoticePopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 .lyric-sing-btn.sing-locked {
   background: #f1f5f9 !important;
@@ -1240,32 +1253,75 @@ style="background:#0284c7; color:#ffffff; border:none; border-radius:999px; padd
 </div>
 </div>
 </div>
-<!-- Speaker Identity Verification Modal for "I wanna sing!" -->
+<!-- Pretty Bilingual Party Status & Permission Notice Modal -->
+<div id="live-pretty-notice-modal" class="no-print" onclick="if(event.target===this) closePrettyNoticeModal()"
+style="display:none; position:fixed; inset:0; z-index:10020; background:rgba(15,23,42,0.62); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); padding:16px; align-items:center; justify-content:center;">
+<div class="pretty-notice-card" style="background:#ffffff; color:#1e293b; width:100%; max-width:430px; border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(15,23,42,0.38); border:1px solid rgba(255,255,255,0.25);">
+<div id="pretty-notice-header" style="background:linear-gradient(135deg,#0284c7,#4f46e5); color:#ffffff; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+<div style="display:flex; align-items:center; gap:10px; min-width:0;">
+<div id="pretty-notice-icon" style="width:40px; height:40px; border-radius:12px; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:21px; flex-shrink:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.28);">⏳</div>
+<div style="min-width:0;">
+<div id="pretty-notice-title-kr" style="font-size:15px; font-weight:900; line-height:1.25;">안내</div>
+<div id="pretty-notice-title-en" style="font-size:11.5px; color:rgba(255,255,255,0.88); font-weight:700; margin-top:2px;">Notice</div>
+</div>
+</div>
+<button type="button" onclick="closePrettyNoticeModal()" style="background:rgba(255,255,255,0.18); color:#ffffff; border:1px solid rgba(255,255,255,0.35); border-radius:999px; width:30px; height:30px; font-size:13px; font-weight:900; cursor:pointer; flex-shrink:0; -webkit-appearance:none; touch-action:manipulation;">✕</button>
+</div>
+<div style="padding:16px 18px 18px 18px;">
+<div id="pretty-notice-meta-pill" style="display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:999px; background:#f1f5f9; border:1px solid #cbd5e1; color:#334155; font-size:11.5px; font-weight:800; margin-bottom:11px;"></div>
+<div id="pretty-notice-body-kr" style="font-size:13.5px; font-weight:700; color:#0f172a; line-height:1.58; margin-bottom:7px;"></div>
+<div id="pretty-notice-body-en" style="font-size:12px; font-weight:600; color:#475569; line-height:1.55; padding:8px 10px; border-radius:10px; background:#f8fafc; border:1px solid #e2e8f0; margin-bottom:14px;"></div>
+<div id="pretty-notice-extra-actions" style="display:none; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
+<button type="button" onclick="closePrettyNoticeModal()" style="width:100%; padding:10px 14px; border-radius:12px; border:none; background:#0f172a; color:#ffffff; font-size:13px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation; box-shadow:0 4px 12px rgba(15,23,42,0.2);">
+확인 (OK · Close)
+</button>
+</div>
+</div>
+</div>
+<!-- Speaker PIN Identity Verification Modal for "I wanna sing!" -->
 <div id="karaoke-speaker-verify-modal" class="no-print" onclick="if(event.target===this) closeKaraokeSpeakerVerifyModal()"
-style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.7); padding:14px; align-items:center; justify-content:center;">
-<div style="background:#ffffff; color:#1e293b; width:100%; max-width:440px; border-radius:16px; overflow:hidden; box-shadow:0 24px 50px rgba(0,0,0,0.38); border:1px solid #cbd5e1;">
+style="display:none; position:fixed; inset:0; z-index:10010; background:rgba(15,23,42,0.7); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); padding:14px; align-items:center; justify-content:center;">
+<div class="pretty-notice-card" style="background:#ffffff; color:#1e293b; width:100%; max-width:440px; border-radius:18px; overflow:hidden; box-shadow:0 24px 50px rgba(0,0,0,0.38); border:1px solid #cbd5e1;">
 <div style="background:linear-gradient(135deg,#831843,#4c1d95,#1e3a8a); color:#ffffff; padding:13px 16px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
 <div>
-<div style="font-size:14.5px; font-weight:900;">🎤 스피커 본인 확인 (Speaker Verification)</div>
-<div style="font-size:11px; color:#fbcfe8; margin-top:2px;">I wanna sing! 노래방 모드 · 스피커 전용 권한 (Speakers Only)</div>
+<div style="font-size:14.5px; font-weight:900;">🎤 스피커 본인 인증 (Speaker PIN Verification)</div>
+<div style="font-size:11px; color:#fbcfe8; margin-top:2px;">스피커 · 관리자 전용 권한 · 제3자 사칭 방지 (Speakers &amp; Admin Only)</div>
 </div>
 <button type="button" onclick="closeKaraokeSpeakerVerifyModal()" style="background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.35); border-radius:8px; padding:4px 10px; font-size:11.5px; font-weight:800; cursor:pointer;">✕ 닫기 (Close)</button>
 </div>
 <div style="padding:14px 16px; font-size:12.5px; line-height:1.55;">
 <div style="background:#fdf2f8; border:1px solid #fbcfe8; color:#9d174d; border-radius:9px; padding:8px 10px; font-size:11.5px; font-weight:700; margin-bottom:10px;">
-※ 출석 체크된 <strong>🎤 스피커(Speaker)</strong>만 <code>I wanna sing!</code> 노래방 모드를 활성화할 수 있습니다. (리스너는 활성화 불가)<br/>
-<span style="color:#be185d;">Only checked-in <strong>Speakers</strong> can activate Karaoke Mode. (Listeners cannot activate.)</span>
+• 본인이 이 기기에서 직접 <strong>🎤 스피커 출석 체크</strong>를 하면 PIN 없이 자동 인증됩니다.<br/>
+• 관리자가 대신 출석했거나 기기를 바꾼 스피커는 <strong>본인 이름 + 4자리 스피커 PIN</strong>을 입력하세요.<br/>
+<span style="color:#be185d;">Self checked-in Speakers are auto-verified. If checked in on another device, select your name and enter the 4-digit Speaker PIN from the host.</span>
 </div>
 <div style="font-size:12px; font-weight:800; color:#0f172a; margin-bottom:6px;">
-👇 현재 출석한 스피커 목록에서 본인을 선택하세요 (Select your Speaker name):
+1) 출석된 스피커 이름 선택 (Select checked-in Speaker):
 </div>
-<div id="karaoke-verify-speaker-list" style="display:flex; flex-wrap:wrap; gap:6px; max-height:190px; overflow-y:auto; padding:8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:10px;"></div>
-<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; padding-top:8px; border-top:1px dashed #cbd5e1;">
-<button type="button" onclick="confirmUserIsListenerFromModal()" style="padding:6px 11px; border-radius:8px; border:1px solid #d8b4fe; background:#faf5ff; color:#6b21a8; font-size:11.5px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
-🎧 저는 리스너입니다 (I am a Listener)
+<div id="karaoke-verify-speaker-list" style="display:flex; flex-wrap:wrap; gap:6px; max-height:145px; overflow-y:auto; padding:8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:10px;"></div>
+<div style="margin-bottom:10px;">
+<label for="karaoke-verify-pin-input" style="display:block; font-size:12px; font-weight:800; color:#0f172a; margin-bottom:5px;">
+2) 오늘의 스피커 인증코드 4자리 입력 (4-digit Speaker PIN from Host):
+</label>
+<div style="display:flex; gap:6px; align-items:center;">
+<input type="text" id="karaoke-verify-pin-input" inputmode="numeric" maxlength="6" placeholder="예: 4자리 숫자 (4-digit PIN)"
+onkeydown="if(event.key==='Enter'){event.preventDefault();submitSpeakerPinVerification();}"
+style="flex:1; padding:8px 10px; border-radius:9px; border:1.5px solid #ec4899; font-family:monospace; font-size:15px; font-weight:900; letter-spacing:0.15em; text-align:center; background:#ffffff; color:#0f172a; -webkit-appearance:none;" />
+<button type="button" onclick="submitSpeakerPinVerification()" style="padding:8px 14px; border-radius:9px; border:none; background:linear-gradient(135deg,#db2777,#7c3aed); color:#ffffff; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; -webkit-appearance:none; touch-action:manipulation;">
+✓ 인증 (Verify)
 </button>
-<button type="button" onclick="clearMyLiveIdentityFromModal()" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#f1f5f9; color:#475569; font-size:11px; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
-↺ 선택 해제 (Reset)
+</div>
+<div id="karaoke-verify-pin-err" style="display:none; margin-top:5px; font-size:11px; font-weight:800; color:#dc2626;"></div>
+</div>
+<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; padding-top:8px; border-top:1px dashed #cbd5e1;">
+<button type="button" onclick="confirmUserIsListenerFromModal()" style="padding:6px 10px; border-radius:8px; border:1px solid #d8b4fe; background:#faf5ff; color:#6b21a8; font-size:11px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+🎧 리스너입니다 (Listener)
+</button>
+<button type="button" onclick="closeKaraokeSpeakerVerifyModal(); openAdminStatusEdit();" style="padding:6px 10px; border-radius:8px; border:1px solid #93c5fd; background:#eff6ff; color:#1d4ed8; font-size:11px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+👑 관리자 인증 (Admin)
+</button>
+<button type="button" onclick="clearMyLiveIdentityFromModal()" style="padding:6px 9px; border-radius:8px; border:1px solid #cbd5e1; background:#f1f5f9; color:#475569; font-size:11px; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+↺ 초기화 (Reset)
 </button>
 </div>
 </div>
@@ -1329,7 +1385,8 @@ style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,2
 </span>
 </div>
 <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-<button type="button" onclick="openAdminStatusEdit()" style="background:#334155; color:#fff; border:none; border-radius:999px; padding:4px 10px; font-size:11px; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+<span id="live-admin-verified-pill" style="display:none; font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:#dbeafe; color:#1d4ed8; border:1px solid #93c5fd;">👑 관리자 인증됨 (Admin ✓)</span>
+<button type="button" id="btn-admin-open-top" onclick="openAdminStatusEdit()" style="background:#334155; color:#fff; border:none; border-radius:999px; padding:4px 10px; font-size:11px; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
 🔐 관리자 편집 (Admin)
 </button>
 <button type="button" id="btn-admin-top-close" onclick="closeAdminStatusEdit()" style="display:none; background:#e11d48; color:#fff; border:none; border-radius:999px; padding:4px 10px; font-size:11px; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
@@ -1353,6 +1410,16 @@ style="padding:4px 10px; border-radius:7px; border:1px solid #cbd5e1; background
 </button>
 </div>
 <span id="admin-test-mode-badge" style="font-size:10.5px; font-weight:800; color:#475569;">대기 중 · Idle (파티 잠금 강제해제 테스트 / Test Unlock)</span>
+</div>
+<!-- Daily Speaker PIN & Persistent Admin Auth Status -->
+<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:9px; padding:8px 10px; border-radius:8px; background:#fdf2f8; border:1.5px solid #f9a8d4;">
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<span style="font-size:11.5px; font-weight:900; color:#9d174d;">🔑 오늘의 스피커 PIN (Speaker Code):</span>
+<span id="admin-speaker-pin-display" style="padding:2px 10px; border-radius:999px; background:#be185d; color:#ffffff; font-family:monospace; font-size:13px; font-weight:900; letter-spacing:0.12em;">----</span>
+<button type="button" onclick="copyDailySpeakerPin()" style="padding:3px 9px; border-radius:7px; border:1px solid #f472b6; background:#ffffff; color:#9d174d; font-size:11px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">📋 복사 (Copy)</button>
+<span style="font-size:10.5px; color:#831843; font-weight:700;">※ 대리출석 스피커 인증용 (파티방 공유 · 미등록 제3자 사칭 차단)</span>
+</div>
+<button type="button" onclick="logoutAdminDevice()" style="padding:3px 9px; border-radius:7px; border:1px solid #fda4af; background:#fff1f2; color:#be123c; font-size:11px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;" title="이 기기에 저장된 관리자 1회 인증을 해제합니다">🔓 관리자 로그아웃 (Logout)</button>
 </div>
 <!-- Regular Member & Rising Star Speaker Thresholds (Right below Admin Test Mode, Server Synced) -->
 <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:9px; padding:8px 10px; border-radius:8px; background:#fefce8; border:1.5px solid #fcd34d;">
@@ -1529,8 +1596,8 @@ Dee
 </div>
 <div id="live-rising-star-chips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
 </div>
-<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-<select id="live-new-member-role"
+<div onclick="if(getAttendanceLockReason().locked){checkAttendanceAllowedWithAlert();}" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+<select id="live-new-member-role" onchange="if(getAttendanceLockReason().locked){checkAttendanceAllowedWithAlert();}"
 style="padding:7px 9px; border-radius:8px; border:1.5px solid #10b981; background:#ffffff; color:#065f46; font-size:13px; font-weight:800; -webkit-appearance:menulist;">
 <option value="speaker">🎤 Speaker</option>
 <option value="listener">🎧 Listener</option>
@@ -1551,7 +1618,7 @@ style="padding:7px 13px; border-radius:8px; border:none; background:#059669; col
 </span>
 <span style="font-size:10.5px; color:#7e22ce; font-weight:700;">출석률 반영 · 승급/발표자 제외 (Counted in rate · No promotion/presenter)</span>
 </div>
-<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:7px;">
+<div onclick="if(getAttendanceLockReason().locked){checkAttendanceAllowedWithAlert();}" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:7px;">
 <input type="text" id="live-new-listener-input" onclick="checkAttendanceAllowedWithAlert()" onkeydown="if(event.key==='Enter') addLiveNewMember('listener')" placeholder="리스너 이름 입력 (Enter Listener name)"
 style="flex:1; min-width:150px; padding:6px 10px; border-radius:8px; border:1px solid #c084fc; font-size:14px; background:#ffffff; -webkit-appearance:none;" />
 <button type="button" id="live-add-listener-btn" onclick="addLiveNewMember('listener')"
@@ -1626,7 +1693,7 @@ style="padding:6px 12px; border-radius:8px; border:none; background:#7e22ce; col
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #1 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="1" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="1" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">그대는 내 사랑. 당신도 내 사랑<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="그대는 내 사랑. 당신도 내 사랑" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="그대는 내 사랑. 당신도 내 사랑" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -1641,7 +1708,7 @@ style="padding:6px 12px; border-radius:8px; border:none; background:#7e22ce; col
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="1" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="1" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="1" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -1665,7 +1732,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="1" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="1">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="1" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="1" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="1"
@@ -1706,7 +1773,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #2 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="2" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="2" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">이 세상의 그 무엇도 쨉이 안되지<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="이 세상의 그 무엇도 쨉이 안되지" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="이 세상의 그 무엇도 쨉이 안되지" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -1721,7 +1788,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="2" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="2" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="2" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -1745,7 +1812,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="2" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="2">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="2" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="2" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="2"
@@ -1786,7 +1853,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #3 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="3" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="3" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">원앙이 따로 있나, 우리가 원앙이지<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="원앙이 따로 있나, 우리가 원앙이지" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="원앙이 따로 있나, 우리가 원앙이지" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -1801,7 +1868,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="3" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="3" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="3" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -1825,7 +1892,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="3" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="3">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="3" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="3" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="3"
@@ -1866,7 +1933,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #4 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="4" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="4" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">환상의 해피한 원앙이지<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="환상의 해피한 원앙이지" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="환상의 해피한 원앙이지" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -1881,7 +1948,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="4" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="4" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="4" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -1905,7 +1972,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="4" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="4">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="4" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="4" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="4"
@@ -1946,7 +2013,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #5 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="5" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="5" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">아 꿀맛 같은 그대 사랑에<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="아 꿀맛 같은 그대 사랑에" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="아 꿀맛 같은 그대 사랑에" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -1961,7 +2028,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="5" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="5" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="5" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -1985,7 +2052,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="5" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="5">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="5" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="5" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="5"
@@ -2026,7 +2093,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #6 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="6" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="6" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">내 인생을 걸었잖아<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="내 인생을 걸었잖아" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="내 인생을 걸었잖아" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2041,7 +2108,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="6" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="6" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="6" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -2065,7 +2132,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="6" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="6">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="6" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="6" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="6"
@@ -2106,7 +2173,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #7 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="7" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="7" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">비가 와도 좋아. 눈이 와도 좋아<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="비가 와도 좋아. 눈이 와도 좋아" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="비가 와도 좋아. 눈이 와도 좋아" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2121,7 +2188,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="7" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="7" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="7" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -2145,7 +2212,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="7" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="7">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="7" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="7" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="7"
@@ -2186,7 +2253,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #8 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="8" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="8" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">바람 불어도 좋아. 좋아 좋아 당신이 좋아<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="바람 불어도 좋아. 좋아 좋아 당신이 좋아" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="바람 불어도 좋아. 좋아 좋아 당신이 좋아" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2201,7 +2268,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="8" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="8" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="8" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -2225,7 +2292,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="8" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="8">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="8" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="8" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="8"
@@ -2266,7 +2333,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #9 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="9" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="9" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">그대는 내 운명. 당신도 내 운명<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="그대는 내 운명. 당신도 내 운명" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="그대는 내 운명. 당신도 내 운명" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2281,7 +2348,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="9" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="9" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="9" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -2305,7 +2372,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="9" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="9">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="9" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="9" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="9"
@@ -2346,7 +2413,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #10 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="10" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="10" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">하늘 아래 누가 와도 쨉이 안되지<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="하늘 아래 누가 와도 쨉이 안되지" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="하늘 아래 누가 와도 쨉이 안되지" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2361,7 +2428,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="10" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="10" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="10" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -2385,7 +2452,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="10" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="10">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="10" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="10" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="10"
@@ -2426,7 +2493,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #11 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="11" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="11" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">그댄 꽃 중에 꽃. 당신은 불나비<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="그댄 꽃 중에 꽃. 당신은 불나비" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="그댄 꽃 중에 꽃. 당신은 불나비" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2441,7 +2508,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="11" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="11" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="11" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -2465,7 +2532,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="11" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="11">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="11" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="11" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="11"
@@ -2506,7 +2573,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #12 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="12" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="12" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">환상의 해피한 꽃과 나비지<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="환상의 해피한 꽃과 나비지" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="환상의 해피한 꽃과 나비지" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2521,7 +2588,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="12" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="12" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="12" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -2545,7 +2612,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="12" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="12">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="12" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="12" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="12"
@@ -2586,7 +2653,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #13 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="13" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="13" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">아 꿀맛 같은 그대 사랑에<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="아 꿀맛 같은 그대 사랑에" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="아 꿀맛 같은 그대 사랑에" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div class="sheet-repeat-wrap"><span class="sheet-repeat-badge">🔁 #5행 반복 (Repeat #5)</span></div>
@@ -2596,7 +2663,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="13" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="13" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="13" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -2620,7 +2687,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="13" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="13">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="13" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="13" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="13"
@@ -2661,7 +2728,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #14 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="14" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="14" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">내 인생을 걸었잖아<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="내 인생을 걸었잖아" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="내 인생을 걸었잖아" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div class="sheet-repeat-wrap"><span class="sheet-repeat-badge">🔁 #6행 반복 (Repeat #6)</span></div>
@@ -2671,7 +2738,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="14" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="14" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="14" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -2695,7 +2762,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="14" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="14">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="14" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="14" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="14"
@@ -2736,7 +2803,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #15 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="15" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="15" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">비가 와도 좋아. 눈이 와도 좋아<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="비가 와도 좋아. 눈이 와도 좋아" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="비가 와도 좋아. 눈이 와도 좋아" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div class="sheet-repeat-wrap"><span class="sheet-repeat-badge">🔁 #7행 반복 (Repeat #7)</span></div>
@@ -2746,7 +2813,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="15" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="15" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="15" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -2770,7 +2837,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="15" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="15">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="15" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="15" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="15"
@@ -2811,7 +2878,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #16 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="16" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="16" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">바람 불어도 좋아. 좋아 좋아 당신이 좋아<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="바람 불어도 좋아. 좋아 좋아 당신이 좋아" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="바람 불어도 좋아. 좋아 좋아 당신이 좋아" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div class="sheet-repeat-wrap"><span class="sheet-repeat-badge">🔁 #8행 반복 (Repeat #8)</span></div>
@@ -2821,7 +2888,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="16" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="16" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="16" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -2845,7 +2912,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="16" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="16">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="16" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="16" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="16"
@@ -2886,7 +2953,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #17 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="17" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="17" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">아 꿀맛 같은 그대 사랑에<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="아 꿀맛 같은 그대 사랑에" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="아 꿀맛 같은 그대 사랑에" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div class="sheet-repeat-wrap"><span class="sheet-repeat-badge">🔁 #5행 반복 (Repeat #5)</span></div>
@@ -2896,7 +2963,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="17" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="17" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="17" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -2920,7 +2987,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="17" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="17">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="17" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="17" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="17"
@@ -2961,7 +3028,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #18 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="18" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="18" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">내 인생을 걸었잖아<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="내 인생을 걸었잖아" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="내 인생을 걸었잖아" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div class="sheet-repeat-wrap"><span class="sheet-repeat-badge">🔁 #6행 반복 (Repeat #6)</span></div>
@@ -2971,7 +3038,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="18" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="18" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="18" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -2995,7 +3062,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="18" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="18">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="18" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="18" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="18"
@@ -3036,7 +3103,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #19 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="19" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="19" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">비가 와도 좋아. 눈이 와도 좋아<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="비가 와도 좋아. 눈이 와도 좋아" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="비가 와도 좋아. 눈이 와도 좋아" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div class="sheet-repeat-wrap"><span class="sheet-repeat-badge">🔁 #7행 반복 (Repeat #7)</span></div>
@@ -3046,7 +3113,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="19" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="19" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="19" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -3070,7 +3137,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="19" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="19">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="19" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="19" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="19"
@@ -3111,7 +3178,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #20 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="20" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="20" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">바람 불어도 좋아. 좋아 좋아 당신이 좋아<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="바람 불어도 좋아. 좋아 좋아 당신이 좋아" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="바람 불어도 좋아. 좋아 좋아 당신이 좋아" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div class="sheet-repeat-wrap"><span class="sheet-repeat-badge">🔁 #8행 반복 (Repeat #8)</span></div>
@@ -3121,7 +3188,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="20" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="20" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="20" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -3145,7 +3212,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="20" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="20">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="20" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="20" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="20"
@@ -3186,7 +3253,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #21 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="21" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">✕ 종료 (Exit)</button>
+<button type="button" class="karaoke-exit-btn" data-line-no="21" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">좋아 좋아 당신이 좋아<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="좋아 좋아 당신이 좋아" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="좋아 좋아 당신이 좋아" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -3201,7 +3268,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 
 
 
-<div class="lyric-presenter-bar no-print" data-line-no="21" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<div class="lyric-presenter-bar no-print" data-line-no="21" onclick="onLockedPresenterBarClick(event, this)" style="margin-top:6px; padding:5px 8px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="presenter-lbl" style="font-size:11.5px; font-weight:800; color:#334155; white-space:nowrap;">🎤 발표자 (Presenter):</span>
 <select class="lyric-presenter-select" data-line-no="21" onchange="onLyricPresenterSelectChange(this)"
 style="flex:1; min-width:120px; max-width:210px; padding:4px 8px; border-radius:7px; border:1px solid #94a3b8; background:#ffffff; color:#0f172a; font-size:12.5px; font-weight:700; min-height:28px; -webkit-appearance:menulist; touch-action:manipulation;">
@@ -3225,7 +3292,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <button type="button" class="lyric-clap-stop-btn" data-line-no="21" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="21">준비됨 (Ready · 4s)</span>
 </div>
-<div class="lyric-practice-bar no-print" data-line-no="21" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
+<div class="lyric-practice-bar no-print" data-line-no="21" onclick="onLockedPracticeBarClick(event, this)" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#fefce8; border:1px solid #fde047; display:flex; flex-direction:column; gap:5px;">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
 <span class="practice-lbl" style="font-size:11px; font-weight:800; color:#854d0e; white-space:nowrap;">📝 학습 필요 단어·표현 (Study Words &amp; Expressions):</span>
 <select class="lyric-practice-author" data-line-no="21"
@@ -4583,8 +4650,12 @@ const LIVE_MEMBERS_META = [{"name":"Dinda","type":"regular","firstDate":"2025-08
 let liveRankPeriod = "ALL";
 let liveRankShowAll = false;
 const LIVE_SONG_TITLE = "당신이 좋아";
-const LIVE_ADMIN_PW_SALT = "sal_076_bzqkf0ib";
-const LIVE_ADMIN_PW_HASH = "72d6d423a9fff17044d2086e9a89cbb87dc6a0ac224c2a79a5e684a2fff05075";
+const LIVE_ADMIN_PW_SALT = "sal_076_llaazf0b";
+const LIVE_ADMIN_PW_HASH = "c7cc0751c3366ba45fba76c61a226835076787f31d5cbdf7c085d29affa02643";
+const LIVE_ADMIN_GLOBAL_SALT = "salvador_global_admin_v1";
+const LIVE_ADMIN_GLOBAL_HASH = "0b0431afde66db0fcf2487d21788ce98a43d6ca9573adb958d772c4ec5dca54f";
+const LIVE_ADMIN_AUTH_STORAGE_KEY = 'salvador_admin_verified_hash_v1';
+let liveAdminSessionVerified = false;
 function _liveSha256Hex(str) {
 const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
 let msg;
@@ -4738,6 +4809,95 @@ const m = String(now.getMonth() + 1).padStart(2, '0');
 const d = String(now.getDate()).padStart(2, '0');
 return y + '-' + m + '-' + d;
 }
+function showPrettyNoticeModal(opts) {
+const modal = document.getElementById('live-pretty-notice-modal');
+if (!modal) {
+alert(((opts && opts.bodyKr) || '') + '\n' + ((opts && opts.bodyEn) || ''));
+return;
+}
+const theme = (opts && opts.theme) || 'before';
+const themes = {
+before: { grad: 'linear-gradient(135deg,#0284c7,#4f46e5)', icon: '⏳', pillBg: '#e0f2fe', pillBd: '#7dd3fc', pillFg: '#0369a1' },
+closed: { grad: 'linear-gradient(135deg,#be123c,#881337)', icon: '🔒', pillBg: '#ffe4e6', pillBd: '#fda4af', pillFg: '#9f1239' },
+warn:   { grad: 'linear-gradient(135deg,#d97706,#b45309)', icon: '📅', pillBg: '#fef3c7', pillBd: '#fcd34d', pillFg: '#92400e' },
+sing:   { grad: 'linear-gradient(135deg,#be185d,#6d28d9)', icon: '🎤', pillBg: '#fdf2f8', pillBd: '#f9a8d4', pillFg: '#9d174d' },
+ok:     { grad: 'linear-gradient(135deg,#059669,#0d9488)', icon: '✅', pillBg: '#dcfce7', pillBd: '#86efac', pillFg: '#166534' }
+};
+const t = themes[theme] || themes.before;
+const hdr = document.getElementById('pretty-notice-header');
+const ico = document.getElementById('pretty-notice-icon');
+const tKr = document.getElementById('pretty-notice-title-kr');
+const tEn = document.getElementById('pretty-notice-title-en');
+const pill = document.getElementById('pretty-notice-meta-pill');
+const bKr = document.getElementById('pretty-notice-body-kr');
+const bEn = document.getElementById('pretty-notice-body-en');
+const actWrap = document.getElementById('pretty-notice-extra-actions');
+if (hdr) hdr.style.background = t.grad;
+if (ico) ico.textContent = (opts && opts.icon) || t.icon;
+if (tKr) tKr.textContent = (opts && opts.titleKr) || '안내';
+if (tEn) tEn.textContent = (opts && opts.titleEn) || 'Notice';
+if (pill) {
+const pillText = (opts && opts.pillText) || '';
+pill.textContent = pillText;
+pill.style.display = pillText ? 'inline-flex' : 'none';
+pill.style.background = t.pillBg;
+pill.style.borderColor = t.pillBd;
+pill.style.color = t.pillFg;
+}
+if (bKr) bKr.textContent = (opts && opts.bodyKr) || '';
+if (bEn) bEn.textContent = (opts && opts.bodyEn) || '';
+if (actWrap) {
+const extraHtml = (opts && opts.extraActionsHtml) || '';
+actWrap.innerHTML = extraHtml;
+actWrap.style.display = extraHtml ? 'flex' : 'none';
+}
+modal.style.display = 'flex';
+}
+function closePrettyNoticeModal() {
+const modal = document.getElementById('live-pretty-notice-modal');
+if (modal) modal.style.display = 'none';
+}
+function scrollToLiveAttendanceBox() {
+closePrettyNoticeModal();
+const box = document.getElementById('live-attendance-box');
+if (box) {
+try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
+}
+}
+function showPartyStateLockPrettyModal(featureNameKr, featureNameEn) {
+const isBefore = (livePartyStatus === 'before');
+const dateStr = liveSongDate || '-';
+if (isBefore) {
+showPrettyNoticeModal({
+theme: 'before',
+icon: '⏳',
+titleKr: '파티 시작 전입니다 (파티전)',
+titleEn: 'Party Has Not Started Yet (Before Party)',
+pillText: '⏳ 파티전 (Before Party) · 예정일: ' + dateStr,
+bodyKr: '[' + featureNameKr + '] 기능은 파티가 시작(🎉 파티중)되면 자동으로 활성화됩니다. 지금은 학습 자료 열람과 음성 듣기(TTS)를 먼저 이용해 주세요!',
+bodyEn: '[' + featureNameEn + '] will automatically unlock once the party status becomes Ongoing. For now, you can preview the lyrics and listen to TTS audio.'
+});
+} else {
+showPrettyNoticeModal({
+theme: 'closed',
+icon: '🔒',
+titleKr: '파티가 종결되었습니다 (파티종결)',
+titleEn: 'This Party Has Ended (Party Closed)',
+pillText: '🔒 파티종결 (Party Closed) · 파티일: ' + dateStr,
+bodyKr: '이 노래의 파티가 종결되어 [' + featureNameKr + '] 입력 및 선택이 비활성화되었습니다. 복습을 위한 자료 열람과 음성 듣기(TTS)는 계속 이용하실 수 있습니다.',
+bodyEn: 'This party is closed, so [' + featureNameEn + '] editing/selection is disabled. You can still review all lyrics, notes, and TTS audio anytime.'
+});
+}
+}
+function onLockedPresenterBarClick(e, bar) {
+if (e && e.target && e.target.closest && e.target.closest('.lyric-sing-btn')) return;
+if (!isPresenterLocked()) return;
+showPartyStateLockPrettyModal('행별 발표자 선택', 'Line Presenter Selection');
+}
+function onLockedPracticeBarClick(e, bar) {
+if (!isPracticeNoteLocked()) return;
+showPartyStateLockPrettyModal('학습 필요 단어·표현 입력', 'Study Words & Expressions');
+}
 function getAttendanceLockReason() {
 if (liveAdminTestMode) {
 return { locked: false, reason: 'admin_test', banner: '', alertMsg: '' };
@@ -4747,7 +4907,7 @@ return {
 locked: true,
 reason: 'closed',
 banner: '🔒 파티가 종결되어 일반 출석체크가 비활성화되었습니다. (추가·수정은 [🔐 관리자 편집]에서 가능합니다 / Party closed. Admin can still force-edit.)',
-alertMsg: '파티가 종결되어 출석부 입력이 비활성화되었습니다. (수정이 필요하면 관리자 메뉴를 이용해 주세요.)\nThe party has ended. Attendance input is disabled. (Admin can force-edit in Admin panel.)'
+alertMsg: '파티가 종결되어 출석부 입력이 비활성화되었습니다.'
 };
 }
 if (liveAttendanceClosed) {
@@ -4755,7 +4915,7 @@ return {
 locked: true,
 reason: 'admin_closed',
 banner: '🔒 관리자가 출석체크를 마감했습니다. 추가·수정 인원은 [🔐 관리자 편집]에서 관리자가 직접 반영할 수 있습니다. (Check-in closed by admin.)',
-alertMsg: '관리자가 출석체크를 마감했습니다. 추가 인원이 있는 경우 관리자에게 요청해 주세요.\nAttendance check-in has been closed by the admin.'
+alertMsg: '관리자가 출석체크를 마감했습니다.'
 };
 }
 if (liveSongDate) {
@@ -4765,15 +4925,15 @@ return {
 locked: true,
 reason: 'past',
 banner: '📅 파티 날짜(' + liveSongDate + ')가 지나 출석부 수정이 불가합니다. (The party date has passed; attendance can no longer be modified.)',
-alertMsg: '오늘은 파티일이 아닙니다. (파티 날짜가 지나 출석부 수정이 불가합니다.)\nToday is not the party date. (The party date has passed; attendance cannot be modified.)'
+alertMsg: '파티 날짜가 지나 출석부 수정이 불가합니다.'
 };
 }
 if (today !== liveSongDate) {
 return {
 locked: true,
-reason: 'not_party_day',
-banner: '📅 오늘은 파티일(' + liveSongDate + ')이 아니므로 출석부 입력이 비활성화되었습니다. (Today is not the party date; attendance input is disabled.)',
-alertMsg: '오늘은 파티일이 아닙니다. (파티일: ' + liveSongDate + ')\nToday is not the party date. (Party Date: ' + liveSongDate + ')'
+reason: livePartyStatus === 'before' ? 'before' : 'not_party_day',
+banner: '⏳ 파티전 — 오늘은 파티일(' + liveSongDate + ')이 아니므로 출석부 입력이 비활성화되었습니다. (Before Party · Today is not the party date.)',
+alertMsg: '오늘은 파티일이 아닙니다.'
 };
 }
 }
@@ -4782,7 +4942,49 @@ return { locked: false, reason: '', banner: '', alertMsg: '' };
 function checkAttendanceAllowedWithAlert() {
 const st = getAttendanceLockReason();
 if (st.locked) {
-alert(st.alertMsg);
+if (st.reason === 'closed') {
+showPartyStateLockPrettyModal('실시간 출석부', 'Live Attendance Check-in');
+} else if (st.reason === 'before') {
+showPrettyNoticeModal({
+theme: 'before',
+icon: '⏳',
+titleKr: '파티 시작 전입니다 (파티전)',
+titleEn: 'Before Party · Check-in Not Open Yet',
+pillText: '⏳ 파티전 (Before Party) · 파티 예정일: ' + (liveSongDate || '-'),
+bodyKr: '아직 파티 날짜(' + (liveSongDate || '-') + ')가 되지 않아 출석부 입력이 비활성화되어 있습니다. 파티 당일에 출석 체크를 진행해 주세요!',
+bodyEn: 'Attendance check-in is locked because today is before the scheduled party date (' + (liveSongDate || '-') + '). Please check in on the party day!'
+});
+} else if (st.reason === 'admin_closed') {
+showPrettyNoticeModal({
+theme: 'warn',
+icon: '🔒',
+titleKr: '출석체크가 마감되었습니다',
+titleEn: 'Attendance Check-in Closed by Admin',
+pillText: '🔒 출석마감 (Check-in Locked)',
+bodyKr: '관리자가 출석체크를 마감했습니다. 추가 출석이나 수정이 필요한 경우 호스트(Salvador)에게 요청해 주세요.',
+bodyEn: 'Attendance check-in has been closed by the admin. Please ask the host (Salvador) if you need to be added.'
+});
+} else if (st.reason === 'past') {
+showPrettyNoticeModal({
+theme: 'closed',
+icon: '📅',
+titleKr: '파티 날짜가 지났습니다 (출석 마감)',
+titleEn: 'Party Date Has Passed (Locked)',
+pillText: '📅 파티일: ' + (liveSongDate || '-'),
+bodyKr: '파티 날짜(' + (liveSongDate || '-') + ')가 지나 출석부 입력 및 수정이 비활성화되었습니다. 학습 자료와 음성 듣기는 계속 이용 가능합니다.',
+bodyEn: 'The party date (' + (liveSongDate || '-') + ') has passed, so attendance can no longer be edited. Study materials and TTS audio remain available.'
+});
+} else {
+showPrettyNoticeModal({
+theme: 'warn',
+icon: '📅',
+titleKr: '오늘은 파티일이 아닙니다',
+titleEn: 'Today Is Not the Party Date',
+pillText: '📅 파티 예정일 (Party Date): ' + (liveSongDate || '-'),
+bodyKr: '출석 체크는 파티 당일(' + (liveSongDate || '-') + ')에만 활성화됩니다.',
+bodyEn: 'Attendance check-in is only enabled on the scheduled party date (' + (liveSongDate || '-') + ').'
+});
+}
 return false;
 }
 return true;
@@ -4839,12 +5041,29 @@ banner.style.display = 'none';
 }
 const newInput = document.getElementById('live-new-member-input');
 const addBtn = document.getElementById('live-add-member-btn');
+const roleSel = document.getElementById('live-new-member-role');
+const lisInput = document.getElementById('live-new-listener-input');
+const lisBtn = document.getElementById('live-add-listener-btn');
 if (newInput) {
 newInput.readOnly = lockInfo.locked;
+newInput.style.cursor = lockInfo.locked ? 'not-allowed' : 'text';
 newInput.classList.toggle('att-locked-control', lockInfo.locked);
 }
 if (addBtn) {
 addBtn.classList.toggle('att-locked-control', lockInfo.locked);
+}
+if (roleSel) {
+roleSel.disabled = lockInfo.locked;
+roleSel.style.pointerEvents = lockInfo.locked ? 'none' : 'auto';
+roleSel.classList.toggle('att-locked-control', lockInfo.locked);
+}
+if (lisInput) {
+lisInput.readOnly = lockInfo.locked;
+lisInput.style.cursor = lockInfo.locked ? 'not-allowed' : 'text';
+lisInput.classList.toggle('att-locked-control', lockInfo.locked);
+}
+if (lisBtn) {
+lisBtn.classList.toggle('att-locked-control', lockInfo.locked);
 }
 document.querySelectorAll('.live-member-btn').forEach(btn => {
 btn.classList.toggle('att-locked-control', lockInfo.locked);
@@ -5184,13 +5403,66 @@ alert('노래 Studio 정규멤버 기준(스피커 ' + livePromotionDays + '회)
 alert('노래 Studio 정규멤버 기준이 스피커 참여 ' + livePromotionDays + '회로 서버에 저장되었습니다! (모든 노래 자동 적용)\nSong Studio Regular threshold saved to server: ' + livePromotionDays + ' sessions.');
 }
 }
+function isAdminAuthenticatedDevice() {
+if (liveAdminSessionVerified) return true;
+try {
+const saved = safeGetLocal(LIVE_ADMIN_AUTH_STORAGE_KEY);
+if (saved && LIVE_ADMIN_GLOBAL_HASH && saved === LIVE_ADMIN_GLOBAL_HASH) {
+liveAdminSessionVerified = true;
+return true;
+}
+} catch (_) {}
+return false;
+}
+function updateAdminVerifiedBadgeUI() {
+const isAuth = isAdminAuthenticatedDevice();
+const pill = document.getElementById('live-admin-verified-pill');
+if (pill) pill.style.display = isAuth ? 'inline-block' : 'none';
+const pinEl = document.getElementById('admin-speaker-pin-display');
+if (pinEl && typeof getDailySpeakerPin === 'function') {
+pinEl.textContent = getDailySpeakerPin();
+}
+}
+function logoutAdminDevice() {
+liveAdminSessionVerified = false;
+safeRemoveLocal(LIVE_ADMIN_AUTH_STORAGE_KEY);
+closeAdminStatusEdit();
+updateAdminVerifiedBadgeUI();
+if (typeof renderAllKaraokeSingButtons === 'function') renderAllKaraokeSingButtons();
+showPrettyNoticeModal({
+theme: 'ok',
+icon: '🔓',
+titleKr: '관리자 인증 해제 완료',
+titleEn: 'Admin Logged Out on This Device',
+pillText: '🔓 로그아웃됨 (Logged Out)',
+bodyKr: '이 기기에 저장된 관리자 인증이 해제되었습니다. 다음 관리자 편집 시 비밀번호를 다시 입력합니다.',
+bodyEn: 'Saved admin authentication has been cleared from this device. Password will be required next time.'
+});
+}
 function openAdminStatusEdit() {
-const entered = prompt('관리자 비밀번호를 입력하세요.\nEnter Admin Password:');
+closePrettyNoticeModal();
+if (!isAdminAuthenticatedDevice()) {
+const entered = prompt('관리자 비밀번호를 입력하세요 (이 기기에서 1회 인증 시 이후 자동 유지).\nEnter Admin Password (Remembered on this device after 1st login):');
 if (entered === null) return;
-if (_liveSha256Hex(LIVE_ADMIN_PW_SALT + ":" + String(entered).trim()) !== LIVE_ADMIN_PW_HASH) {
-alert('비밀번호가 일치하지 않습니다.\nIncorrect admin password.');
+const trimmed = String(entered).trim();
+const matchLocal = _liveSha256Hex(LIVE_ADMIN_PW_SALT + ":" + trimmed) === LIVE_ADMIN_PW_HASH;
+const matchGlobal = LIVE_ADMIN_GLOBAL_HASH && (_liveSha256Hex(LIVE_ADMIN_GLOBAL_SALT + ":" + trimmed) === LIVE_ADMIN_GLOBAL_HASH);
+if (!matchLocal && !matchGlobal) {
+showPrettyNoticeModal({
+theme: 'closed',
+icon: '🚫',
+titleKr: '관리자 비밀번호가 일치하지 않습니다',
+titleEn: 'Incorrect Admin Password',
+pillText: '🔐 인증 실패 (Auth Failed)',
+bodyKr: '입력하신 관리자 비밀번호가 올바르지 않습니다. 다시 확인해 주세요.',
+bodyEn: 'The entered admin password is incorrect. Please try again.'
+});
 return;
 }
+liveAdminSessionVerified = true;
+if (LIVE_ADMIN_GLOBAL_HASH) safeSetLocal(LIVE_ADMIN_AUTH_STORAGE_KEY, LIVE_ADMIN_GLOBAL_HASH);
+}
+updateAdminVerifiedBadgeUI();
 const panel = document.getElementById('live-admin-edit-panel');
 const sel = document.getElementById('live-party-status-select');
 const dateInput = document.getElementById('live-study-date-input');
@@ -5207,6 +5479,7 @@ const topCloseBtn = document.getElementById('btn-admin-top-close');
 if (topCloseBtn) topCloseBtn.style.display = 'inline-flex';
 updateAdminTestModeUI();
 renderAllPresenterSelects();
+if (typeof renderAllKaraokeSingButtons === 'function') renderAllKaraokeSingButtons();
 }
 function closeAdminStatusEdit() {
 const panel = document.getElementById('live-admin-edit-panel');
@@ -5214,6 +5487,7 @@ if (panel) panel.style.display = 'none';
 const topCloseBtn = document.getElementById('btn-admin-top-close');
 if (topCloseBtn) topCloseBtn.style.display = 'none';
 renderAllPresenterSelects();
+if (typeof renderAllKaraokeSingButtons === 'function') renderAllKaraokeSingButtons();
 }
 async function postAdminMetaToSheet(successBadgeText) {
 liveLastLocalEditAt = Date.now();
@@ -6269,26 +6543,31 @@ if (bar) {
 bar.style.background = locked ? '#f1f5f9' : (testOverride ? '#eff6ff' : '#fefce8');
 bar.style.borderColor = locked ? '#cbd5e1' : (testOverride ? '#60a5fa' : '#fde047');
 }
+if (bar) bar.style.cursor = locked ? 'pointer' : 'default';
 inp.disabled = locked;
+inp.style.pointerEvents = locked ? 'none' : 'auto';
 inp.style.opacity = locked ? '0.6' : '1';
 inp.style.cursor = locked ? 'not-allowed' : 'text';
 inp.style.background = locked ? '#e2e8f0' : '#ffffff';
 inp.placeholder = locked
-? (livePartyStatus === 'before' ? '⏳ 파티중(Ongoing)일 때만 입력 가능 (Active during Party Ongoing)' : '🔒 파티종결 — 입력 비활성화 (Party Closed — Locked)')
+? (livePartyStatus === 'before' ? '⏳ 파티전 — 클릭 시 안내 (Before Party · Tap for info)' : '🔒 파티종결 — 클릭 시 안내 (Party Closed · Tap for info)')
 : '학습 단어·표현 입력 (Enter study words/expressions · Auto-backup)';
 if (authSel) {
 authSel.disabled = locked;
+authSel.style.pointerEvents = locked ? 'none' : 'auto';
 authSel.style.opacity = locked ? '0.6' : '1';
 authSel.style.cursor = locked ? 'not-allowed' : 'pointer';
 }
 if (saveBtn) {
 saveBtn.disabled = locked;
+saveBtn.style.pointerEvents = locked ? 'none' : 'auto';
 saveBtn.style.opacity = locked ? '0.45' : '1';
 saveBtn.style.cursor = locked ? 'not-allowed' : 'pointer';
 saveBtn.textContent = editIdx >= 0 ? '💾 수정 저장 (Update)' : '＋ 추가·백업 (Add & Save)';
 }
 if (clearBtn) {
 clearBtn.disabled = locked;
+clearBtn.style.pointerEvents = locked ? 'none' : 'auto';
 clearBtn.style.opacity = locked ? '0.35' : '1';
 clearBtn.style.cursor = locked ? 'not-allowed' : 'pointer';
 }
@@ -6342,7 +6621,7 @@ printEl.style.display = rawVal ? 'block' : 'none';
 }
 function editLyricPracticeItem(lineNo, idx) {
 if (isPracticeNoteLocked()) {
-alert('파티중(Ongoing)일 때만 학습 단어·표현을 편집할 수 있습니다. (관리자 테스트 강제활성화 시 가능)\nEditing study notes is only active during Party Ongoing (or Admin Test Mode).');
+showPartyStateLockPrettyModal('학습 단어·표현 편집', 'Editing Study Notes');
 return;
 }
 const items = parsePracticeItemsFromRaw(livePracticeNotes[lineNo] || '');
@@ -6367,7 +6646,7 @@ inp.focus();
 renderAllPracticeNoteInputs();
 }
 function deleteLyricPracticeItem(lineNo, idx) {
-if (isPracticeNoteLocked()) { alert('파티중(Ongoing)일 때만 삭제할 수 있습니다.\nDeleting study notes is only active during Party Ongoing.'); return; }
+if (isPracticeNoteLocked()) { showPartyStateLockPrettyModal('학습 단어·표현 삭제', 'Deleting Study Notes'); return; }
 const items = parsePracticeItemsFromRaw(livePracticeNotes[lineNo] || '');
 if (idx < 0 || idx >= items.length) return;
 items.splice(idx, 1);
@@ -6401,7 +6680,7 @@ note: String(noteText || '')
 } catch (_) {}
 }
 function saveLyricPracticeNoteBtn(btn) {
-if (isPracticeNoteLocked()) { alert('파티중(Ongoing)일 때만 학습 단어·표현을 저장할 수 있습니다. (관리자 테스트 강제활성화 시 가능)\nSaving study notes is only active during Party Ongoing (or Admin Test Mode).'); return; }
+if (isPracticeNoteLocked()) { showPartyStateLockPrettyModal('학습 단어·표현 저장', 'Saving Study Notes'); return; }
 const lineNo = String((btn && btn.getAttribute('data-line-no')) || '');
 if (!lineNo) return;
 const inp = document.querySelector('.lyric-practice-input[data-line-no="' + lineNo + '"]');
@@ -6425,7 +6704,7 @@ renderAllPracticeNoteInputs();
 postPracticeNoteToSheet(lineNo, combined, author);
 }
 function clearLyricPracticeNoteBtn(btn) {
-if (isPracticeNoteLocked()) { alert('파티중(Ongoing)일 때만 삭제할 수 있습니다.\nDeleting study notes is only active during Party Ongoing.'); return; }
+if (isPracticeNoteLocked()) { showPartyStateLockPrettyModal('학습 단어·표현 삭제', 'Deleting Study Notes'); return; }
 const lineNo = String((btn && btn.getAttribute('data-line-no')) || '');
 if (!lineNo) return;
 if (typeof livePracticeEditIdx[lineNo] === 'number') {
@@ -6475,6 +6754,7 @@ optionsHtml += '<option value="' + safeSaved + '">' + safeSaved + ' (기존 저�
 sel.innerHTML = optionsHtml;
 sel.value = savedName;
 sel.disabled = locked;
+sel.style.pointerEvents = locked ? 'none' : 'auto';
 sel.style.opacity = locked ? '0.62' : '1';
 sel.style.cursor = locked ? 'not-allowed' : 'pointer';
 sel.style.background = locked ? '#f1f5f9' : '#ffffff';
@@ -6490,9 +6770,11 @@ bar.style.borderColor = '#f59e0b';
 bar.style.background = savedName ? '#eff6ff' : '#f8fafc';
 bar.style.borderColor = savedName ? '#93c5fd' : '#cbd5e1';
 }
+bar.style.cursor = locked ? 'pointer' : 'default';
 const clearBtn = bar.querySelector('.lyric-presenter-clear-btn');
 if (clearBtn) {
 clearBtn.disabled = locked;
+clearBtn.style.pointerEvents = locked ? 'none' : 'auto';
 clearBtn.style.opacity = locked ? '0.35' : '1';
 clearBtn.style.cursor = locked ? 'not-allowed' : 'pointer';
 }
@@ -6687,7 +6969,7 @@ persistSinglePresenter(lineNo, val);
 }
 function clearLyricPresenterBtn(btn) {
 if (isPresenterLocked()) {
-alert('파티중(Ongoing)일 때만 발표자 해제가 가능합니다.\nClearing presenter is only active during Party Ongoing.');
+showPartyStateLockPrettyModal('발표자 해제', 'Clearing Presenter');
 renderAllPresenterSelects();
 return;
 }
@@ -6902,28 +7184,78 @@ function playKaraokeClap(btn) {
 
 let liveMyIdentityName = '';
 let liveMyIdentityRole = ''; // 'speaker' | 'listener' | ''
+let liveMyDeviceId = '';
 let _karaokePendingLineNo = '';
+let _karaokeSelectedVerifySpeaker = '';
 const LIVE_MY_IDENTITY_KEY = 'salvador_my_identity_' + LIVE_SONG_LANG + '_' + LIVE_SONG_NO;
+const LIVE_DEVICE_ID_KEY = 'salvador_device_uid_v1';
+
+function getOrCreateLiveDeviceId() {
+  if (liveMyDeviceId) return liveMyDeviceId;
+  let id = safeGetLocal(LIVE_DEVICE_ID_KEY);
+  if (!id) {
+    id = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+    safeSetLocal(LIVE_DEVICE_ID_KEY, id);
+  }
+  liveMyDeviceId = id;
+  return id;
+}
+
+function getDailySpeakerPin() {
+  const seed = 'salvador_spk_pin_v1:' + String(LIVE_SONG_LANG || 'KR') + ':' + String(LIVE_SONG_NO || '001') + ':' + String(liveSongDate || 'party');
+  const hex = _liveSha256Hex(seed);
+  const num = parseInt(hex.slice(0, 8), 16) % 9000 + 1000;
+  return String(num);
+}
+
+function copyDailySpeakerPin() {
+  const pin = getDailySpeakerPin();
+  const msg = '오늘의 스피커 인증코드 (Speaker PIN): ' + pin;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(pin).then(() => {
+      showPrettyNoticeModal({
+        theme: 'ok',
+        icon: '📋',
+        titleKr: '스피커 인증코드 복사 완료',
+        titleEn: 'Speaker PIN Copied',
+        pillText: '🔑 PIN: ' + pin,
+        bodyKr: '오늘의 스피커 4자리 PIN (' + pin + ')이 복사되었습니다. 대리 출석 스피커에게 파티방으로 공유해 주세요.',
+        bodyEn: 'The 4-digit Speaker PIN (' + pin + ') has been copied. Share it with Speakers who were checked in on another device.'
+      });
+    }).catch(() => { prompt(msg, pin); });
+  } else {
+    prompt(msg, pin);
+  }
+}
 
 function loadMyLiveIdentity() {
+  getOrCreateLiveDeviceId();
   try {
     const raw = safeGetLocal(LIVE_MY_IDENTITY_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
-        liveMyIdentityName = String(parsed.name || '').trim();
-        liveMyIdentityRole = (parsed.role === 'speaker' || parsed.role === 'listener') ? parsed.role : '';
+        if (!parsed.deviceId || parsed.deviceId === liveMyDeviceId) {
+          liveMyIdentityName = String(parsed.name || '').trim();
+          liveMyIdentityRole = (parsed.role === 'speaker' || parsed.role === 'listener') ? parsed.role : '';
+        }
       }
     }
   } catch (_) {}
 }
 
 function setMyLiveIdentity(name, role) {
+  const devId = getOrCreateLiveDeviceId();
   liveMyIdentityName = String(name || '').trim();
   liveMyIdentityRole = (role === 'speaker' || role === 'listener') ? role : '';
   try {
     if (liveMyIdentityRole) {
-      safeSetLocal(LIVE_MY_IDENTITY_KEY, JSON.stringify({ name: liveMyIdentityName, role: liveMyIdentityRole }));
+      safeSetLocal(LIVE_MY_IDENTITY_KEY, JSON.stringify({
+        name: liveMyIdentityName,
+        role: liveMyIdentityRole,
+        deviceId: devId,
+        songKey: LIVE_SONG_KEY || LIVE_SONG_NO
+      }));
     } else {
       safeRemoveLocal(LIVE_MY_IDENTITY_KEY);
     }
@@ -6954,7 +7286,6 @@ function getKaraokeSingAccessState() {
     return {
       canActivate: true,
       disabled: false,
-      needsVerify: false,
       reason: 'admin_test',
       singerLabel: 'Admin Test',
       tooltip: '🧪 관리자 테스트 강제활성 (Admin Force Unlock)'
@@ -6965,22 +7296,20 @@ function getKaraokeSingAccessState() {
     return {
       canActivate: false,
       disabled: true,
-      needsVerify: false,
       reason: isBefore ? 'party_before' : 'party_closed',
       singerLabel: '',
       tooltip: isBefore
-        ? '⏳ 파티중(Ongoing)일 때만 스피커 활성화 가능 (Speakers only during Party Ongoing)'
+        ? '⏳ 파티중(Ongoing)일 때만 스피커·관리자 활성화 가능 (Speakers & Admin only during Party Ongoing)'
         : '🔒 파티종결 — 노래방 모드 비활성화 (Party Closed — Disabled)'
     };
   }
-  if (isAdminPanelOpen()) {
+  if (isAdminAuthenticatedDevice() || isAdminPanelOpen()) {
     return {
       canActivate: true,
       disabled: false,
-      needsVerify: false,
-      reason: 'admin_panel',
-      singerLabel: 'Salvador (Host)',
-      tooltip: '🎤 노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode · Host)'
+      reason: 'admin_verified',
+      singerLabel: 'Salvador (Admin)',
+      tooltip: '👑 관리자 인증됨 — 노래방 모드 활성화 가능 (Admin Verified · Toggle Karaoke)'
     };
   }
   const speakers = getCheckedInSpeakerNamesForSing();
@@ -6989,20 +7318,9 @@ function getKaraokeSingAccessState() {
     return {
       canActivate: false,
       disabled: true,
-      needsVerify: false,
       reason: 'listener_blocked',
       singerLabel: '',
-      tooltip: '🎧 스피커 전용 기능 — 리스너는 활성화 불가 (Speakers Only — Listeners cannot activate)'
-    };
-  }
-  if (speakers.length === 0) {
-    return {
-      canActivate: false,
-      disabled: true,
-      needsVerify: false,
-      reason: 'no_speakers',
-      singerLabel: '',
-      tooltip: '🎤 스피커로 출석 체크 후 활성화 가능 (Check in as Speaker first)'
+      tooltip: '🎧 리스너는 보고 듣기만 가능 — 스피커·관리자 전용 (Speakers & Admin Only)'
     };
   }
   if (liveMyIdentityRole === 'speaker' && myLower) {
@@ -7011,20 +7329,18 @@ function getKaraokeSingAccessState() {
       return {
         canActivate: true,
         disabled: false,
-        needsVerify: false,
         reason: 'speaker_verified',
         singerLabel: matched,
-        tooltip: '🎤 노래방 모드 켜기/끄기 · Speaker: ' + matched + ' (Toggle Karaoke Stage Mode)'
+        tooltip: '🎤 스피커 인증됨 (' + matched + ') — 노래방 모드 켜기/끄기 (Toggle Karaoke)'
       };
     }
   }
   return {
     canActivate: false,
-    disabled: false,
-    needsVerify: true,
-    reason: 'speaker_verify_required',
+    disabled: true,
+    reason: speakers.length === 0 ? 'no_speakers' : 'unregistered_guest',
     singerLabel: '',
-    tooltip: '🎤 스피커 본인 확인 후 노래방 모드 활성화 (Verify Speaker to activate Karaoke Mode)'
+    tooltip: '🔒 스피커·관리자 전용 — 미등록 제3자/리스너는 보고 듣기만 가능 (Speakers & Admin Only)'
   };
 }
 
@@ -7046,22 +7362,23 @@ function renderMyRoleStatusBar(access) {
   if (access.reason === 'admin_test') {
     statusEl.innerHTML = '🧪 <strong style="color:#1d4ed8;">관리자 테스트 강제활성 (Admin Force Unlock)</strong> · 노래방 모드 자유 테스트 가능 (Test Active)';
   } else if (access.reason === 'party_before') {
-    statusEl.innerHTML = '⏳ <strong style="color:#0369a1;">파티전 (Before Party)</strong> · <code>I wanna sing!</code>은 파티중 스피커만 활성화 (Speakers only during Party Ongoing)';
+    statusEl.innerHTML = '⏳ <strong style="color:#0369a1;">파티전 (Before Party)</strong> · <code>I wanna sing!</code>은 파티중 스피커·관리자만 활성 (Ongoing Only)';
   } else if (access.reason === 'party_closed') {
     statusEl.innerHTML = '🔒 <strong style="color:#9f1239;">파티종결 (Party Closed)</strong> · <code>I wanna sing!</code> 비활성화 (Disabled)';
+  } else if (access.reason === 'admin_verified') {
+    statusEl.innerHTML = '👑 <strong style="color:#1d4ed8;">관리자 인증됨 (Admin Verified)</strong> · 추가 인증 없이 <code>I wanna sing!</code> 활성화 가능 ✓';
   } else if (access.reason === 'listener_blocked') {
     const who = liveMyIdentityName ? (' · ' + escLiveHtml(liveMyIdentityName)) : '';
-    statusEl.innerHTML = '🎧 <strong style="color:#6b21a8;">리스너 모드 (Listener' + who + ')</strong> · <code>I wanna sing!</code>은 스피커 전용 (Speakers Only)';
-  } else if (access.reason === 'speaker_verified' || access.reason === 'admin_panel') {
+    statusEl.innerHTML = '🎧 <strong style="color:#6b21a8;">리스너 (Listener' + who + ')</strong> · 보고 듣기 전용 (Watch &amp; Listen Only · Speakers &amp; Admin Only)';
+  } else if (access.reason === 'speaker_verified') {
     statusEl.innerHTML = '🎤 <strong style="color:#be185d;">스피커 인증됨 (Verified Speaker: ' + escLiveHtml(access.singerLabel) + ')</strong> · <code>I wanna sing!</code> 활성화 가능 ✓';
-  } else if (access.reason === 'no_speakers') {
-    statusEl.innerHTML = '🎤 <strong style="color:#475569;">스피커 출석 대기 (No Speaker Checked-in)</strong> · 위에서 스피커 출석 후 <code>I wanna sing!</code> 활성화';
   } else {
-    statusEl.innerHTML = '🎤 <strong style="color:#0f766e;">스피커 전용 권한 (Speakers Only)</strong> · 출석 체크 또는 본인 확인 시 <code>I wanna sing!</code> 활성화';
+    statusEl.innerHTML = '👀 <strong style="color:#475569;">관람 모드 (Watch &amp; Listen Only)</strong> · <code>I wanna sing!</code>은 스피커 출석자·관리자 전용';
   }
 }
 
 function renderAllKaraokeSingButtons() {
+  updateAdminVerifiedBadgeUI();
   const access = getKaraokeSingAccessState();
   renderMyRoleStatusBar(access);
   if (access.disabled) {
@@ -7077,13 +7394,15 @@ function renderAllKaraokeSingButtons() {
     btn.classList.toggle('sing-locked', access.disabled);
     btn.classList.toggle('sing-admin-test', access.reason === 'admin_test' && !isActive);
     if (isActive && !access.disabled) {
-      btn.textContent = '🔥 Singing! (노래방 ON)';
+      btn.textContent = '🛑 노래방 모드 종료 (Exit Karaoke)';
     } else if (access.reason === 'listener_blocked') {
       btn.textContent = '🔒 I wanna sing! (스피커 전용)';
     } else if (access.reason === 'party_before') {
-      btn.textContent = '⏳ I wanna sing! (파티중 활성)';
+      btn.textContent = '⏳ I wanna sing! (파티전)';
     } else if (access.reason === 'party_closed') {
       btn.textContent = '🔒 I wanna sing! (파티종결)';
+    } else if (access.reason === 'unregistered_guest' || access.reason === 'no_speakers') {
+      btn.textContent = '🔒 I wanna sing! (스피커·관리자)';
     } else {
       btn.textContent = '🎤 I wanna sing!';
     }
@@ -7091,26 +7410,73 @@ function renderAllKaraokeSingButtons() {
 }
 
 function openKaraokeSpeakerVerifyModal(pendingLineNo) {
+  closePrettyNoticeModal();
   _karaokePendingLineNo = String(pendingLineNo || '');
+  _karaokeSelectedVerifySpeaker = '';
   const modal = document.getElementById('karaoke-speaker-verify-modal');
   const listEl = document.getElementById('karaoke-verify-speaker-list');
+  const pinInp = document.getElementById('karaoke-verify-pin-input');
+  const errEl = document.getElementById('karaoke-verify-pin-err');
   if (!modal || !listEl) return;
+  if (pinInp) pinInp.value = '';
+  if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
   const speakers = getCheckedInSpeakerNamesForSing();
   if (!speakers.length) {
     listEl.innerHTML = '<div style="font-size:12px; color:#64748b; padding:6px;">현재 출석 체크된 스피커가 없습니다. 상단 출석부에서 먼저 스피커로 출석 체크해 주세요.<br/>No Speakers checked in yet. Please check in as a Speaker above first.</div>';
   } else {
-    listEl.innerHTML = speakers.map(nm => {
-      const safeAttr = escLiveHtml(nm);
-      const isMe = liveMyIdentityRole === 'speaker' && liveMyIdentityName.toLowerCase() === nm.toLowerCase();
-      return '<button type="button" data-speaker-name="' + safeAttr + '" onclick="confirmSpeakerIdentityFromModal(this)" ' +
-        'style="padding:6px 12px; border-radius:999px; font-size:12px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation; ' +
-        (isMe
-          ? 'background:#be185d; color:#ffffff; border:1.5px solid #9d174d;'
-          : 'background:#ffffff; color:#1e293b; border:1.5px solid #f472b6;') + '">' +
-        (isMe ? '✓ ' : '🎤 ') + safeAttr + '</button>';
-    }).join('');
+    if (liveMyIdentityRole === 'speaker' && speakers.some(s => s.toLowerCase() === liveMyIdentityName.toLowerCase())) {
+      _karaokeSelectedVerifySpeaker = liveMyIdentityName;
+    }
+    renderKaraokeVerifySpeakerList(speakers);
   }
   modal.style.display = 'flex';
+}
+
+function renderKaraokeVerifySpeakerList(speakers) {
+  const listEl = document.getElementById('karaoke-verify-speaker-list');
+  if (!listEl) return;
+  listEl.innerHTML = speakers.map(nm => {
+    const safeAttr = escLiveHtml(nm);
+    const isSel = _karaokeSelectedVerifySpeaker && _karaokeSelectedVerifySpeaker.toLowerCase() === nm.toLowerCase();
+    return '<button type="button" data-speaker-name="' + safeAttr + '" onclick="selectSpeakerInVerifyModal(this)" ' +
+      'style="padding:6px 12px; border-radius:999px; font-size:12px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation; ' +
+      (isSel
+        ? 'background:#be185d; color:#ffffff; border:1.5px solid #9d174d;'
+        : 'background:#ffffff; color:#1e293b; border:1.5px solid #f472b6;') + '">' +
+      (isSel ? '✓ ' : '🎤 ') + safeAttr + '</button>';
+  }).join('');
+}
+
+function selectSpeakerInVerifyModal(btn) {
+  _karaokeSelectedVerifySpeaker = String((btn && btn.getAttribute('data-speaker-name')) || '').trim();
+  renderKaraokeVerifySpeakerList(getCheckedInSpeakerNamesForSing());
+  const pinInp = document.getElementById('karaoke-verify-pin-input');
+  if (pinInp) pinInp.focus();
+}
+
+function submitSpeakerPinVerification() {
+  const errEl = document.getElementById('karaoke-verify-pin-err');
+  const pinInp = document.getElementById('karaoke-verify-pin-input');
+  const showErr = (msg) => {
+    if (errEl) { errEl.textContent = msg; errEl.style.display = 'block'; }
+  };
+  if (!_karaokeSelectedVerifySpeaker) {
+    showErr('⚠️ 먼저 위 목록에서 본인(스피커) 이름을 선택해 주세요. (Please select your Speaker name first.)');
+    return;
+  }
+  const enteredPin = String((pinInp ? pinInp.value : '') || '').trim();
+  const expectedPin = getDailySpeakerPin();
+  if (!enteredPin || enteredPin !== expectedPin) {
+    showErr('❌ 스피커 인증코드(4자리 PIN)가 일치하지 않습니다. 호스트(Salvador)에게 코드를 확인해 주세요. (Invalid 4-digit Speaker PIN.)');
+    return;
+  }
+  const chosenName = _karaokeSelectedVerifySpeaker;
+  const pendingLine = _karaokePendingLineNo;
+  closeKaraokeSpeakerVerifyModal();
+  setMyLiveIdentity(chosenName, 'speaker');
+  if (pendingLine) {
+    applyKaraokeToggleForLine(pendingLine);
+  }
 }
 
 function closeKaraokeSpeakerVerifyModal() {
@@ -7119,22 +7485,18 @@ function closeKaraokeSpeakerVerifyModal() {
   _karaokePendingLineNo = '';
 }
 
-function confirmSpeakerIdentityFromModal(btn) {
-  const name = String((btn && btn.getAttribute('data-speaker-name')) || '').trim();
-  const pendingLine = _karaokePendingLineNo;
-  closeKaraokeSpeakerVerifyModal();
-  if (!name) return;
-  setMyLiveIdentity(name, 'speaker');
-  if (pendingLine) {
-    const targetBtn = document.querySelector('.lyric-sing-btn[data-line-no="' + pendingLine + '"]');
-    if (targetBtn) applyKaraokeToggleForLine(pendingLine);
-  }
-}
-
 function confirmUserIsListenerFromModal() {
   closeKaraokeSpeakerVerifyModal();
   setMyLiveIdentity(liveMyIdentityName || '', 'listener');
-  alert('🎧 리스너(Listener)로 설정되었습니다. I wanna sing! 노래방 모드는 스피커만 활성화할 수 있습니다.\nSet as Listener. Only Speakers can activate I wanna sing! Karaoke Mode.');
+  showPrettyNoticeModal({
+    theme: 'sing',
+    icon: '🎧',
+    titleKr: '리스너 모드로 설정되었습니다',
+    titleEn: 'Set as Listener (Watch & Listen Only)',
+    pillText: '🎧 리스너 (Listener · 관람 전용)',
+    bodyKr: '리스너는 학습 자료 열람과 음성 듣기(TTS)만 이용할 수 있습니다. I wanna sing! 노래방 모드는 스피커와 관리자만 활성화할 수 있습니다.',
+    bodyEn: 'Listeners can view study materials and listen to TTS audio. Only checked-in Speakers and the Admin can activate Karaoke Mode.'
+  });
 }
 
 function clearMyLiveIdentityFromModal() {
@@ -7169,7 +7531,7 @@ function applyKaraokeToggleForLine(lineNo) {
         : ('✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #' + lineNo + ' · Sing Along!) ✨');
     }
     const singBtn = row.querySelector('.lyric-sing-btn');
-    if (singBtn) singBtn.textContent = '🔥 Singing! (노래방 ON)';
+    if (singBtn) singBtn.textContent = '🛑 노래방 모드 종료 (Exit Karaoke)';
     updateKaraokeClapControlsUI(lineNo, _karaokeClapActiveLine === lineNo);
     try {
       row.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -7193,22 +7555,42 @@ function toggleKaraokeSingMode(btn) {
   }
   const access = getKaraokeSingAccessState();
   if (access.reason === 'party_before' || access.reason === 'party_closed') {
-    alert('파티가 진행중(Ongoing)일 때만 I wanna sing! 노래방 모드를 활성화할 수 있습니다. (관리자 테스트 강제활성화 시 가능)\nI wanna sing! Karaoke Mode is only active during Party Ongoing (or Admin Force Unlock).');
+    showPartyStateLockPrettyModal('🎤 I wanna sing! 노래방 모드', 'I wanna sing! Karaoke Mode');
     renderAllKaraokeSingButtons();
     return;
   }
   if (access.reason === 'listener_blocked') {
-    alert('🎤 스피커(Speaker)로 출석한 참여자만 I wanna sing! 노래방 모드를 활성화할 수 있습니다. (리스너는 사용 불가)\nOnly checked-in Speakers can activate I wanna sing! Karaoke Mode. (Listeners cannot activate.)');
+    showPrettyNoticeModal({
+      theme: 'sing',
+      icon: '🎧',
+      titleKr: '스피커 · 관리자 전용 기능입니다',
+      titleEn: 'Speakers & Admin Only (Watch & Listen Mode)',
+      pillText: '🎧 리스너 (Listener · 보고 듣기 전용)',
+      bodyKr: '리스너(Listener)는 학습 내용을 보고 음성 듣기(TTS)를 이용하실 수 있습니다. [I wanna sing!] 노래방 모드는 출석한 스피커와 관리자만 활성화할 수 있습니다.',
+      bodyEn: 'Listeners can read lyrics and listen to TTS audio. Only checked-in Speakers and the Admin can activate [I wanna sing!] Karaoke Mode.',
+      extraActionsHtml: '<button type="button" data-line-no="' + escLiveHtml(lineNo) + '" onclick="openKaraokeSpeakerVerifyModal(this.getAttribute(&quot;data-line-no&quot;))" style="flex:1; padding:8px 10px; border-radius:10px; border:1px solid #f472b6; background:#fdf2f8; color:#9d174d; font-size:11.5px; font-weight:800; cursor:pointer;">🔑 스피커 전환 PIN 인증 (Speaker PIN)</button>'
+    });
     renderAllKaraokeSingButtons();
     return;
   }
-  if (access.reason === 'no_speakers') {
-    alert('🎤 먼저 상단 출석부에서 스피커(Speaker)로 출석 체크해 주세요.\nPlease check in as a Speaker in the attendance section above first.');
+  if (access.reason === 'unregistered_guest' || access.reason === 'no_speakers') {
+    const pinBtnHtml = access.reason === 'unregistered_guest'
+      ? '<button type="button" data-line-no="' + escLiveHtml(lineNo) + '" onclick="openKaraokeSpeakerVerifyModal(this.getAttribute(&quot;data-line-no&quot;))" style="flex:1; padding:8px 10px; border-radius:10px; border:1px solid #f472b6; background:#fdf2f8; color:#9d174d; font-size:11.5px; font-weight:800; cursor:pointer;">🔑 대리출석 스피커 PIN 인증</button>'
+      : '';
+    showPrettyNoticeModal({
+      theme: 'sing',
+      icon: '🎤',
+      titleKr: '스피커 · 관리자 전용 기능입니다',
+      titleEn: 'Speakers & Admin Only (Watch & Listen Mode)',
+      pillText: '👀 미등록 참여자 (Guest · 보고 듣기 전용)',
+      bodyKr: '등록하지 않은 참여자와 리스너는 자료를 보고 듣기만 가능합니다. 스피커로 참여 중이시라면 상단 출석부에서 스피커 출석 체크(또는 대리출석 PIN 인증)를 진행해 주세요.',
+      bodyEn: 'Unregistered guests and Listeners can watch and listen only. If you are a Speaker, please check in as a Speaker above (or verify with the 4-digit Speaker PIN from the host).',
+      extraActionsHtml:
+        '<button type="button" onclick="scrollToLiveAttendanceBox()" style="flex:1; padding:8px 10px; border-radius:10px; border:1px solid #86efac; background:#f0fdf4; color:#166534; font-size:11.5px; font-weight:800; cursor:pointer;">📋 출석부로 이동 (Check-in)</button>' +
+        pinBtnHtml +
+        '<button type="button" onclick="openAdminStatusEdit()" style="flex:1; padding:8px 10px; border-radius:10px; border:1px solid #93c5fd; background:#eff6ff; color:#1d4ed8; font-size:11.5px; font-weight:800; cursor:pointer;">👑 관리자 인증 (Admin)</button>'
+    });
     renderAllKaraokeSingButtons();
-    return;
-  }
-  if (access.needsVerify) {
-    openKaraokeSpeakerVerifyModal(lineNo);
     return;
   }
   applyKaraokeToggleForLine(lineNo);
@@ -7282,6 +7664,12 @@ try { refreshLiveAttendanceFromSheet(false); } catch (_) {}
 try { startLiveAutoSync(); } catch (_) {}
 }
 }
+window.addEventListener('keydown', function(e) {
+if (e && e.key === 'Escape') {
+closePrettyNoticeModal();
+closeKaraokeSpeakerVerifyModal();
+}
+});
 if (document.readyState === 'loading') {
 document.addEventListener('DOMContentLoaded', initLivePage);
 } else {

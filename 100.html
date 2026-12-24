@@ -1295,8 +1295,9 @@ style="display:none; position:fixed; inset:0; z-index:10010; background:rgba(15,
 • 관리자가 대신 출석했거나 기기를 바꾼 스피커는 <strong>본인 이름 + 4자리 스피커 PIN</strong>을 입력하세요.<br/>
 <span style="color:#be185d;">Self checked-in Speakers are auto-verified. If checked in on another device, select your name and enter the 4-digit Speaker PIN from the host.</span>
 </div>
-<div style="font-size:12px; font-weight:800; color:#0f172a; margin-bottom:6px;">
-1) 출석된 스피커 이름 선택 (Select checked-in Speaker):
+<div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px;">
+<span style="font-size:12px; font-weight:800; color:#0f172a;">1) 출석된 스피커 이름 선택 (Select checked-in Speaker):</span>
+<button type="button" onclick="refreshSpeakerListInsideVerifyModal()" style="padding:2px 8px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; font-size:10.5px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">🔄 명단 새로고침</button>
 </div>
 <div id="karaoke-verify-speaker-list" style="display:flex; flex-wrap:wrap; gap:6px; max-height:145px; overflow-y:auto; padding:8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:10px;"></div>
 <div style="margin-bottom:10px;">
@@ -1352,23 +1353,62 @@ style="flex:1; padding:8px 10px; border-radius:9px; border:1.5px solid #ec4899; 
 <a href="https://youtu.be/_LZ0zLxM4D4?si=8QjJgPMBukQVufJb" target="_blank" class="sheet-pill-badge" style="display:inline-flex; align-items:center; gap:4px; background:#dc2626; color:#ffffff; text-decoration:none; font-size:12px; font-weight:700; padding:6px 14px; border-radius:999px; box-shadow:0 1px 3px rgba(220,38,38,0.28);">
 ▶ 학습곡 YouTube 듣기 (Study Song)
 </a>
-<button type="button" onclick="toggleOverseasYtBypass('main')" class="no-print" style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:#1e293b;color:#ffffff;border:none;font-weight:700;font-size:11.5px;cursor:pointer;">
+<button type="button" onclick="toggleOverseasYtBypass('main')" class="no-print" style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:#1e293b;color:#ffffff;border:none;font-weight:700;font-size:11.5px;cursor:pointer;-webkit-appearance:none;touch-action:manipulation;">
 🌐 해외 우회 (Bypass)
 </button>
 
 
+<label class="no-print" style="display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:#f8fafc;color:#1e293b;border:1.5px solid #cbd5e1;font-size:11.5px;font-weight:800;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;" title="체크하면 HTML 창을 내리거나 다른 탭·앱으로 전환해도 해외 우회 재생 음악이 계속 재생됩니다 (기본: 미체크 / Default: Unchecked)">
+<input type="checkbox" id="yt-bypass-bg-play-chk" onchange="onYtBypassBgPlayToggle(this.checked)" style="width:14px;height:14px;accent-color:#4f46e5;cursor:pointer;margin:0;" />
+<span>창이 바뀌어도 계속재생 (Keep Playing)</span>
+</label>
 </div>
 
-<div id="yt-overseas-bypass-panel" class="no-print" style="display:none;width:100%;margin-top:8px;padding:10px 12px;border-radius:12px;background:#0f172a;color:#f8fafc;border:1px solid #334155;">
+<div id="yt-overseas-bypass-panel" class="no-print" style="display:none;width:100%;margin-top:8px;padding:11px 13px;border-radius:12px;background:#0f172a;color:#f8fafc;border:1px solid #334155;text-align:left;">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
 <span id="yt-bypass-title" style="font-size:12.5px;font-weight:800;color:#fde047;">🌐 해외 시청 우회 플레이어 (Overseas Bypass Player)</span>
-<div style="display:flex;gap:6px;flex-wrap:wrap;">
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+<label style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#1e293b;color:#e2e8f0;border:1px solid #475569;font-size:11px;font-weight:800;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;" title="HTML 창을 내리거나 다른 탭으로 전환해도 계속 재생 (기본: 미체크)">
+<input type="checkbox" id="yt-bypass-bg-play-panel-chk" onchange="onYtBypassBgPlayToggle(this.checked)" style="width:13px;height:13px;accent-color:#34d399;cursor:pointer;margin:0;" />
+<span>창이 바뀌어도 계속재생</span>
+</label>
+<button type="button" onclick="openYtBypassPopoutWindow()" style="padding:4px 9px;border-radius:6px;background:#0f766e;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;-webkit-appearance:none;touch-action:manipulation;" title="별도의 작은 미니 플레이어 창으로 분리해 창을 내려도 계속 재생 (Detach mini-player window)">🪟 미니창 분리 (Pop-out)</button>
 <a id="yt-bypass-search-link" href="#" target="_blank" rel="noopener" style="padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:11px;font-weight:700;">🔍 제목 검색 (Search Title)</a>
-<button type="button" onclick="toggleOverseasYtBypass()" style="padding:4px 10px;border-radius:6px;background:#334155;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;">✕ 닫기 (Close)</button>
+<button type="button" id="yt-bypass-copy-title-btn" onclick="copyYtBypassTitle(this)" style="padding:4px 10px;border-radius:6px;background:#4f46e5;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;-webkit-appearance:none;touch-action:manipulation;" title="현재 곡 제목과 가수명을 복사합니다 (Copy Song Title &amp; Artist)">📋 제목 복사 (Copy Title)</button>
+<button type="button" onclick="toggleOverseasYtBypass()" style="padding:4px 10px;border-radius:6px;background:#334155;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;-webkit-appearance:none;touch-action:manipulation;">✕ 닫기 (Close)</button>
 </div>
 </div>
 <div id="yt-bypass-frame-wrap" style="position:relative;width:100%;padding-top:56.25%;background:#020617;border-radius:8px;overflow:hidden;"></div>
-<div style="margin-top:6px;font-size:11px;color:#cbd5e1;">※ 지역 제한·차단 시 nocookie 임베드 및 제목 검색을 이용하거나 VPN을 켜 주세요. (If region-blocked, use the nocookie embed, Search Title, or enable VPN.)</div>
+<div id="yt-bypass-bg-status" style="margin-top:8px;padding:6px 10px;border-radius:8px;background:rgba(148,163,184,0.14);border:1px solid #475569;font-size:11px;font-weight:700;color:#cbd5e1;line-height:1.45;">
+⏸️ 기본 모드 (미체크) · 창을 내리거나 다른 탭으로 이동하면 일시정지됩니다 (Default: Pauses when window hidden)
+</div>
+<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#1e293b;border:1px solid #334155;font-size:11.5px;color:#e2e8f0;line-height:1.6;">
+<div style="font-weight:900;color:#fde047;margin-bottom:6px;font-size:12px;">
+📖 지역 제한·차단 시 구체적 해결 방법 (How to Fix Region-Blocked / Playback Errors)
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;">
+<div style="padding:6px 9px;border-radius:8px;background:rgba(15,23,42,0.75);border-left:3px solid #38bdf8;">
+<div style="font-weight:800;color:#7dd3fc;">1️⃣ nocookie 임베드 재생 (현재 화면 · Step 1: Use nocookie Embed)</div>
+<div>• 일반 YouTube 링크에서 앱 오류·로그인 요구·일부 차단이 발생할 때, 먼저 위 플레이어의 <strong>▶ 재생 버튼</strong>을 눌러 <code>youtube-nocookie.com</code> 전용 임베드로 페이지 안에서 바로 들어보세요.</div>
+<div style="color:#94a3b8;font-size:10.5px;">This player uses YouTube's official privacy-enhanced embed (<code>youtube-nocookie.com</code>). Tap ▶ above first to play directly inside this page.</div>
+</div>
+<div style="padding:6px 9px;border-radius:8px;background:rgba(15,23,42,0.75);border-left:3px solid #60a5fa;">
+<div style="font-weight:800;color:#93c5fd;">2️⃣ [🔍 제목 검색] / [📋 제목 복사]로 대체 영상 찾기 (Step 2: Search or Copy Title)</div>
+<div>• <em>"업로더가 해당 국가에서 시청할 수 없도록 설정했습니다"</em> 또는 <em>"퍼가기 금지"</em>가 뜨면, 위 <strong>[🔍 제목 검색 (Search Title)]</strong> 또는 <strong>[📋 제목 복사 (Copy Title)]</strong>로 YouTube 앱에 붙여넣어 <strong>공식 음원(Topic) · 가사 영상(Lyrics) · 라이브(Live)</strong> 중 내 지역에서 열리는 영상을 재생하세요.</div>
+<div style="color:#94a3b8;font-size:10.5px;">If blocked by country or embedding rules, tap <strong>[🔍 Search Title]</strong> or <strong>[📋 Copy Title]</strong> to paste into the YouTube app and pick an available Topic, Lyrics, or Live upload.</div>
+</div>
+<div style="padding:6px 9px;border-radius:8px;background:rgba(15,23,42,0.75);border-left:3px solid #a78bfa;">
+<div style="font-weight:800;color:#c4b5fd;">3️⃣ VPN 켜고 새로고침 (Step 3: Enable VPN &amp; Reload)</div>
+<div>• 국가 전체에서 음원이 차단된 경우, 기기에서 <strong>VPN 앱</strong>(예: 한국·미국·일본 등 재생 허용 서버)을 켠 뒤 페이지를 새로고침하거나 <strong>[🌐 해외 우회 (Bypass)]</strong> 버튼을 다시 눌러 시청하세요.</div>
+<div style="color:#94a3b8;font-size:10.5px;">If the track is blocked nationwide, turn on a <strong>VPN app</strong> (e.g., Korea / US / Japan server), then reload this page or tap <strong>[🌐 Bypass]</strong> again.</div>
+</div>
+<div style="padding:6px 9px;border-radius:8px;background:rgba(15,23,42,0.75);border-left:3px solid #34d399;">
+<div style="font-weight:800;color:#6ee7b7;">4️⃣ 창이 바뀌어도 계속재생 (Step 4: Keep Playing When Switching Windows)</div>
+<div>• <strong>[창이 바뀌어도 계속재생]</strong>을 체크하면 HTML 창을 내리거나 다른 탭을 볼 때도 음악이 멈추지 않도록 유지합니다. PC에서는 <strong>[🪟 미니창 분리]</strong>로 별도 창 재생이 가능하며, 모바일에서 화면 전환 시 멈추면 알림창·제어센터의 <strong>▶</strong> 버튼을 누르거나 브라우저 <strong>'데스크톱 사이트'</strong> 모드를 켜 주세요.</div>
+<div style="color:#94a3b8;font-size:10.5px;">Check <strong>[Keep Playing]</strong> to keep audio playing when minimizing or switching tabs. On PC you can also use <strong>[Pop-out]</strong>; on mobile, tap ▶ in notifications/Control Center or enable "Desktop site" if the OS pauses playback.</div>
+</div>
+</div>
+</div>
 </div>
 </div>
 
@@ -1541,6 +1581,10 @@ style="flex:1; min-width:150px; padding:6px 10px; border-radius:8px; border:1px 
 <button type="button" onclick="refreshLiveAttendanceFromSheet()" style="background:#15803d; color:#fff; border:none; border-radius:999px; padding:4px 10px; font-size:11px; font-weight:700; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">🔄 새로고침 (Refresh)</button>
 </div>
 </div>
+<div id="live-self-checkin-notice" style="background:linear-gradient(135deg,#fff7ed,#fef3c7); border:1.5px solid #f59e0b; border-left:5px solid #ea580c; color:#9a3412; border-radius:9px; padding:8px 11px; margin-bottom:9px; font-size:11.5px; font-weight:800; line-height:1.5;">
+<div>⚠️ <strong>반드시 본인 기기(폰/PC)에서 직접 본인 이름을 체크해 주세요!</strong> (직접 체크해야 <code>I wanna sing!</code> · 학습 단어 입력 권한이 자동 활성화됩니다. 대리 출석 시 Salvador에게 4자리 PIN을 받아 인증하세요.)</div>
+<div style="color:#b45309; font-size:11px; font-weight:700; margin-top:2px;">⚠️ Please check in with your own name on <strong>YOUR OWN device</strong> to unlock Speaker features automatically. (Proxy check-in requires Salvador's 4-digit PIN.)</div>
+</div>
 <div style="display:grid; grid-template-columns:1fr; gap:9px; margin-bottom:10px;">
 <!-- SECTION 1: 정기멤버 출석체크란 (Regular Members Only) -->
 <div style="background:#eef2ff; border:1.5px solid #a5b4fc; border-left:5px solid #4f46e5; border-radius:10px; padding:9px 11px;">
@@ -1631,7 +1675,7 @@ style="padding:6px 12px; border-radius:8px; border:none; background:#7e22ce; col
 </div>
 <div id="live-my-role-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:6px 10px; margin-bottom:8px; font-size:11.5px;">
 <span id="live-my-role-status" style="font-weight:800; color:#334155;">🎤 내 노래방 권한 (Sing Permission): 출석 체크 후 자동 연동 (Auto-linked on check-in)</span>
-<button type="button" onclick="openKaraokeSpeakerVerifyModal('')" style="padding:3px 9px; border-radius:999px; border:1px solid #94a3b8; background:#ffffff; color:#1e293b; font-size:11px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">🔄 본인 역할 확인/변경 (Verify/Switch)</button>
+<button type="button" onclick="openKaraokeSpeakerVerifyModal('')" style="padding:4px 10px; border-radius:999px; border:1.5px solid #ec4899; background:linear-gradient(135deg,#fdf2f8,#fce7f3); color:#9d174d; font-size:11px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">🔑 스피커 PIN 인증 / 역할 확인 (Speaker PIN)</button>
 </div>
 <div style="background:#ffffff; border:1px solid #bbf7d0; border-radius:8px; padding:8px 10px;">
 <div style="font-size:0.82em; font-weight:800; color:#166534; margin-bottom:5px;">
@@ -4860,8 +4904,8 @@ const LIVE_MEMBERS_META = [{"name":"Dinda","type":"regular","firstDate":"2025-08
 let liveRankPeriod = "ALL";
 let liveRankShowAll = false;
 const LIVE_SONG_TITLE = "아마추어";
-const LIVE_ADMIN_PW_SALT = "sal_100_jrnkoezi";
-const LIVE_ADMIN_PW_HASH = "37ec3c54e7c6162b8ea35e2dda9db460e2d0ced6b6a24d57be5a88ce85b2992f";
+const LIVE_ADMIN_PW_SALT = "sal_100_kfpps6p3";
+const LIVE_ADMIN_PW_HASH = "01b32d68ea9f002dbf325b1bd3c3368d5f7a097a74cfe41a984ffa0c00ccd765";
 const LIVE_ADMIN_GLOBAL_SALT = "salvador_global_admin_v1";
 const LIVE_ADMIN_GLOBAL_HASH = "0b0431afde66db0fcf2487d21788ce98a43d6ca9573adb958d772c4ec5dca54f";
 const LIVE_ADMIN_AUTH_STORAGE_KEY = 'salvador_admin_verified_hash_v1';
@@ -5000,8 +5044,33 @@ return livePartyStatus !== 'ongoing';
 function isPresenterLocked() {
 return isLineInteractiveLocked();
 }
+function getPracticeNoteAccessState() {
+if (liveAdminTestMode) {
+return { canWrite: true, isAdmin: true, reason: 'admin_test', defaultAuthor: 'Salvador' };
+}
+if (livePartyStatus !== 'ongoing') {
+const isBefore = (livePartyStatus === 'before');
+return { canWrite: false, isAdmin: (typeof isAdminAuthenticatedDevice === 'function' && isAdminAuthenticatedDevice()) || isAdminPanelOpen(), reason: isBefore ? 'party_before' : 'party_closed', defaultAuthor: '' };
+}
+if ((typeof isAdminAuthenticatedDevice === 'function' && isAdminAuthenticatedDevice()) || isAdminPanelOpen()) {
+return { canWrite: true, isAdmin: true, reason: 'admin_verified', defaultAuthor: 'Salvador' };
+}
+const speakers = (typeof getCheckedInSpeakerNamesForSing === 'function') ? getCheckedInSpeakerNamesForSing() : [];
+const myLower = String((typeof liveMyIdentityName !== 'undefined' && liveMyIdentityName) || '').trim().toLowerCase();
+const myRole = String((typeof liveMyIdentityRole !== 'undefined' && liveMyIdentityRole) || '');
+if (myRole === 'listener' || (myLower && isListenerZoneMember(liveMyIdentityName))) {
+return { canWrite: false, isAdmin: false, reason: 'listener_blocked', defaultAuthor: '' };
+}
+if (myRole === 'speaker' && myLower) {
+const matched = speakers.find(s => s.toLowerCase() === myLower);
+if (matched) {
+return { canWrite: true, isAdmin: false, reason: 'speaker_verified', defaultAuthor: matched };
+}
+}
+return { canWrite: false, isAdmin: false, reason: 'unregistered_guest', defaultAuthor: '' };
+}
 function isPracticeNoteLocked() {
-return isLineInteractiveLocked();
+return !getPracticeNoteAccessState().canWrite;
 }
 function safeGetLocal(key) {
 try { return window.localStorage.getItem(key); } catch (e) { return null; }
@@ -5104,9 +5173,39 @@ if (e && e.target && e.target.closest && e.target.closest('.lyric-sing-btn')) re
 if (!isPresenterLocked()) return;
 showPartyStateLockPrettyModal('행별 발표자 선택', 'Line Presenter Selection');
 }
-function onLockedPracticeBarClick(e, bar) {
-if (!isPracticeNoteLocked()) return;
+function showSpeakerPinRequiredModal(featureKind, pendingLineNo, reason) {
+const isListener = (reason === 'listener_blocked');
+const isSing = (featureKind === 'sing');
+const safeLine = escLiveHtml(String(pendingLineNo || ''));
+const featureLabelKr = isSing ? 'I wanna sing! 노래방 모드' : '학습 필요 단어·표현 입력';
+const featureLabelEn = isSing ? 'I wanna sing! Karaoke Mode' : 'Study Words & Expressions';
+showPrettyNoticeModal({
+theme: 'sing',
+icon: isListener ? '🎧' : (isSing ? '🎤' : '📝'),
+titleKr: '스피커 · 관리자 전용 기능입니다',
+titleEn: 'Speakers & Admin Only (' + featureLabelEn + ')',
+pillText: isListener
+? '🎧 리스너 모드 (Listener · 보고 듣기 전용)'
+: ('🔑 스피커 본인 인증 필요 · ' + featureLabelKr),
+bodyKr: '현재 스피커이시고 본인 기기에서 출석 버튼을 직접 등록하지 않으셨다면, Salvador에게 4자리 PIN 번호를 받아 아래 [🔑 PIN 번호 입력하기]를 눌러 입력해 주세요. (리스너와 미등록 참여자는 보고 듣기만 가능합니다.)',
+bodyEn: 'If you are a Speaker and did not check in directly on this device, please get the 4-digit PIN from Salvador and tap [Enter Speaker PIN] below. (Listeners and unregistered guests can watch and listen only.)',
+extraActionsHtml:
+'<button type="button" data-line-no="' + safeLine + '" onclick="openKaraokeSpeakerVerifyModal(this.getAttribute(&quot;data-line-no&quot;))" style="flex:1 1 100%; padding:10px 12px; border-radius:11px; border:none; background:linear-gradient(135deg,#db2777,#7c3aed); color:#ffffff; font-size:12.5px; font-weight:900; cursor:pointer; box-shadow:0 4px 12px rgba(219,39,119,0.28); -webkit-appearance:none; touch-action:manipulation;">🔑 PIN 번호 입력하기 (Enter Speaker PIN)</button>' +
+'<button type="button" onclick="scrollToLiveAttendanceBox()" style="flex:1; padding:8px 10px; border-radius:10px; border:1px solid #86efac; background:#f0fdf4; color:#166534; font-size:11.5px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">📋 출석부로 이동 (Check-in)</button>' +
+'<button type="button" onclick="openAdminStatusEdit()" style="flex:1; padding:8px 10px; border-radius:10px; border:1px solid #93c5fd; background:#eff6ff; color:#1d4ed8; font-size:11.5px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">👑 관리자 인증 (Admin)</button>'
+});
+}
+function showPracticeLockPrettyModal(reason) {
+if (reason === 'party_before' || reason === 'party_closed') {
 showPartyStateLockPrettyModal('학습 필요 단어·표현 입력', 'Study Words & Expressions');
+return;
+}
+showSpeakerPinRequiredModal('practice', '', reason);
+}
+function onLockedPracticeBarClick(e, bar) {
+const access = getPracticeNoteAccessState();
+if (access.canWrite) return;
+showPracticeLockPrettyModal(access.reason);
 }
 function getAttendanceLockReason() {
 if (liveAdminTestMode) {
@@ -5290,10 +5389,188 @@ renderAllKaraokeSingButtons();
 }
 const LIVE_YT_MAIN_URL = "https://youtu.be/_LZ0zLxM4D4?si=8QjJgPMBukQVufJb";
 const LIVE_YT_ORIG_URL = "";
-const LIVE_YT_QUERY = "Amateur 미도와 파라솔";
+const LIVE_YT_MAIN_QUERY = "Amateur 미도와 파라솔";
+const LIVE_YT_ORIG_QUERY = "Amateur 미도와 파라솔";
+const LIVE_YT_QUERY = LIVE_YT_MAIN_QUERY || LIVE_YT_ORIG_QUERY;
+const LIVE_YT_ARTIST = "미도와 파라솔";
+let _ytBypassBgPlayEnabled = false;
+let _ytBypassIsOpen = false;
+let _ytBypassCurrentVid = "";
+let _ytBypassCurrentQuery = LIVE_YT_MAIN_QUERY;
+let _ytBypassUserPlaying = false;
+let _ytBypassLastHideAt = 0;
+let _ytBypassKeepAliveCtx = null;
+let _ytBypassKeepAliveOsc = null;
+let _ytBypassKeepAliveGain = null;
+let _ytBypassWakeLock = null;
 function extractYouTubeId(u) {
 const m = String(u || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{6,})/);
 return m ? m[1] : "";
+}
+function sendYtBypassCommand(funcName, args) {
+const ifr = document.getElementById("yt-bypass-iframe");
+if (!ifr || !ifr.contentWindow) return;
+try {
+ifr.contentWindow.postMessage(JSON.stringify({ event: "command", func: funcName, args: args || [] }), "*");
+} catch (_) {}
+}
+function initYtBypassIframeListening() {
+const ifr = document.getElementById("yt-bypass-iframe");
+if (!ifr || !ifr.contentWindow) return;
+try {
+ifr.contentWindow.postMessage(JSON.stringify({ event: "listening" }), "*");
+} catch (_) {}
+}
+function startYtBgKeepAlive() {
+if (!_ytBypassBgPlayEnabled || !_ytBypassIsOpen) return;
+try {
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+if (AudioCtx && !_ytBypassKeepAliveOsc) {
+if (!_ytBypassKeepAliveCtx) _ytBypassKeepAliveCtx = new AudioCtx();
+if (_ytBypassKeepAliveCtx.state === "suspended" && typeof _ytBypassKeepAliveCtx.resume === "function") {
+_ytBypassKeepAliveCtx.resume().catch(function() {});
+}
+const osc = _ytBypassKeepAliveCtx.createOscillator();
+const gain = _ytBypassKeepAliveCtx.createGain();
+osc.type = "sine";
+osc.frequency.setValueAtTime(20, _ytBypassKeepAliveCtx.currentTime);
+gain.gain.setValueAtTime(0.00001, _ytBypassKeepAliveCtx.currentTime);
+osc.connect(gain);
+gain.connect(_ytBypassKeepAliveCtx.destination);
+osc.start();
+_ytBypassKeepAliveOsc = osc;
+_ytBypassKeepAliveGain = gain;
+}
+} catch (_) {}
+try {
+if ("mediaSession" in navigator) {
+if (typeof MediaMetadata === "function") {
+navigator.mediaSession.metadata = new MediaMetadata({
+title: LIVE_SONG_TITLE || "Salvador's Class Song",
+artist: LIVE_YT_ARTIST || "Salvador's Class",
+album: "Overseas Bypass Player"
+});
+}
+navigator.mediaSession.playbackState = "playing";
+try { navigator.mediaSession.setActionHandler("play", function() { _ytBypassUserPlaying = true; sendYtBypassCommand("playVideo"); }); } catch (_) {}
+try { navigator.mediaSession.setActionHandler("pause", function() { _ytBypassUserPlaying = false; sendYtBypassCommand("pauseVideo"); }); } catch (_) {}
+}
+} catch (_) {}
+try {
+if (navigator.wakeLock && typeof navigator.wakeLock.request === "function" && !_ytBypassWakeLock) {
+navigator.wakeLock.request("screen").then(function(lock) {
+_ytBypassWakeLock = lock;
+lock.addEventListener("release", function() { _ytBypassWakeLock = null; });
+}).catch(function() {});
+}
+} catch (_) {}
+}
+function stopYtBgKeepAlive() {
+try {
+if (_ytBypassKeepAliveOsc) {
+_ytBypassKeepAliveOsc.stop();
+_ytBypassKeepAliveOsc.disconnect();
+_ytBypassKeepAliveOsc = null;
+}
+if (_ytBypassKeepAliveGain) {
+_ytBypassKeepAliveGain.disconnect();
+_ytBypassKeepAliveGain = null;
+}
+} catch (_) {}
+try {
+if (_ytBypassWakeLock && typeof _ytBypassWakeLock.release === "function") {
+_ytBypassWakeLock.release().catch(function() {});
+_ytBypassWakeLock = null;
+}
+} catch (_) {}
+try {
+if ("mediaSession" in navigator) {
+navigator.mediaSession.playbackState = "none";
+}
+} catch (_) {}
+}
+function updateYtBypassBgStatusUI() {
+const topChk = document.getElementById("yt-bypass-bg-play-chk");
+const panelChk = document.getElementById("yt-bypass-bg-play-panel-chk");
+const statusEl = document.getElementById("yt-bypass-bg-status");
+if (topChk && topChk.checked !== _ytBypassBgPlayEnabled) topChk.checked = _ytBypassBgPlayEnabled;
+if (panelChk && panelChk.checked !== _ytBypassBgPlayEnabled) panelChk.checked = _ytBypassBgPlayEnabled;
+if (statusEl) {
+if (_ytBypassBgPlayEnabled) {
+statusEl.textContent = "🔊 창이 바뀌어도 계속재생 ON · 창을 내리거나 다른 탭으로 이동해도 재생을 유지합니다 (Background Play Active · PC는 [🪟 미니창 분리]도 가능)";
+statusEl.style.background = "rgba(16,185,129,0.18)";
+statusEl.style.borderColor = "#34d399";
+statusEl.style.color = "#a7f3d0";
+} else {
+statusEl.textContent = "⏸️ 기본 모드 (미체크) · HTML 창을 내리거나 다른 탭으로 이동하면 일시정지됩니다 (Default: Pauses when window is hidden)";
+statusEl.style.background = "rgba(148,163,184,0.14)";
+statusEl.style.borderColor = "#475569";
+statusEl.style.color = "#cbd5e1";
+}
+}
+}
+function onYtBypassBgPlayToggle(checked) {
+_ytBypassBgPlayEnabled = Boolean(checked);
+updateYtBypassBgStatusUI();
+if (_ytBypassBgPlayEnabled && _ytBypassIsOpen) {
+startYtBgKeepAlive();
+} else {
+stopYtBgKeepAlive();
+}
+}
+function copyYtBypassTitle(btn) {
+const text = String(_ytBypassCurrentQuery || LIVE_YT_MAIN_QUERY || LIVE_SONG_TITLE || "").trim();
+if (!text) return;
+const showDone = function() {
+if (btn) {
+const prev = btn.textContent;
+btn.textContent = "✓ 복사됨! (Copied)";
+btn.style.background = "#16a34a";
+setTimeout(function() { btn.textContent = prev; btn.style.background = "#4f46e5"; }, 1800);
+}
+};
+const fallbackCopy = function() {
+try {
+const ta = document.createElement("textarea");
+ta.value = text;
+ta.setAttribute("readonly", "");
+ta.style.position = "fixed";
+ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+const ok = document.execCommand("copy");
+document.body.removeChild(ta);
+if (ok) { showDone(); return; }
+} catch (_) {}
+prompt("제목 복사 (Copy Title):", text);
+};
+if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+navigator.clipboard.writeText(text).then(showDone).catch(fallbackCopy);
+} else {
+fallbackCopy();
+}
+}
+function openYtBypassPopoutWindow() {
+const vid = _ytBypassCurrentVid || extractYouTubeId(LIVE_YT_MAIN_URL || LIVE_YT_ORIG_URL);
+if (!vid) {
+showPrettyNoticeModal({
+theme: "warn",
+icon: "🎬",
+titleKr: "재생할 영상 ID를 찾을 수 없습니다",
+titleEn: "YouTube Video ID Not Found",
+pillText: "🔍 제목 검색 이용 권장",
+bodyKr: "현재 곡에 유효한 YouTube 영상 ID가 없습니다. [🔍 제목 검색 (Search Title)] 버튼을 이용해 주세요.",
+bodyEn: "No valid YouTube video ID found for this song. Please use the [Search Title] button instead."
+});
+return;
+}
+_ytBypassUserPlaying = false;
+sendYtBypassCommand("pauseVideo");
+const popUrl = "https://www.youtube-nocookie.com/embed/" + vid + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+const win = window.open(popUrl, "salvador_yt_mini_player", "width=440,height=285,menubar=no,toolbar=no,location=no,status=no,resizable=yes");
+if (!win) {
+window.open(popUrl, "_blank", "noopener");
+}
 }
 function toggleOverseasYtBypass(kind) {
 const panel = document.getElementById("yt-overseas-bypass-panel");
@@ -5305,18 +5582,76 @@ const targetUrl = (kind === "orig" && LIVE_YT_ORIG_URL) ? LIVE_YT_ORIG_URL : LIV
 if (!kind && panel.style.display === "block") {
 panel.style.display = "none";
 wrap.innerHTML = "";
+_ytBypassIsOpen = false;
+_ytBypassCurrentVid = "";
+_ytBypassUserPlaying = false;
+stopYtBgKeepAlive();
 return;
 }
 const vid = extractYouTubeId(targetUrl);
+_ytBypassCurrentVid = vid;
+_ytBypassCurrentQuery = (kind === "orig" ? (LIVE_YT_ORIG_QUERY || LIVE_YT_MAIN_QUERY) : (LIVE_YT_MAIN_QUERY || LIVE_YT_ORIG_QUERY));
 if (titleEl) titleEl.textContent = (kind === "orig" ? "🎼 원곡 해외 우회 재생 (Original Bypass)" : "🌐 해외 시청 우회 재생 (Overseas Bypass)");
-if (searchEl) searchEl.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(LIVE_YT_QUERY);
+if (searchEl) searchEl.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(_ytBypassCurrentQuery);
 if (vid) {
-wrap.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>';
+const origParam = (location.protocol === "http:" || location.protocol === "https:") ? ("&origin=" + encodeURIComponent(location.origin)) : "";
+wrap.innerHTML = '<iframe id="yt-bypass-iframe" onload="initYtBypassIframeListening()" src="https://www.youtube-nocookie.com/embed/' + vid + '?rel=0&modestbranding=1&enablejsapi=1&playsinline=1' + origParam + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>';
 } else {
 wrap.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#e2e8f0;font-size:12.5px;">영상 ID를 인식하지 못했습니다. 위 [🔍 제목 검색 (Search Title)]를 눌러 시청하세요.</div>';
 }
+_ytBypassIsOpen = true;
+_ytBypassUserPlaying = false;
 panel.style.display = "block";
+updateYtBypassBgStatusUI();
+if (_ytBypassBgPlayEnabled) {
+startYtBgKeepAlive();
 }
+}
+window.addEventListener("message", function(ev) {
+if (!_ytBypassIsOpen || !ev || typeof ev.data !== "string") return;
+if (ev.origin && ev.origin.indexOf("youtube") < 0) return;
+try {
+const msg = JSON.parse(ev.data);
+let pState = null;
+if (msg && msg.event === "onStateChange" && typeof msg.info === "number") {
+pState = msg.info;
+} else if (msg && msg.event === "infoDelivery" && msg.info && typeof msg.info.playerState === "number") {
+pState = msg.info.playerState;
+}
+if (pState === 1) {
+_ytBypassUserPlaying = true;
+if (_ytBypassBgPlayEnabled) startYtBgKeepAlive();
+} else if (pState === 0) {
+_ytBypassUserPlaying = false;
+} else if (pState === 2) {
+if (_ytBypassBgPlayEnabled && document.hidden && _ytBypassUserPlaying && (Date.now() - _ytBypassLastHideAt < 2500)) {
+sendYtBypassCommand("playVideo");
+} else if (!document.hidden) {
+_ytBypassUserPlaying = false;
+}
+}
+} catch (_) {}
+});
+document.addEventListener("visibilitychange", function() {
+if (!_ytBypassIsOpen) return;
+if (document.hidden) {
+if (!_ytBypassBgPlayEnabled) {
+sendYtBypassCommand("pauseVideo");
+} else {
+_ytBypassLastHideAt = Date.now();
+startYtBgKeepAlive();
+if (_ytBypassUserPlaying) {
+setTimeout(function() {
+if (_ytBypassIsOpen && _ytBypassBgPlayEnabled && _ytBypassUserPlaying && document.hidden) {
+sendYtBypassCommand("playVideo");
+}
+}, 350);
+}
+}
+} else if (_ytBypassBgPlayEnabled) {
+startYtBgKeepAlive();
+}
+});
 function escLiveHtml(str) {
 return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -5639,6 +5974,7 @@ safeRemoveLocal(LIVE_ADMIN_AUTH_STORAGE_KEY);
 closeAdminStatusEdit();
 updateAdminVerifiedBadgeUI();
 if (typeof renderAllKaraokeSingButtons === 'function') renderAllKaraokeSingButtons();
+if (typeof renderAllPracticeNoteInputs === 'function') renderAllPracticeNoteInputs();
 showPrettyNoticeModal({
 theme: 'ok',
 icon: '🔓',
@@ -5971,7 +6307,7 @@ renderLiveAttendanceUI();
 syncAttendanceToSheet('remove', name, '신규');
 } else {
 liveAttendees.push({ name: name, type: '신규' });
-if (typeof setMyLiveIdentity === 'function') setMyLiveIdentity(name, 'speaker');
+if (typeof assignLiveIdentitySafely === 'function') assignLiveIdentitySafely(name, 'speaker');
 renderLiveAttendanceUI();
 const promoted = checkAndAutoPromoteGuestsInHtml(true);
 syncAttendanceToSheet('add', name, LIVE_FIXED_SET.has(name) ? '고정멤버' : '신규');
@@ -6578,7 +6914,7 @@ renderLiveAttendanceUI();
 syncAttendanceToSheet('remove', name, '고정멤버');
 } else {
 liveAttendees.push({ name: name, type: '고정멤버' });
-if (typeof setMyLiveIdentity === 'function') setMyLiveIdentity(name, 'speaker');
+if (typeof assignLiveIdentitySafely === 'function') assignLiveIdentitySafely(name, 'speaker');
 renderLiveAttendanceUI();
 syncAttendanceToSheet('add', name, '고정멤버');
 }
@@ -6627,10 +6963,8 @@ finalName = generateNumberedNewMemberName(rawName, knownSet);
 const lowerNm = finalName.toLowerCase();
 if (isListener) {
 liveListeners.add(lowerNm);
-if (typeof setMyLiveIdentity === 'function') setMyLiveIdentity(finalName, 'listener');
 } else {
 liveListeners.delete(lowerNm);
-if (typeof setMyLiveIdentity === 'function') setMyLiveIdentity(finalName, 'speaker');
 }
 const existingIdx = liveAttendees.findIndex(a => a && String(a.name || '').trim().toLowerCase() === lowerNm);
 let memberType = isListener ? '리스너' : (LIVE_FIXED_SET.has(finalName) ? '고정멤버' : '신규');
@@ -6639,6 +6973,7 @@ liveAttendees.push({ name: finalName, type: memberType });
 } else {
 liveAttendees[existingIdx].type = memberType;
 }
+if (typeof assignLiveIdentitySafely === 'function') assignLiveIdentitySafely(finalName, isListener ? 'listener' : 'speaker');
 if (!isListener) {
 const totalDays = countMemberAttendedDaysInHtml(finalName);
 const risingMin = Math.max(1, parseInt(liveRisingStarThreshold || 2, 10) || 2);
@@ -6698,6 +7033,7 @@ function persistLivePracticeNotes() {
 try { localStorage.setItem(LIVE_PRACTICE_STORAGE_KEY, JSON.stringify(livePracticeNotes || {})); } catch (_) {}
 }
 function refreshPracticeAuthorOptions() {
+const access = getPracticeNoteAccessState();
 const speakerNames = [];
 liveAttendees.forEach(a => {
 const nm = String((a && a.name) || '').trim();
@@ -6705,8 +7041,9 @@ if (!nm || isListenerZoneMember(nm)) return;
 if (speakerNames.indexOf(nm) < 0) speakerNames.push(nm);
 });
 document.querySelectorAll('.lyric-practice-author').forEach(sel => {
-const prev = sel.value || 'Salvador';
-let opts = '<option value="Salvador">👑 Salvador (관리자)</option>';
+if (access.isAdmin) {
+const prev = sel.getAttribute('data-user-picked') === '1' ? (sel.value || 'Salvador') : 'Salvador';
+let opts = '<option value="Salvador">👑 Salvador (관리자 / Admin)</option>';
 if (speakerNames.length) {
 speakerNames.forEach(nm => {
 const safe = escLiveHtml(nm);
@@ -6718,6 +7055,21 @@ opts += '<option value="Speaker">🎤 Speaker</option>';
 sel.innerHTML = opts;
 const exists = Array.from(sel.options).some(o => o.value === prev);
 sel.value = exists ? prev : 'Salvador';
+sel.onchange = function() { sel.setAttribute('data-user-picked', '1'); };
+} else if (access.canWrite && access.defaultAuthor) {
+const safeMe = escLiveHtml(access.defaultAuthor);
+sel.innerHTML = '<option value="' + safeMe + '">🎤 ' + safeMe + ' (본인 / Me)</option>';
+sel.value = access.defaultAuthor;
+sel.removeAttribute('data-user-picked');
+} else {
+let labelTxt = '👀 스피커 출석 필요 (Speakers Only)';
+if (access.reason === 'party_before') labelTxt = '⏳ 파티전 (Before Party)';
+else if (access.reason === 'party_closed') labelTxt = '🔒 파티종결 (Closed)';
+else if (access.reason === 'listener_blocked') labelTxt = '🎧 리스너 · 열람전용 (Read Only)';
+sel.innerHTML = '<option value="">' + labelTxt + '</option>';
+sel.value = '';
+sel.removeAttribute('data-user-picked');
+}
 });
 }
 let livePracticeEditIdx = {};
@@ -6738,7 +7090,8 @@ return (items || [])
 }
 function renderAllPracticeNoteInputs() {
 refreshPracticeAuthorOptions();
-const locked = isPracticeNoteLocked();
+const access = getPracticeNoteAccessState();
+const locked = !access.canWrite;
 const testOverride = liveAdminTestMode && livePartyStatus !== 'ongoing';
 document.querySelectorAll('.lyric-practice-input').forEach(inp => {
 const lineNo = String(inp.getAttribute('data-line-no') || '');
@@ -6752,21 +7105,30 @@ const clearBtn = bar ? bar.querySelector('button[onclick*="clearLyricPracticeNot
 if (bar) {
 bar.style.background = locked ? '#f1f5f9' : (testOverride ? '#eff6ff' : '#fefce8');
 bar.style.borderColor = locked ? '#cbd5e1' : (testOverride ? '#60a5fa' : '#fde047');
+bar.style.cursor = locked ? 'pointer' : 'default';
 }
-if (bar) bar.style.cursor = locked ? 'pointer' : 'default';
 inp.disabled = locked;
 inp.style.pointerEvents = locked ? 'none' : 'auto';
 inp.style.opacity = locked ? '0.6' : '1';
 inp.style.cursor = locked ? 'not-allowed' : 'text';
 inp.style.background = locked ? '#e2e8f0' : '#ffffff';
-inp.placeholder = locked
-? (livePartyStatus === 'before' ? '⏳ 파티전 — 클릭 시 안내 (Before Party · Tap for info)' : '🔒 파티종결 — 클릭 시 안내 (Party Closed · Tap for info)')
-: '학습 단어·표현 입력 (Enter study words/expressions · Auto-backup)';
+if (locked) {
+if (access.reason === 'party_before') inp.placeholder = '⏳ 파티전 — 클릭 시 안내 (Before Party · Tap for info)';
+else if (access.reason === 'party_closed') inp.placeholder = '🔒 파티종결 — 클릭 시 안내 (Party Closed · Tap for info)';
+else if (access.reason === 'listener_blocked') inp.placeholder = '🎧 리스너 열람 전용 — 스피커·관리자만 입력 가능 (Speakers & Admin Only)';
+else inp.placeholder = '🎤 스피커로 출석 체크 후 본인 이름으로 입력 가능 (Check in as Speaker first)';
+} else {
+inp.placeholder = access.isAdmin
+? '학습 단어·표현 입력 (Enter study words/expressions · Auto-backup)'
+: ('🎤 ' + access.defaultAuthor + '님 학습 단어·표현 입력 (Auto-tagged as ' + access.defaultAuthor + ')');
+}
 if (authSel) {
 authSel.disabled = locked;
 authSel.style.pointerEvents = locked ? 'none' : 'auto';
-authSel.style.opacity = locked ? '0.6' : '1';
-authSel.style.cursor = locked ? 'not-allowed' : 'pointer';
+authSel.style.opacity = locked ? '0.65' : '1';
+authSel.style.cursor = locked ? 'not-allowed' : (access.isAdmin ? 'pointer' : 'default');
+authSel.style.borderColor = (!locked && !access.isAdmin) ? '#ec4899' : '#f59e0b';
+authSel.style.color = (!locked && !access.isAdmin) ? '#9d174d' : '#78350f';
 }
 if (saveBtn) {
 saveBtn.disabled = locked;
@@ -6780,13 +7142,18 @@ clearBtn.disabled = locked;
 clearBtn.style.pointerEvents = locked ? 'none' : 'auto';
 clearBtn.style.opacity = locked ? '0.35' : '1';
 clearBtn.style.cursor = locked ? 'not-allowed' : 'pointer';
+clearBtn.title = access.isAdmin ? '학습 기록 전체 삭제 (Clear All Notes)' : '내 학습 기록 삭제 (Clear My Notes)';
 }
 const badge = document.querySelector('.lyric-practice-saved-badge[data-line-no="' + lineNo + '"]');
 if (badge) {
 if (locked) {
-const lockTxt = livePartyStatus === 'before' ? '⏳ 파티중 활성화 (Before)' : '🔒 파티종결 (Closed)';
+let lockTxt = '👀 열람 전용 (Read Only)';
+let lockCol = '#475569';
+if (access.reason === 'party_before') { lockTxt = '⏳ 파티중 활성화 (Before)'; lockCol = '#0369a1'; }
+else if (access.reason === 'party_closed') { lockTxt = '🔒 파티종결 (Closed)'; lockCol = '#9f1239'; }
+else if (access.reason === 'listener_blocked') { lockTxt = '🎧 리스너 열람전용 (Read Only)'; lockCol = '#6b21a8'; }
 badge.textContent = items.length ? (lockTxt + ' · ' + items.length + '개 기록') : lockTxt;
-badge.style.color = livePartyStatus === 'before' ? '#0369a1' : '#9f1239';
+badge.style.color = lockCol;
 } else if (testOverride) {
 badge.textContent = (editIdx >= 0 ? '✏️ 편집 중(Editing) · ' : '') + '🧪 테스트 강제활성 (Test Active)' + (items.length ? (' (' + items.length + ')') : '');
 badge.style.color = '#1d4ed8';
@@ -6803,16 +7170,17 @@ if (histEl) {
 if (items.length) {
 histEl.innerHTML = items.map((it, idx) => {
 const isEditing = (editIdx === idx);
-const isAdmin = it.author.toLowerCase() === 'salvador';
-const bg = isEditing ? '#fef08a' : (isAdmin ? '#fffbeb' : '#f0f9ff');
-const bd = isEditing ? '#ca8a04' : (isAdmin ? '#f59e0b' : '#7dd3fc');
-const fg = isAdmin ? '#78350f' : '#0c4a6e';
-const actionBtns = locked ? '' : (
+const isAdminItem = it.author.toLowerCase() === 'salvador';
+const canEditThis = access.canWrite && (access.isAdmin || (access.defaultAuthor && it.author.toLowerCase() === access.defaultAuthor.toLowerCase()));
+const bg = isEditing ? '#fef08a' : (isAdminItem ? '#fffbeb' : '#f0f9ff');
+const bd = isEditing ? '#ca8a04' : (isAdminItem ? '#f59e0b' : '#7dd3fc');
+const fg = isAdminItem ? '#78350f' : '#0c4a6e';
+const actionBtns = canEditThis ? (
 '<button type="button" data-line-no="' + lineNo + '" data-item-idx="' + idx + '" onclick="editLyricPracticeItem(this.getAttribute(&quot;data-line-no&quot;), Number(this.getAttribute(&quot;data-item-idx&quot;)))" style="border:none;background:none;color:#1d4ed8;cursor:pointer;padding:0 2px;font-size:11px;font-weight:800;" title="편집 (Edit)">✏️</button>' +
 '<button type="button" data-line-no="' + lineNo + '" data-item-idx="' + idx + '" onclick="deleteLyricPracticeItem(this.getAttribute(&quot;data-line-no&quot;), Number(this.getAttribute(&quot;data-item-idx&quot;)))" style="border:none;background:none;color:#dc2626;cursor:pointer;padding:0 2px;font-size:11px;font-weight:800;" title="삭제 (Delete)">✕</button>'
-);
+) : '';
 return '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:' + bg + ';border:1px solid ' + bd + ';color:' + fg + ';font-size:11px;font-weight:700;">' +
-'<span>' + (isAdmin ? '👑 ' : '🎤 ') + escLiveHtml(it.author) + ': ' + escLiveHtml(it.text) + '</span>' +
+'<span>' + (isAdminItem ? '👑 ' : '🎤 ') + escLiveHtml(it.author) + ': ' + escLiveHtml(it.text) + '</span>' +
 actionBtns +
 '</span>';
 }).join('');
@@ -6830,16 +7198,29 @@ printEl.style.display = rawVal ? 'block' : 'none';
 });
 }
 function editLyricPracticeItem(lineNo, idx) {
-if (isPracticeNoteLocked()) {
-showPartyStateLockPrettyModal('학습 단어·표현 편집', 'Editing Study Notes');
+const access = getPracticeNoteAccessState();
+if (!access.canWrite) {
+showPracticeLockPrettyModal(access.reason);
 return;
 }
 const items = parsePracticeItemsFromRaw(livePracticeNotes[lineNo] || '');
 if (idx < 0 || idx >= items.length) return;
+if (!access.isAdmin && items[idx].author.toLowerCase() !== access.defaultAuthor.toLowerCase()) {
+showPrettyNoticeModal({
+theme: 'warn',
+icon: '🔒',
+titleKr: '본인이 작성한 기록만 수정할 수 있습니다',
+titleEn: 'You Can Only Edit Your Own Notes',
+pillText: '🎤 작성자: ' + items[idx].author,
+bodyKr: '다른 참여자나 관리자가 작성한 학습 단어·표현은 수정할 수 없습니다.',
+bodyEn: 'You cannot edit study notes created by another Speaker or the Admin.'
+});
+return;
+}
 livePracticeEditIdx[lineNo] = idx;
 const inp = document.querySelector('.lyric-practice-input[data-line-no="' + lineNo + '"]');
 const authSel = document.querySelector('.lyric-practice-author[data-line-no="' + lineNo + '"]');
-if (authSel) {
+if (authSel && access.isAdmin) {
 const exists = Array.from(authSel.options).some(o => o.value === items[idx].author);
 if (!exists) {
 const opt = document.createElement('option');
@@ -6848,6 +7229,7 @@ opt.textContent = '🎤 Speaker: ' + items[idx].author;
 authSel.appendChild(opt);
 }
 authSel.value = items[idx].author;
+authSel.setAttribute('data-user-picked', '1');
 }
 if (inp) {
 inp.value = items[idx].text;
@@ -6856,9 +7238,22 @@ inp.focus();
 renderAllPracticeNoteInputs();
 }
 function deleteLyricPracticeItem(lineNo, idx) {
-if (isPracticeNoteLocked()) { showPartyStateLockPrettyModal('학습 단어·표현 삭제', 'Deleting Study Notes'); return; }
+const access = getPracticeNoteAccessState();
+if (!access.canWrite) { showPracticeLockPrettyModal(access.reason); return; }
 const items = parsePracticeItemsFromRaw(livePracticeNotes[lineNo] || '');
 if (idx < 0 || idx >= items.length) return;
+if (!access.isAdmin && items[idx].author.toLowerCase() !== access.defaultAuthor.toLowerCase()) {
+showPrettyNoticeModal({
+theme: 'warn',
+icon: '🔒',
+titleKr: '본인이 작성한 기록만 삭제할 수 있습니다',
+titleEn: 'You Can Only Delete Your Own Notes',
+pillText: '🎤 작성자: ' + items[idx].author,
+bodyKr: '다른 참여자나 관리자가 작성한 학습 단어·표현은 삭제할 수 없습니다.',
+bodyEn: 'You cannot delete study notes created by another Speaker or the Admin.'
+});
+return;
+}
 items.splice(idx, 1);
 delete livePracticeEditIdx[lineNo];
 const serialized = serializePracticeItems(items);
@@ -6866,7 +7261,7 @@ if (serialized) livePracticeNotes[lineNo] = serialized;
 else delete livePracticeNotes[lineNo];
 persistLivePracticeNotes();
 renderAllPracticeNoteInputs();
-postPracticeNoteToSheet(lineNo, serialized, 'Salvador');
+postPracticeNoteToSheet(lineNo, serialized, access.isAdmin ? 'Salvador' : access.defaultAuthor);
 }
 async function postPracticeNoteToSheet(lineNo, noteText, authorName) {
 if (liveAdminTestMode) return;
@@ -6890,17 +7285,24 @@ note: String(noteText || '')
 } catch (_) {}
 }
 function saveLyricPracticeNoteBtn(btn) {
-if (isPracticeNoteLocked()) { showPartyStateLockPrettyModal('학습 단어·표현 저장', 'Saving Study Notes'); return; }
+const access = getPracticeNoteAccessState();
+if (!access.canWrite) { showPracticeLockPrettyModal(access.reason); return; }
 const lineNo = String((btn && btn.getAttribute('data-line-no')) || '');
 if (!lineNo) return;
 const inp = document.querySelector('.lyric-practice-input[data-line-no="' + lineNo + '"]');
 const authSel = document.querySelector('.lyric-practice-author[data-line-no="' + lineNo + '"]');
-const author = authSel ? String(authSel.value || 'Salvador').trim() : 'Salvador';
+const author = access.isAdmin
+? (authSel ? String(authSel.value || 'Salvador').trim() : 'Salvador')
+: access.defaultAuthor;
 const val = inp ? String(inp.value || '').trim() : '';
 if (!val) return;
 const items = parsePracticeItemsFromRaw(livePracticeNotes[lineNo] || '');
 const editIdx = (typeof livePracticeEditIdx[lineNo] === 'number') ? livePracticeEditIdx[lineNo] : -1;
 if (editIdx >= 0 && editIdx < items.length) {
+if (!access.isAdmin && items[editIdx].author.toLowerCase() !== access.defaultAuthor.toLowerCase()) {
+delete livePracticeEditIdx[lineNo];
+return;
+}
 items[editIdx] = { author: author, text: val };
 delete livePracticeEditIdx[lineNo];
 } else {
@@ -6914,7 +7316,8 @@ renderAllPracticeNoteInputs();
 postPracticeNoteToSheet(lineNo, combined, author);
 }
 function clearLyricPracticeNoteBtn(btn) {
-if (isPracticeNoteLocked()) { showPartyStateLockPrettyModal('학습 단어·표현 삭제', 'Deleting Study Notes'); return; }
+const access = getPracticeNoteAccessState();
+if (!access.canWrite) { showPracticeLockPrettyModal(access.reason); return; }
 const lineNo = String((btn && btn.getAttribute('data-line-no')) || '');
 if (!lineNo) return;
 if (typeof livePracticeEditIdx[lineNo] === 'number') {
@@ -6924,6 +7327,9 @@ if (inp) inp.value = '';
 renderAllPracticeNoteInputs();
 return;
 }
+const items = parsePracticeItemsFromRaw(livePracticeNotes[lineNo] || '');
+if (!items.length) return;
+if (access.isAdmin) {
 if (!confirm('#' + lineNo + '행의 학습 단어·표현 기록을 모두 삭제할까요?\nDelete all study word/expression notes for Line #' + lineNo + '?')) return;
 delete livePracticeNotes[lineNo];
 persistLivePracticeNotes();
@@ -6931,6 +7337,32 @@ const inp = document.querySelector('.lyric-practice-input[data-line-no="' + line
 if (inp) inp.value = '';
 renderAllPracticeNoteInputs();
 postPracticeNoteToSheet(lineNo, '', 'Salvador');
+} else {
+const myLower = access.defaultAuthor.toLowerCase();
+const myCount = items.filter(it => it.author.toLowerCase() === myLower).length;
+if (!myCount) {
+showPrettyNoticeModal({
+theme: 'warn',
+icon: 'ℹ️',
+titleKr: '삭제할 본인 기록이 없습니다',
+titleEn: 'No Personal Notes to Delete',
+pillText: '🎤 ' + access.defaultAuthor,
+bodyKr: '이 행에는 본인이 작성한 학습 단어·표현 기록이 없습니다. (타인/관리자 기록은 보호됩니다)',
+bodyEn: 'You have no study notes on this line. Notes written by other Speakers or the Admin are protected.'
+});
+return;
+}
+if (!confirm('#' + lineNo + '행에서 본인(' + access.defaultAuthor + ')이 작성한 기록 ' + myCount + '건을 삭제할까요?\nDelete your ' + myCount + ' note(s) on Line #' + lineNo + '?')) return;
+const remaining = items.filter(it => it.author.toLowerCase() !== myLower);
+const serialized = serializePracticeItems(remaining);
+if (serialized) livePracticeNotes[lineNo] = serialized;
+else delete livePracticeNotes[lineNo];
+persistLivePracticeNotes();
+const inp = document.querySelector('.lyric-practice-input[data-line-no="' + lineNo + '"]');
+if (inp) inp.value = '';
+renderAllPracticeNoteInputs();
+postPracticeNoteToSheet(lineNo, serialized, access.defaultAuthor);
+}
 }
 // ==========================================
 // 5. Per-Line Presenter Selection / Edit / Save (Synced with Attended Members & Google Sheets)
@@ -7483,6 +7915,63 @@ function setMyLiveIdentity(name, role) {
     }
   } catch (_) {}
   if (typeof renderAllKaraokeSingButtons === 'function') renderAllKaraokeSingButtons();
+  if (typeof renderAllPracticeNoteInputs === 'function') renderAllPracticeNoteInputs();
+}
+
+function assignLiveIdentitySafely(targetName, targetRole) {
+  const nm = String(targetName || '').trim();
+  if (!nm) return;
+  if ((typeof isAdminAuthenticatedDevice === 'function' && isAdminAuthenticatedDevice()) || isAdminPanelOpen()) {
+    if (typeof renderAllKaraokeSingButtons === 'function') renderAllKaraokeSingButtons();
+    if (typeof renderAllPracticeNoteInputs === 'function') renderAllPracticeNoteInputs();
+    return;
+  }
+  const curName = String(liveMyIdentityName || '').trim();
+  const curLower = curName.toLowerCase();
+  const targetLower = nm.toLowerCase();
+  const speakers = getCheckedInSpeakerNamesForSing();
+  const hasActiveSpeakerMe = (liveMyIdentityRole === 'speaker' && curName && speakers.some(s => s.toLowerCase() === curLower));
+  if (hasActiveSpeakerMe && curLower !== targetLower) {
+    if (targetRole === 'speaker') {
+      showPrettyNoticeModal({
+        theme: 'ok',
+        icon: '🤝',
+        titleKr: nm + '님 대리 출석이 완료되었습니다',
+        titleEn: 'Proxy Check-in Completed for ' + nm,
+        pillText: '🎤 내 기기 신원 유지: ' + curName,
+        bodyKr: nm + '님의 출석이 정상 등록되었으며, 이 기기의 본인 신원은 ' + curName + '님으로 그대로 유지됩니다. ' + nm + '님은 본인 기기에서 Salvador에게 4자리 PIN 번호를 받아 1회 인증하면 스피커 권한(I wanna sing! · 학습 단어 입력)을 사용하실 수 있습니다.',
+        bodyEn: nm + ' is now checked in, while this device remains verified as ' + curName + '. ' + nm + ' can unlock Speaker features on their own device by entering the 4-digit PIN from Salvador.'
+      });
+    } else {
+      showPrettyNoticeModal({
+        theme: 'ok',
+        icon: '🎧',
+        titleKr: nm + '님(리스너) 대리 등록 완료',
+        titleEn: 'Listener Proxy Registration Completed',
+        pillText: '🎤 내 기기 신원 유지: ' + curName,
+        bodyKr: nm + '님이 리스너로 등록되었으며, 이 기기의 본인 신원은 스피커 ' + curName + '님으로 그대로 유지됩니다.',
+        bodyEn: nm + ' has been added as a Listener, while this device stays verified as Speaker ' + curName + '.'
+      });
+    }
+    if (typeof renderAllKaraokeSingButtons === 'function') renderAllKaraokeSingButtons();
+    if (typeof renderAllPracticeNoteInputs === 'function') renderAllPracticeNoteInputs();
+    return;
+  }
+  setMyLiveIdentity(nm, targetRole);
+}
+
+async function refreshSpeakerListInsideVerifyModal() {
+  if (typeof refreshLiveAttendanceFromSheet === 'function') {
+    try { await refreshLiveAttendanceFromSheet(false); } catch (_) {}
+  }
+  const speakers = getCheckedInSpeakerNamesForSing();
+  const listEl = document.getElementById('karaoke-verify-speaker-list');
+  if (!listEl) return;
+  if (!speakers.length) {
+    listEl.innerHTML = '<div style="font-size:12px; color:#64748b; padding:6px;">현재 출석 체크된 스피커가 없습니다. 상단 출석부에서 먼저 스피커로 출석 체크해 주세요.<br/>No Speakers checked in yet. Please check in as a Speaker above first.</div>';
+  } else {
+    renderKaraokeVerifySpeakerList(speakers);
+  }
 }
 
 function clearMyLiveIdentityIfMatches(name) {
@@ -7781,37 +8270,8 @@ function toggleKaraokeSingMode(btn) {
     renderAllKaraokeSingButtons();
     return;
   }
-  if (access.reason === 'listener_blocked') {
-    showPrettyNoticeModal({
-      theme: 'sing',
-      icon: '🎧',
-      titleKr: '스피커 · 관리자 전용 기능입니다',
-      titleEn: 'Speakers & Admin Only (Watch & Listen Mode)',
-      pillText: '🎧 리스너 (Listener · 보고 듣기 전용)',
-      bodyKr: '리스너(Listener)는 학습 내용을 보고 음성 듣기(TTS)를 이용하실 수 있습니다. [I wanna sing!] 노래방 모드는 출석한 스피커와 관리자만 활성화할 수 있습니다.',
-      bodyEn: 'Listeners can read lyrics and listen to TTS audio. Only checked-in Speakers and the Admin can activate [I wanna sing!] Karaoke Mode.',
-      extraActionsHtml: '<button type="button" data-line-no="' + escLiveHtml(lineNo) + '" onclick="openKaraokeSpeakerVerifyModal(this.getAttribute(&quot;data-line-no&quot;))" style="flex:1; padding:8px 10px; border-radius:10px; border:1px solid #f472b6; background:#fdf2f8; color:#9d174d; font-size:11.5px; font-weight:800; cursor:pointer;">🔑 스피커 전환 PIN 인증 (Speaker PIN)</button>'
-    });
-    renderAllKaraokeSingButtons();
-    return;
-  }
-  if (access.reason === 'unregistered_guest' || access.reason === 'no_speakers') {
-    const pinBtnHtml = access.reason === 'unregistered_guest'
-      ? '<button type="button" data-line-no="' + escLiveHtml(lineNo) + '" onclick="openKaraokeSpeakerVerifyModal(this.getAttribute(&quot;data-line-no&quot;))" style="flex:1; padding:8px 10px; border-radius:10px; border:1px solid #f472b6; background:#fdf2f8; color:#9d174d; font-size:11.5px; font-weight:800; cursor:pointer;">🔑 대리출석 스피커 PIN 인증</button>'
-      : '';
-    showPrettyNoticeModal({
-      theme: 'sing',
-      icon: '🎤',
-      titleKr: '스피커 · 관리자 전용 기능입니다',
-      titleEn: 'Speakers & Admin Only (Watch & Listen Mode)',
-      pillText: '👀 미등록 참여자 (Guest · 보고 듣기 전용)',
-      bodyKr: '등록하지 않은 참여자와 리스너는 자료를 보고 듣기만 가능합니다. 스피커로 참여 중이시라면 상단 출석부에서 스피커 출석 체크(또는 대리출석 PIN 인증)를 진행해 주세요.',
-      bodyEn: 'Unregistered guests and Listeners can watch and listen only. If you are a Speaker, please check in as a Speaker above (or verify with the 4-digit Speaker PIN from the host).',
-      extraActionsHtml:
-        '<button type="button" onclick="scrollToLiveAttendanceBox()" style="flex:1; padding:8px 10px; border-radius:10px; border:1px solid #86efac; background:#f0fdf4; color:#166534; font-size:11.5px; font-weight:800; cursor:pointer;">📋 출석부로 이동 (Check-in)</button>' +
-        pinBtnHtml +
-        '<button type="button" onclick="openAdminStatusEdit()" style="flex:1; padding:8px 10px; border-radius:10px; border:1px solid #93c5fd; background:#eff6ff; color:#1d4ed8; font-size:11.5px; font-weight:800; cursor:pointer;">👑 관리자 인증 (Admin)</button>'
-    });
+  if (access.reason === 'listener_blocked' || access.reason === 'unregistered_guest' || access.reason === 'no_speakers') {
+    showSpeakerPinRequiredModal('sing', lineNo, access.reason);
     renderAllKaraokeSingButtons();
     return;
   }

@@ -718,7 +718,7 @@ tr.lyric-tts-row.karaoke-mode-active .lyric-practice-bar .practice-lbl {
     box-shadow: none !important;
     animation: none !important;
   }
-  .karaoke-stage-banner, .lyric-clap-bar, .lyric-sing-btn, #study-tools-main-bar { display: none !important; }
+  .karaoke-stage-banner, .lyric-clap-bar, .lyric-sing-btn, #study-tools-main-bar, .song-share-link-bar { display: none !important; }
 }
 /* Ver.1.54: Personal Study Tools (TTS playback & controls) Bulk Hide/Show — Default: Hidden */
 body.hide-study-tools .tts-ctrl-group,
@@ -804,6 +804,90 @@ body.mode-phone #study-tools-main-bar { max-width: 100%; padding: 0 10px; }
   color: #fef08a !important;
   font-weight: 900 !important;
 }
+/* Ver.1.55: Top & Bottom Song GitHub/Web Share Link Copy Bars */
+.song-share-link-bar {
+  max-width: 1020px;
+  margin: 10px auto 0 auto;
+  padding: 0 12px;
+}
+.song-share-link-bar.bottom-bar {
+  margin: 14px auto calc(28px + env(safe-area-inset-bottom, 0px)) auto;
+}
+body.mode-tablet .song-share-link-bar { max-width: 768px; }
+body.mode-phone .song-share-link-bar { max-width: 100%; padding: 0 10px; }
+.song-share-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  padding: 9px 13px;
+  border-radius: 13px;
+  border: 1.5px solid #93c5fd;
+  background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+}
+.song-share-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+.song-share-url-pill {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #1d4ed8;
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 3px 8px;
+  word-break: break-all;
+}
+.song-share-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #2563eb;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.song-share-copy-btn:active { transform: scale(0.97); }
+.song-share-copy-btn.copied {
+  border-color: #059669;
+  background: linear-gradient(135deg, #059669, #10b981);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+.song-share-top-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+}
 </style>
 </head>
 <body class="mode-phone os-android hide-study-tools">
@@ -859,6 +943,18 @@ body.mode-phone #study-tools-main-bar { max-width: 100%; padding: 0 10px; }
 <button type="button" class="reader-btn" style="background:#be123c; border-color:#e11d48;" onclick="stopAllSpeech()" title="음성 중지 (Stop Audio)">⏹️ 중지 (Stop)</button>
 <button type="button" id="btn-toggle-tts-guide" class="reader-btn" style="background:#0f766e; border-color:#14b8a6;" onclick="toggleTtsGuideBox()" title="기기별 TTS 음성 엔진 설치 안내 (TTS Voice Setup Guide)">📖 TTS 설치안내 (Setup)</button>
 </div>
+</div>
+</div>
+<!-- Ver.1.55: Top Song Share Link Copy Bar -->
+<div id="song-share-link-top-bar" class="song-share-link-bar no-print">
+<div class="song-share-card">
+<div class="song-share-meta">
+<span style="font-size:12px; font-weight:900; color:#1e3a8a; white-space:nowrap;">🔗 이 노래 공유 링크 (Share Link)</span>
+<span class="song-share-url-pill" data-share-url-display="top">kr-6uz.pages.dev/099.html</span>
+</div>
+<button type="button" class="song-share-copy-btn" data-copy-share-btn="top" onclick="copySongShareLink(this)" title="이 노래 주소를 복사하여 다른 분께 바로 전달하세요 (Copy this song URL to share)">
+📋 링크 복사 (Copy Link)
+</button>
 </div>
 </div>
 <!-- Ver.1.54: Prominent Main Personal Study Buttons Toggle & Status Banner (Default: Hidden) -->
@@ -4375,7 +4471,81 @@ Attach '-고 있다' to the verb stem regardless of whether it ends in a consona
 
 </div>
 </main>
+<!-- Ver.1.55: Bottom Song Share Link Copy Bar -->
+<div id="song-share-link-bottom-bar" class="song-share-link-bar bottom-bar no-print">
+<div class="song-share-card">
+<div class="song-share-meta">
+<span style="font-size:12px; font-weight:900; color:#1e3a8a; white-space:nowrap;">🔗 다른 분께 이 노래 링크 전달하기 (Share Song Link)</span>
+<span class="song-share-url-pill" data-share-url-display="bottom">https://kr-6uz.pages.dev/099.html</span>
+</div>
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<button type="button" class="song-share-copy-btn" data-copy-share-btn="bottom" onclick="copySongShareLink(this)" title="이 노래 주소를 복사하여 다른 분께 바로 전달하세요 (Copy this song URL to share)">
+📋 노래 링크 복사 (Copy Link)
+</button>
+<button type="button" class="song-share-top-jump" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="페이지 최상단으로 이동 (Scroll to Top)">
+⬆️ 맨 위로 (Top)
+</button>
+</div>
+</div>
+</div>
 <script>
+const LIVE_SHARE_URL = "https://kr-6uz.pages.dev/099.html";
+let _songShareCopyTimer = null;
+function getEffectiveSongShareUrl() {
+if (LIVE_SHARE_URL) return LIVE_SHARE_URL;
+if (window.location && /^https?:$/i.test(String(window.location.protocol || ''))) {
+return window.location.origin + window.location.pathname;
+}
+return '';
+}
+function copySongShareLink(triggerBtn) {
+const url = getEffectiveSongShareUrl();
+if (!url) {
+alert('복사할 공유 웹 주소가 설정되어 있지 않습니다. (Share URL is not configured.)');
+return;
+}
+const markCopied = function() {
+document.querySelectorAll('[data-copy-share-btn]').forEach(function(b) {
+b.classList.add('copied');
+b.textContent = '✅ 링크 복사 완료! (Copied!)';
+});
+if (_songShareCopyTimer) clearTimeout(_songShareCopyTimer);
+_songShareCopyTimer = setTimeout(function() {
+document.querySelectorAll('[data-copy-share-btn]').forEach(function(b) {
+b.classList.remove('copied');
+const pos = b.getAttribute('data-copy-share-btn');
+b.textContent = pos === 'bottom' ? '📋 노래 링크 복사 (Copy Link)' : '📋 링크 복사 (Copy Link)';
+});
+}, 2600);
+};
+const fallbackCopy = function() {
+let ok = false;
+try {
+const ta = document.createElement('textarea');
+ta.value = url;
+ta.setAttribute('readonly', '');
+ta.style.position = 'fixed';
+ta.style.top = '-9999px';
+ta.style.left = '-9999px';
+document.body.appendChild(ta);
+ta.focus();
+ta.select();
+try { ta.setSelectionRange(0, url.length); } catch (_) {}
+ok = document.execCommand('copy');
+document.body.removeChild(ta);
+} catch (_) {}
+if (ok) {
+markCopied();
+} else {
+window.prompt('아래 링크를 복사해 전달하세요 (Copy this link to share):', url);
+}
+};
+if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+navigator.clipboard.writeText(url).then(markCopied).catch(fallbackCopy);
+} else {
+fallbackCopy();
+}
+}
 // ==========================================
 // 1. View Mode (Phone / Tablet / PC) & OS Auto-Detection (iOS / iPadOS / Android / Windows / Mac)
 // ==========================================
@@ -5303,8 +5473,8 @@ const LIVE_MEMBERS_META = [{"name":"Dinda","type":"regular","firstDate":"2025-08
 let liveRankPeriod = "ALL";
 let liveRankShowAll = false;
 const LIVE_SONG_TITLE = "Happy birthday to you";
-const LIVE_ADMIN_PW_SALT = "sal_099_7wvsyfn7";
-const LIVE_ADMIN_PW_HASH = "7a2db023f1921e08e1ca9537b79469f1f9cc3788df542c4aa1a8c88900df9a90";
+const LIVE_ADMIN_PW_SALT = "sal_099_7fs8bcvu";
+const LIVE_ADMIN_PW_HASH = "7e02fba42eeb69bed082bd0f69118bcb7f53076593476be137ebbc7f9370005d";
 const LIVE_ADMIN_GLOBAL_SALT = "salvador_global_admin_v1";
 const LIVE_ADMIN_GLOBAL_HASH = "0b0431afde66db0fcf2487d21788ce98a43d6ca9573adb958d772c4ec5dca54f";
 const LIVE_ADMIN_AUTH_STORAGE_KEY = 'salvador_admin_verified_hash_v1';

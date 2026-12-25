@@ -512,6 +512,10 @@ p, div, td, li { orphans: 3; widows: 3; }
   0%, 100% { box-shadow: 0 0 10px rgba(250, 204, 21, 0.65), 0 0 18px rgba(236, 72, 153, 0.55); }
   50% { box-shadow: 0 0 16px rgba(56, 189, 248, 0.8), 0 0 24px rgba(236, 72, 153, 0.75); }
 }
+@keyframes karaokeExitSoftBlink {
+  0%, 100% { opacity: 1; filter: brightness(1.06); transform: scale(1); box-shadow: 0 0 10px rgba(250, 204, 21, 0.75), 0 0 20px rgba(225, 29, 72, 0.65); }
+  50% { opacity: 0.42; filter: brightness(0.92); transform: scale(0.985); box-shadow: 0 0 4px rgba(250, 204, 21, 0.22), 0 0 8px rgba(225, 29, 72, 0.22); }
+}
 tr.lyric-tts-row {
   transition: background 0.35s ease, box-shadow 0.35s ease;
 }
@@ -577,18 +581,6 @@ tr.lyric-tts-row.karaoke-mode-active .karaoke-stage-banner {
 .karaoke-eq i:nth-child(2) { animation-delay: 0.15s; animation-duration: 0.58s; }
 .karaoke-eq i:nth-child(3) { animation-delay: 0.3s; animation-duration: 0.82s; }
 .karaoke-eq i:nth-child(4) { animation-delay: 0.45s; animation-duration: 0.64s; }
-.karaoke-exit-btn {
-  padding: 3px 9px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  background: rgba(15, 23, 42, 0.65);
-  color: #f8fafc;
-  font-size: 10.5px;
-  font-weight: 800;
-  cursor: pointer;
-  -webkit-appearance: none;
-  touch-action: manipulation;
-}
 tr.lyric-tts-row.karaoke-mode-active .lyric-primary-line {
   font-size: 1.32em !important;
   font-weight: 900 !important;
@@ -620,17 +612,12 @@ tr.lyric-tts-row.karaoke-mode-active .lyric-presenter-bar {
 tr.lyric-tts-row.karaoke-mode-active .lyric-presenter-bar .presenter-lbl {
   color: #f8fafc !important;
 }
-tr.lyric-tts-row.karaoke-mode-active .lyric-sing-btn {
+tr.lyric-tts-row.karaoke-mode-active .lyric-sing-btn:not(.sing-locked) {
   background: linear-gradient(135deg, #e11d48, #f97316) !important;
   color: #ffffff !important;
   border-color: #fde047 !important;
-  animation: karaokeBtnGlow 1.8s ease-in-out infinite;
-}
-.karaoke-exit-btn {
-  background: linear-gradient(135deg, #e11d48, #f97316) !important;
-  border-color: #fde047 !important;
-  color: #ffffff !important;
-  box-shadow: 0 2px 8px rgba(225, 29, 72, 0.45);
+  animation: karaokeExitSoftBlink 2.6s ease-in-out infinite;
+  will-change: opacity, transform, box-shadow;
 }
 @keyframes prettyNoticePopIn {
   0% { opacity: 0; transform: scale(0.92) translateY(8px); }
@@ -653,7 +640,10 @@ tr.lyric-tts-row.karaoke-mode-active .lyric-sing-btn {
   background: linear-gradient(135deg, #eff6ff, #dbeafe) !important;
   color: #1d4ed8 !important;
 }
-tr.lyric-tts-row.karaoke-mode-active .lyric-clap-bar {
+.lyric-clap-bar {
+  display: none !important;
+}
+body.live-admin-verified tr.lyric-tts-row.karaoke-mode-active .lyric-clap-bar {
   display: flex !important;
   flex-wrap: wrap;
   align-items: center;
@@ -728,11 +718,95 @@ tr.lyric-tts-row.karaoke-mode-active .lyric-practice-bar .practice-lbl {
     box-shadow: none !important;
     animation: none !important;
   }
-  .karaoke-stage-banner, .lyric-clap-bar, .lyric-sing-btn { display: none !important; }
+  .karaoke-stage-banner, .lyric-clap-bar, .lyric-sing-btn, #study-tools-main-bar { display: none !important; }
+}
+/* Ver.1.54: Personal Study Tools (TTS playback & controls) Bulk Hide/Show — Default: Hidden */
+body.hide-study-tools .tts-ctrl-group,
+body.hide-study-tools .tts-btn,
+body.hide-study-tools .study-tools-only {
+  display: none !important;
+}
+#study-tools-main-bar {
+  max-width: 1020px;
+  margin: 10px auto 0 auto;
+  padding: 0 12px;
+}
+body.mode-tablet #study-tools-main-bar { max-width: 768px; }
+body.mode-phone #study-tools-main-bar { max-width: 100%; padding: 0 10px; }
+.study-tools-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+  transition: all 0.2s ease;
+}
+.study-tools-card.is-on {
+  border-color: #10b981;
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.16);
+}
+.study-tools-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 900;
+  background: #e2e8f0;
+  color: #334155;
+  white-space: nowrap;
+}
+.study-tools-card.is-on .study-tools-pill {
+  background: #059669;
+  color: #ffffff;
+}
+.study-tools-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 2px solid #059669;
+  background: linear-gradient(135deg, #059669, #0d9488);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.28);
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.study-tools-toggle-btn:active { transform: scale(0.97); }
+.study-tools-toggle-btn.is-on {
+  border-color: #475569;
+  background: linear-gradient(135deg, #334155, #1e293b);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
+}
+.reader-btn-study-off {
+  background: linear-gradient(135deg, #059669, #0d9488) !important;
+  border-color: #34d399 !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+.reader-btn-study-on {
+  background: linear-gradient(135deg, #047857, #0f766e) !important;
+  border-color: #6ee7b7 !important;
+  color: #fef08a !important;
+  font-weight: 900 !important;
 }
 </style>
 </head>
-<body class="mode-phone os-android">
+<body class="mode-phone os-android hide-study-tools">
 <div class="sticky-reader-bar no-print">
 <!-- Row 1: View Mode (Phone/Tablet/PC + Phone OS Android/iPhone) & Font Size (Bilingual KR/EN) -->
 <div class="bar-row">
@@ -750,6 +824,7 @@ tr.lyric-tts-row.karaoke-mode-active .lyric-practice-bar .practice-lbl {
 <button type="button" id="btn-open-party-guide" class="reader-btn" style="background:#d97706; border-color:#f59e0b; color:#ffffff;" onclick="openPartyGuideModal()" title="파티 소개 및 진행 가이드 보기 (View Party Guide)">🎉 파티소개 (Party Guide)</button>
 <button type="button" id="btn-open-level-check" class="reader-btn" style="background:#0284c7; border-color:#38bdf8; color:#ffffff;" onclick="openLevelCheckModal()" title="한국어 레벨 안내 및 개인별 레벨 체크 (Level Guide & Self-Check)">🌊 레벨체크 (Level Check)</button>
 <button type="button" id="btn-reset-level-badge" class="reader-btn" style="background:#334155; border-color:#64748b; color:#e2e8f0;" onclick="clearSavedLevelBadge()" title="상단 레벨 표시 초기화 (Reset Saved Level Display)">↺ 레벨초기화 (Reset Level)</button>
+<button type="button" id="btn-study-tools-bar" class="reader-btn reader-btn-study-off" onclick="toggleStudyToolsVisibility()" title="듣기·반복·음성/속도 제어 등 개인학습 버튼 일괄 표시/숨김 (Toggle Personal Study & Audio Buttons)">🎧 개인학습 OFF (켜기)</button>
 </div>
 <div class="bar-group">
 <span>🔤 글자크기 (Font Size):</span>
@@ -771,7 +846,7 @@ tr.lyric-tts-row.karaoke-mode-active .lyric-practice-bar .practice-lbl {
 
 <button type="button" id="btn-lang-all" class="reader-btn" onclick="showAllDisplayLangs()" title="모든 언어 표시 (Show All Languages)">전체 (All)</button>
 </div>
-<div class="bar-group">
+<div class="bar-group study-tools-only">
 <span>🗣️ 음성 (Voice):</span>
 <select id="tts-voice-select" class="reader-select" style="max-width:140px;" title="한국어 음성 선택 (Korean Voice)"></select>
 <span>⏱️ 속도 (Speed):</span>
@@ -786,8 +861,25 @@ tr.lyric-tts-row.karaoke-mode-active .lyric-practice-bar .practice-lbl {
 </div>
 </div>
 </div>
+<!-- Ver.1.54: Prominent Main Personal Study Buttons Toggle & Status Banner (Default: Hidden) -->
+<div id="study-tools-main-bar" class="no-print">
+<div id="study-tools-card" class="study-tools-card">
+<div style="display:flex; flex-direction:column; gap:3px; min-width:0; flex:1 1 240px;">
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<span id="study-tools-status-badge" class="study-tools-pill">🧼 개인학습 버튼 숨김 (Study Tools: OFF)</span>
+<span style="font-size:11.5px; font-weight:800; color:#1e293b;">듣기(🔊▶) · 반복(🔁) · 음성/속도 제어</span>
+</div>
+<div id="study-tools-status-desc" style="font-size:11.5px; color:#475569; line-height:1.45;">
+깔끔한 파티 화면입니다. 혼자 듣기·발음 연습이 필요할 때 오른쪽 버튼을 눌러 개인학습 버튼을 켜세요. <span style="color:#64748b;">(Clean Party View · Tap button to show self-study audio controls)</span>
+</div>
+</div>
+<button type="button" id="btn-study-tools-main" class="study-tools-toggle-btn" onclick="toggleStudyToolsVisibility()">
+🎧 개인학습 버튼 표시 (Show Study)
+</button>
+</div>
+</div>
 <!-- Top Device-Specific TTS Engine Installation Guide -->
-<div id="tts-install-guide-wrap" class="no-print" style="max-width:860px; margin:10px auto 0 auto; padding:0 12px;">
+<div id="tts-install-guide-wrap" class="no-print study-tools-only" style="max-width:860px; margin:10px auto 0 auto; padding:0 12px;">
 <div style="background:#f0fdfa; border:1px solid #5eead4; border-left:5px solid #0d9488; border-radius:10px; overflow:hidden; font-size:12px;">
 <button type="button" onclick="toggleTtsGuideBox()" style="width:100%; display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 12px; background:transparent; border:none; color:#115e59; font-weight:800; font-size:12px; cursor:pointer; text-align:left; -webkit-appearance:none;">
 <span>🔊 기기별 TTS 음성 엔진 설치 방법 안내 (How to Install TTS Voices: iPhone / Android / PC)</span>
@@ -1253,6 +1345,36 @@ style="background:#0284c7; color:#ffffff; border:none; border-radius:999px; padd
 </div>
 </div>
 </div>
+<!-- Duplicate Member Name Detailed Yes/No Selection Modal -->
+<div id="live-dup-name-modal" class="no-print" onclick="if(event.target===this) closeDuplicateNameModal()"
+style="display:none; position:fixed; inset:0; z-index:10025; background:rgba(15,23,42,0.68); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); padding:14px; align-items:center; justify-content:center;">
+<div class="pretty-notice-card" style="background:#ffffff; color:#1e293b; width:100%; max-width:460px; border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(15,23,42,0.42); border:1px solid #cbd5e1;">
+<div style="background:linear-gradient(135deg,#d97706,#ea580c); color:#ffffff; padding:14px 17px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+<div>
+<div style="font-size:15px; font-weight:900;">⚠️ 동일한 이름이 이미 등록되어 있습니다</div>
+<div style="font-size:11px; color:#ffedd5; font-weight:700; margin-top:2px;">Duplicate Name Found · Please Choose Yes or No</div>
+</div>
+<button type="button" onclick="closeDuplicateNameModal()" style="background:rgba(255,255,255,0.2); color:#ffffff; border:1px solid rgba(255,255,255,0.35); border-radius:999px; width:30px; height:30px; font-size:13px; font-weight:900; cursor:pointer; flex-shrink:0; -webkit-appearance:none; touch-action:manipulation;">✕</button>
+</div>
+<div style="padding:15px 17px 17px 17px; font-size:12.5px; line-height:1.55;">
+<div id="dup-name-question-kr" style="font-size:14px; font-weight:900; color:#0f172a; margin-bottom:4px;"></div>
+<div id="dup-name-question-en" style="font-size:11.5px; font-weight:700; color:#475569; margin-bottom:12px;"></div>
+<div style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;">
+<button type="button" onclick="confirmDuplicateNameChoice('yes')" style="text-align:left; width:100%; padding:11px 13px; border-radius:14px; border:2px solid #16a34a; background:linear-gradient(135deg,#f0fdf4,#dcfce7); color:#14532d; cursor:pointer; -webkit-appearance:none; touch-action:manipulation; box-shadow:0 2px 8px rgba(22,163,74,0.14);">
+<div id="dup-yes-title" style="font-size:13px; font-weight:900; color:#15803d; margin-bottom:4px;"></div>
+<div id="dup-yes-desc" style="font-size:11.5px; font-weight:700; color:#166534; line-height:1.5;"></div>
+</button>
+<button type="button" onclick="confirmDuplicateNameChoice('no')" style="text-align:left; width:100%; padding:11px 13px; border-radius:14px; border:2px solid #2563eb; background:linear-gradient(135deg,#eff6ff,#dbeafe); color:#1e3a8a; cursor:pointer; -webkit-appearance:none; touch-action:manipulation; box-shadow:0 2px 8px rgba(37,99,235,0.14);">
+<div id="dup-no-title" style="font-size:13px; font-weight:900; color:#1d4ed8; margin-bottom:4px;"></div>
+<div id="dup-no-desc" style="font-size:11.5px; font-weight:700; color:#1e40af; line-height:1.5;"></div>
+</button>
+</div>
+<button type="button" onclick="closeDuplicateNameModal()" style="width:100%; padding:8px 12px; border-radius:10px; border:1px solid #cbd5e1; background:#f8fafc; color:#475569; font-size:12px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+✕ 취소 — 이름 다시 입력하기 (Cancel &amp; Edit Name)
+</button>
+</div>
+</div>
+</div>
 <!-- Pretty Bilingual Party Status & Permission Notice Modal -->
 <div id="live-pretty-notice-modal" class="no-print" onclick="if(event.target===this) closePrettyNoticeModal()"
 style="display:none; position:fixed; inset:0; z-index:10020; background:rgba(15,23,42,0.62); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); padding:16px; align-items:center; justify-content:center;">
@@ -1350,62 +1472,50 @@ style="flex:1; padding:8px 10px; border-radius:9px; border:1.5px solid #ec4899; 
 
 <div style="margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:7px;">
 
-<a href="https://youtu.be/VBS6o29bJns?si=H3JDShR5Rz9VVsOL" target="_blank" class="sheet-pill-badge" style="display:inline-flex; align-items:center; gap:4px; background:#dc2626; color:#ffffff; text-decoration:none; font-size:12px; font-weight:700; padding:6px 14px; border-radius:999px; box-shadow:0 1px 3px rgba(220,38,38,0.28);">
+<a id="yt-main-play-link" href="https://youtu.be/VBS6o29bJns?si=H3JDShR5Rz9VVsOL" target="_blank" rel="noopener" onclick="return onMainYoutubeBtnClick(event, 'main')" class="sheet-pill-badge" style="display:inline-flex; align-items:center; gap:4px; background:#dc2626; color:#ffffff; text-decoration:none; font-size:12px; font-weight:700; padding:6px 14px; border-radius:999px; box-shadow:0 1px 3px rgba(220,38,38,0.28); cursor:pointer;">
 ▶ 학습곡 YouTube 듣기 (Study Song)
 </a>
-<button type="button" onclick="toggleOverseasYtBypass('main')" class="no-print" style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:#1e293b;color:#ffffff;border:none;font-weight:700;font-size:11.5px;cursor:pointer;-webkit-appearance:none;touch-action:manipulation;">
-🌐 해외 우회 (Bypass)
+<select id="yt-main-open-mode" class="no-print" onchange="onYtMainOpenModeChange(this.value)" title="학습곡 YouTube 버튼 재생 방식 선택 (기본: 새창 열기 / Select YouTube playback mode)" style="padding:5px 9px; border-radius:999px; border:1.5px solid #fca5a5; background:#fff1f2; color:#991b1b; font-size:11px; font-weight:800; cursor:pointer; -webkit-appearance:menulist;">
+<option value="newtab" selected>↗️ 새창 열기 (New Tab)</option>
+<option value="embed">📺 화면내 재생 (In-Page)</option>
+</select>
+<button type="button" onclick="toggleOverseasYtBypass('main')" class="no-print" style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:#1e293b;color:#ffffff;border:none;font-weight:700;font-size:11.5px;cursor:pointer;-webkit-appearance:none;touch-action:manipulation;" title="지역 제한·오류 시 화면내 우회 임베드(nocookie) 재생 (Play inline via region-bypass embed)">
+🌐 해외 우회 재생 (Region-Bypass)
 </button>
 
 
-<label class="no-print" style="display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:#f8fafc;color:#1e293b;border:1.5px solid #cbd5e1;font-size:11.5px;font-weight:800;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;" title="체크하면 HTML 창을 내리거나 다른 탭·앱으로 전환해도 해외 우회 재생 음악이 계속 재생됩니다 (기본: 미체크 / Default: Unchecked)">
-<input type="checkbox" id="yt-bypass-bg-play-chk" onchange="onYtBypassBgPlayToggle(this.checked)" style="width:14px;height:14px;accent-color:#4f46e5;cursor:pointer;margin:0;" />
-<span>창이 바뀌어도 계속재생 (Keep Playing)</span>
-</label>
 </div>
 
-<div id="yt-overseas-bypass-panel" class="no-print" style="display:none;width:100%;margin-top:8px;padding:11px 13px;border-radius:12px;background:#0f172a;color:#f8fafc;border:1px solid #334155;text-align:left;">
+<div id="yt-overseas-bypass-panel" class="no-print" style="display:none;width:100%;margin-top:8px;padding:10px 12px;border-radius:12px;background:#0f172a;color:#f8fafc;border:1px solid #334155;text-align:left;box-sizing:border-box;">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-<span id="yt-bypass-title" style="font-size:12.5px;font-weight:800;color:#fde047;">🌐 해외 시청 우회 플레이어 (Overseas Bypass Player)</span>
-<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-<label style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#1e293b;color:#e2e8f0;border:1px solid #475569;font-size:11px;font-weight:800;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;" title="HTML 창을 내리거나 다른 탭으로 전환해도 계속 재생 (기본: 미체크)">
-<input type="checkbox" id="yt-bypass-bg-play-panel-chk" onchange="onYtBypassBgPlayToggle(this.checked)" style="width:13px;height:13px;accent-color:#34d399;cursor:pointer;margin:0;" />
-<span>창이 바뀌어도 계속재생</span>
-</label>
-<button type="button" onclick="openYtBypassPopoutWindow()" style="padding:4px 9px;border-radius:6px;background:#0f766e;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;-webkit-appearance:none;touch-action:manipulation;" title="별도의 작은 미니 플레이어 창으로 분리해 창을 내려도 계속 재생 (Detach mini-player window)">🪟 미니창 분리 (Pop-out)</button>
-<a id="yt-bypass-search-link" href="#" target="_blank" rel="noopener" style="padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:11px;font-weight:700;">🔍 제목 검색 (Search Title)</a>
-<button type="button" id="yt-bypass-copy-title-btn" onclick="copyYtBypassTitle(this)" style="padding:4px 10px;border-radius:6px;background:#4f46e5;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;-webkit-appearance:none;touch-action:manipulation;" title="현재 곡 제목과 가수명을 복사합니다 (Copy Song Title &amp; Artist)">📋 제목 복사 (Copy Title)</button>
-<button type="button" onclick="toggleOverseasYtBypass()" style="padding:4px 10px;border-radius:6px;background:#334155;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;-webkit-appearance:none;touch-action:manipulation;">✕ 닫기 (Close)</button>
+<span id="yt-bypass-title" style="font-size:12.5px;font-weight:800;color:#fde047;">🌐 해외 우회 재생 (Region-Bypass Player)</span>
+<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+<a id="yt-bypass-search-link" href="#" target="_blank" rel="noopener" style="padding:4px 9px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:11px;font-weight:700;">🔍 제목 검색 (Search Title)</a>
+<button type="button" id="yt-bypass-copy-title-btn" onclick="copyYtBypassTitle(this)" style="padding:4px 9px;border-radius:6px;background:#4f46e5;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;-webkit-appearance:none;touch-action:manipulation;" title="현재 곡 제목과 가수명을 복사합니다 (Copy Song Title &amp; Artist)">📋 제목 복사 (Copy Title)</button>
+<button type="button" id="yt-bypass-guide-toggle-btn" onclick="toggleYtBypassDetailGuide()" style="padding:4px 9px;border-radius:6px;background:#d97706;color:#fff;border:none;font-size:11px;font-weight:800;cursor:pointer;-webkit-appearance:none;touch-action:manipulation;">📖 상세안내 보기 ▾</button>
+<button type="button" onclick="toggleOverseasYtBypass()" style="padding:4px 9px;border-radius:6px;background:#334155;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;-webkit-appearance:none;touch-action:manipulation;">✕ 닫기</button>
 </div>
 </div>
 <div id="yt-bypass-frame-wrap" style="position:relative;width:100%;padding-top:56.25%;background:#020617;border-radius:8px;overflow:hidden;"></div>
-<div id="yt-bypass-bg-status" style="margin-top:8px;padding:6px 10px;border-radius:8px;background:rgba(148,163,184,0.14);border:1px solid #475569;font-size:11px;font-weight:700;color:#cbd5e1;line-height:1.45;">
-⏸️ 기본 모드 (미체크) · 창을 내리거나 다른 탭으로 이동하면 일시정지됩니다 (Default: Pauses when window hidden)
-</div>
-<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#1e293b;border:1px solid #334155;font-size:11.5px;color:#e2e8f0;line-height:1.6;">
+<div id="yt-bypass-detail-guide" style="display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:#1e293b;border:1px solid #334155;font-size:11.5px;color:#e2e8f0;line-height:1.6;">
 <div style="font-weight:900;color:#fde047;margin-bottom:6px;font-size:12px;">
-📖 지역 제한·차단 시 구체적 해결 방법 (How to Fix Region-Blocked / Playback Errors)
+📖 지역 제한·차단 시 상세 해결 안내 (How to Fix Region-Blocked / Playback Errors)
 </div>
 <div style="display:flex;flex-direction:column;gap:6px;">
 <div style="padding:6px 9px;border-radius:8px;background:rgba(15,23,42,0.75);border-left:3px solid #38bdf8;">
-<div style="font-weight:800;color:#7dd3fc;">1️⃣ nocookie 임베드 재생 (현재 화면 · Step 1: Use nocookie Embed)</div>
-<div>• 일반 YouTube 링크에서 앱 오류·로그인 요구·일부 차단이 발생할 때, 먼저 위 플레이어의 <strong>▶ 재생 버튼</strong>을 눌러 <code>youtube-nocookie.com</code> 전용 임베드로 페이지 안에서 바로 들어보세요.</div>
-<div style="color:#94a3b8;font-size:10.5px;">This player uses YouTube's official privacy-enhanced embed (<code>youtube-nocookie.com</code>). Tap ▶ above first to play directly inside this page.</div>
+<div style="font-weight:800;color:#7dd3fc;">1️⃣ nocookie 화면내 우회 재생 (Step 1: Inline nocookie Embed)</div>
+<div>• 일반 YouTube 링크에서 앱 오류·로그인 요구·일부 차단이 발생할 때, <strong>[🌐 해외 우회 재생]</strong>을 눌러 위 플레이어의 <strong>▶ 재생 버튼</strong>으로 페이지 안에서 바로 들어보세요.</div>
+<div style="color:#94a3b8;font-size:10.5px;">Uses YouTube's privacy-enhanced embed (<code>youtube-nocookie.com</code>) directly inside this page.</div>
 </div>
 <div style="padding:6px 9px;border-radius:8px;background:rgba(15,23,42,0.75);border-left:3px solid #60a5fa;">
 <div style="font-weight:800;color:#93c5fd;">2️⃣ [🔍 제목 검색] / [📋 제목 복사]로 대체 영상 찾기 (Step 2: Search or Copy Title)</div>
-<div>• <em>"업로더가 해당 국가에서 시청할 수 없도록 설정했습니다"</em> 또는 <em>"퍼가기 금지"</em>가 뜨면, 위 <strong>[🔍 제목 검색 (Search Title)]</strong> 또는 <strong>[📋 제목 복사 (Copy Title)]</strong>로 YouTube 앱에 붙여넣어 <strong>공식 음원(Topic) · 가사 영상(Lyrics) · 라이브(Live)</strong> 중 내 지역에서 열리는 영상을 재생하세요.</div>
-<div style="color:#94a3b8;font-size:10.5px;">If blocked by country or embedding rules, tap <strong>[🔍 Search Title]</strong> or <strong>[📋 Copy Title]</strong> to paste into the YouTube app and pick an available Topic, Lyrics, or Live upload.</div>
+<div>• <em>"해당 국가에서 시청 불가"</em> 또는 <em>"퍼가기 금지"</em>가 뜨면, 위 <strong>[🔍 제목 검색]</strong> 또는 <strong>[📋 제목 복사]</strong>로 YouTube 앱에 붙여넣어 <strong>공식 음원(Topic) · 가사(Lyrics) · 라이브(Live)</strong> 중 내 지역에서 열리는 영상을 재생하세요.</div>
+<div style="color:#94a3b8;font-size:10.5px;">If blocked by country/embed rules, use <strong>[Search Title]</strong> or <strong>[Copy Title]</strong> and pick an available Topic, Lyrics, or Live upload.</div>
 </div>
 <div style="padding:6px 9px;border-radius:8px;background:rgba(15,23,42,0.75);border-left:3px solid #a78bfa;">
 <div style="font-weight:800;color:#c4b5fd;">3️⃣ VPN 켜고 새로고침 (Step 3: Enable VPN &amp; Reload)</div>
-<div>• 국가 전체에서 음원이 차단된 경우, 기기에서 <strong>VPN 앱</strong>(예: 한국·미국·일본 등 재생 허용 서버)을 켠 뒤 페이지를 새로고침하거나 <strong>[🌐 해외 우회 (Bypass)]</strong> 버튼을 다시 눌러 시청하세요.</div>
-<div style="color:#94a3b8;font-size:10.5px;">If the track is blocked nationwide, turn on a <strong>VPN app</strong> (e.g., Korea / US / Japan server), then reload this page or tap <strong>[🌐 Bypass]</strong> again.</div>
-</div>
-<div style="padding:6px 9px;border-radius:8px;background:rgba(15,23,42,0.75);border-left:3px solid #34d399;">
-<div style="font-weight:800;color:#6ee7b7;">4️⃣ 창이 바뀌어도 계속재생 (Step 4: Keep Playing When Switching Windows)</div>
-<div>• <strong>[창이 바뀌어도 계속재생]</strong>을 체크하면 HTML 창을 내리거나 다른 탭을 볼 때도 음악이 멈추지 않도록 유지합니다. PC에서는 <strong>[🪟 미니창 분리]</strong>로 별도 창 재생이 가능하며, 모바일에서 화면 전환 시 멈추면 알림창·제어센터의 <strong>▶</strong> 버튼을 누르거나 브라우저 <strong>'데스크톱 사이트'</strong> 모드를 켜 주세요.</div>
-<div style="color:#94a3b8;font-size:10.5px;">Check <strong>[Keep Playing]</strong> to keep audio playing when minimizing or switching tabs. On PC you can also use <strong>[Pop-out]</strong>; on mobile, tap ▶ in notifications/Control Center or enable "Desktop site" if the OS pauses playback.</div>
+<div>• 국가 전체에서 음원이 차단된 경우, 기기에서 <strong>VPN 앱</strong>(한국·미국·일본 등 허용 서버)을 켠 뒤 새로고침하거나 <strong>[🌐 해외 우회 재생]</strong>을 다시 눌러 시청하세요.</div>
+<div style="color:#94a3b8;font-size:10.5px;">If blocked nationwide, turn on a VPN (e.g., Korea / US / Japan server) and reload.</div>
 </div>
 </div>
 </div>
@@ -1706,7 +1816,7 @@ style="padding:6px 12px; border-radius:8px; border:none; background:#7e22ce; col
 <div class="doc-section-header" data-pdf-section-header="lyrics" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:15px;">
 <span>🎶 본문. 행별 다국어 가사 (Lyrics Translation Part · KR 강조 → EN / ID / JP)</span>
 
-<span class="no-print" style="display:inline-flex; gap:4px; align-items:center; flex-wrap:wrap;">
+<span class="no-print study-tools-only" style="display:inline-flex; gap:4px; align-items:center; flex-wrap:wrap;">
 <button type="button" onclick="speakAllLyricsMultilingual()" class="tts-btn" style="background:#4f46e5; color:#ffffff; border:1px solid #4338ca; border-radius:999px; padding:2px 9px; font-size:11px; font-weight:800; cursor:pointer;" title="각 언어별 원어민 발음으로 전체 듣기 (Listen All Languages)">🔊 전체 듣기 (All)</button>
 <button type="button" onclick="speakLyricsByLang('ko-KR')" class="tts-btn" style="background:#eef2ff; color:#3730a3; border:1px solid #c7d2fe; border-radius:999px; padding:2px 8px; font-size:11px; font-weight:700; cursor:pointer;">🔊 KR</button>
 <button type="button" data-lang="en" onclick="speakLyricsByLang('en-US')" class="tts-btn" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; border-radius:999px; padding:2px 8px; font-size:11px; font-weight:700; cursor:pointer;">🔊 EN</button>
@@ -1737,7 +1847,6 @@ style="padding:6px 12px; border-radius:8px; border:none; background:#7e22ce; col
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #1 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="1" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">지친 하루가 가고 달빛 아래 두 사람. 하나의 그림자<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="지친 하루가 가고 달빛 아래 두 사람. 하나의 그림자" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="지친 하루가 가고 달빛 아래 두 사람. 하나의 그림자" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -1771,7 +1880,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="1" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="1" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="1" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="1" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="1">준비됨 (Ready)</span>
@@ -1817,7 +1926,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #2 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="2" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">눈 감으면 잡힐 듯 아련한 행복이 아직 저기 있는데<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="눈 감으면 잡힐 듯 아련한 행복이 아직 저기 있는데" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="눈 감으면 잡힐 듯 아련한 행복이 아직 저기 있는데" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -1851,7 +1959,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="2" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="2" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="2" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="2" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="2">준비됨 (Ready)</span>
@@ -1897,7 +2005,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #3 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="3" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">상처 입은 마음은 너의 꿈마저 그늘을 드리워도<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="상처 입은 마음은 너의 꿈마저 그늘을 드리워도" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="상처 입은 마음은 너의 꿈마저 그늘을 드리워도" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -1931,7 +2038,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="3" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="3" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="3" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="3" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="3">준비됨 (Ready)</span>
@@ -1977,7 +2084,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #4 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="4" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">기억해줘 아프도록 사랑하는 사람이 곁에 있다는 걸<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="기억해줘 아프도록 사랑하는 사람이 곁에 있다는 걸" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="기억해줘 아프도록 사랑하는 사람이 곁에 있다는 걸" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2011,7 +2117,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="4" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="4" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="4" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="4" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="4">준비됨 (Ready)</span>
@@ -2057,7 +2163,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #5 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="5" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">때로는 이 길이 멀게만 보여도<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="때로는 이 길이 멀게만 보여도" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="때로는 이 길이 멀게만 보여도" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2091,7 +2196,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="5" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="5" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="5" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="5" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="5">준비됨 (Ready)</span>
@@ -2137,7 +2242,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #6 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="6" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">서글픈 마음에 눈물이 흘러도<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="서글픈 마음에 눈물이 흘러도" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="서글픈 마음에 눈물이 흘러도" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2171,7 +2275,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="6" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="6" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="6" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="6" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="6">준비됨 (Ready)</span>
@@ -2217,7 +2321,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #7 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="7" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">모든 일이 추억이 될 때까지<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="모든 일이 추억이 될 때까지" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="모든 일이 추억이 될 때까지" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2251,7 +2354,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="7" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="7" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="7" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="7" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="7">준비됨 (Ready)</span>
@@ -2297,7 +2400,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #8 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="8" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">우리 두사람 서로의 쉴 곳이 되어주리<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="우리 두사람 서로의 쉴 곳이 되어주리" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="우리 두사람 서로의 쉴 곳이 되어주리" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2331,7 +2433,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="8" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="8" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="8" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="8" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="8">준비됨 (Ready)</span>
@@ -2377,7 +2479,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #9 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="9" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">너와 함께 걸을 때 어디로 가야 할지 길이 보이지 않을 때<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="너와 함께 걸을 때 어디로 가야 할지 길이 보이지 않을 때" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="너와 함께 걸을 때 어디로 가야 할지 길이 보이지 않을 때" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2411,7 +2512,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="9" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="9" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="9" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="9" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="9">준비됨 (Ready)</span>
@@ -2457,7 +2558,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #10 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="10" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">기억할게 너 하나만으로 눈이 부시던 그 날의 세상을<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="기억할게 너 하나만으로 눈이 부시던 그 날의 세상을" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="기억할게 너 하나만으로 눈이 부시던 그 날의 세상을" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2491,7 +2591,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="10" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="10" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="10" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="10" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="10">준비됨 (Ready)</span>
@@ -2537,7 +2637,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #11 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="11" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">여전히<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="여전히" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="여전히" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2571,7 +2670,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="11" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="11" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="11" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="11" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="11">준비됨 (Ready)</span>
@@ -2617,7 +2716,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #12 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="12" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">서툴고 또 부족하지만 언제까지나 네 곁에 있을게<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="서툴고 또 부족하지만 언제까지나 네 곁에 있을게" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="서툴고 또 부족하지만 언제까지나 네 곁에 있을게" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2651,7 +2749,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="12" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="12" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="12" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="12" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="12">준비됨 (Ready)</span>
@@ -2697,7 +2795,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #13 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="13" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">캄캄한 밤 길을 잃고 헤매도 우리 두사람. 서로의 등불이 되어주리<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="캄캄한 밤 길을 잃고 헤매도 우리 두사람. 서로의 등불이 되어주리" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="캄캄한 밤 길을 잃고 헤매도 우리 두사람. 서로의 등불이 되어주리" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2731,7 +2828,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="13" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="13" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="13" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="13" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="13">준비됨 (Ready)</span>
@@ -2777,7 +2874,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #14 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="14" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">먼 훗날 무지개 저 너머에 우리가 찾던 꿈<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="먼 훗날 무지개 저 너머에 우리가 찾던 꿈" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="먼 훗날 무지개 저 너머에 우리가 찾던 꿈" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2811,7 +2907,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="14" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="14" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="14" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="14" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="14">준비됨 (Ready)</span>
@@ -2857,7 +2953,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #15 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="15" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">거기 없다 해도 그대와 나 함께 보내는 지금 이 시간들이 내겐 그보다 더 소중한 걸<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="거기 없다 해도 그대와 나 함께 보내는 지금 이 시간들이 내겐 그보다 더 소중한 걸" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="거기 없다 해도 그대와 나 함께 보내는 지금 이 시간들이 내겐 그보다 더 소중한 걸" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -2891,7 +2986,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="15" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="15" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="15" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="15" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="15">준비됨 (Ready)</span>
@@ -2937,7 +3032,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #16 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="16" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">때로는 이 길이 멀게만 보여도<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="때로는 이 길이 멀게만 보여도" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="때로는 이 길이 멀게만 보여도" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div class="sheet-repeat-wrap"><span class="sheet-repeat-badge">🔁 #5행 반복 (Repeat #5)</span></div>
@@ -2966,7 +3060,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="16" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="16" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="16" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="16" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="16">준비됨 (Ready)</span>
@@ -3012,7 +3106,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #17 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="17" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">서글픈 마음에 눈물이 흘러도<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="서글픈 마음에 눈물이 흘러도" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="서글픈 마음에 눈물이 흘러도" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div class="sheet-repeat-wrap"><span class="sheet-repeat-badge">🔁 #6행 반복 (Repeat #6)</span></div>
@@ -3041,7 +3134,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="17" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="17" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="17" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="17" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="17">준비됨 (Ready)</span>
@@ -3087,7 +3180,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #18 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="18" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">모든 일이 추억이 될 때까지<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="모든 일이 추억이 될 때까지" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="모든 일이 추억이 될 때까지" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div class="sheet-repeat-wrap"><span class="sheet-repeat-badge">🔁 #7행 반복 (Repeat #7)</span></div>
@@ -3116,7 +3208,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="18" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="18" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="18" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="18" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="18">준비됨 (Ready)</span>
@@ -3162,7 +3254,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #19 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="19" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">우리 두 사람 서로의 쉴 곳이 되어<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="우리 두 사람 서로의 쉴 곳이 되어" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="우리 두 사람 서로의 쉴 곳이 되어" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -3196,7 +3287,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="19" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="19" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="19" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="19" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="19">준비됨 (Ready)</span>
@@ -3242,7 +3333,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #20 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="20" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">서툴고 또 부족하지만 언제까지나 네 곁에 있을게<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="서툴고 또 부족하지만 언제까지나 네 곁에 있을게" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="서툴고 또 부족하지만 언제까지나 네 곁에 있을게" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div class="sheet-repeat-wrap"><span class="sheet-repeat-badge">🔁 #12행 반복 (Repeat #12)</span></div>
@@ -3271,7 +3361,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="20" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="20" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="20" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="20" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="20">준비됨 (Ready)</span>
@@ -3317,7 +3407,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #21 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="21" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">모진 바람 또 다시 불어와도<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="모진 바람 또 다시 불어와도" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="모진 바람 또 다시 불어와도" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -3351,7 +3440,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="21" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="21" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="21" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="21" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="21">준비됨 (Ready)</span>
@@ -3397,7 +3486,6 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <span class="karaoke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <span class="karaoke-stage-title">✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #22 · Sing Along!) ✨</span>
 </div>
-<button type="button" class="karaoke-exit-btn" data-line-no="22" onclick="toggleKaraokeSingMode(this)" title="노래방 모드 종료 (Exit Karaoke Mode)">🛑 노래방 모드 종료 (Exit Karaoke)</button>
 </div>
 
 <div class="lyric-primary-line" style="font-weight:800; font-size:1.05em; color:#0f172a; line-height:1.35;">우리 두사람 저 거친 세월을 지나가리<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="우리 두사람 저 거친 세월을 지나가리" data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="한국어 듣기 (Listen KR) (재생/Play)">🔊▶</button><button type="button" data-tts-text="우리 두사람 저 거친 세월을 지나가리" data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
@@ -3431,7 +3519,7 @@ title="노래방 모드 켜기/끄기 (Toggle Karaoke Stage Mode)">
 <span class="presenter-status-badge" data-line-no="22" style="font-size:11px; font-weight:700; color:#059669;"></span>
 </div>
 <div class="lyric-clap-bar no-print" data-line-no="22" style="display:none;">
-<span class="lyric-clap-label">👏 박수·환호 응원 (Applause):</span>
+<span class="lyric-clap-label">👑 👏 박수·환호 응원 (Admin Only · Applause):</span>
 <button type="button" class="lyric-clap-play-btn" data-line-no="22" onclick="playKaraokeClap(this)" title="환호·박수 소리 재생 (Play Applause)">👏 박수 재생 (Play Clap)</button>
 <button type="button" class="lyric-clap-stop-btn" data-line-no="22" onclick="stopKaraokeClap(this)" disabled title="박수 소리 정지 (Stop Applause)">⏹️ 박수 정지 (Stop)</button>
 <span class="lyric-clap-status" data-line-no="22">준비됨 (Ready)</span>
@@ -3473,7 +3561,7 @@ title="학습 기록 삭제 (Clear Study Notes)">✕</button>
 <div class="doc-section-header" data-pdf-section-header="vocab" data-pdf-appendix="true" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:15px;">
 <span>📖 부록 1. 핵심단어 및 표현 (Appendix 1: Key Words &amp; Expressions)</span>
 
-<span class="no-print" style="display:inline-flex; gap:5px; align-items:center; flex-wrap:wrap;">
+<span class="no-print study-tools-only" style="display:inline-flex; gap:5px; align-items:center; flex-wrap:wrap;">
 <button type="button" onclick="speakVocabByLang('ko-KR')" class="tts-btn" style="background:#eef2ff; color:#3730a3; border:1px solid #c7d2fe; border-radius:999px; padding:2px 8px; font-size:11px; font-weight:700; cursor:pointer;">🔊 KR 전체 (All KR)</button>
 <button type="button" onclick="speakVocabByLang('en-US')" class="tts-btn" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; border-radius:999px; padding:2px 8px; font-size:11px; font-weight:700; cursor:pointer;">🔊 EN 전체 (All EN)</button>
 <button type="button" onclick="stopAllSpeech()" class="tts-btn" style="background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 8px; font-size:11px; font-weight:700; cursor:pointer;">⏹️ 중지 (Stop)</button>
@@ -3831,16 +3919,16 @@ Attach '-던' directly to the stem of verbs or adjectives regardless of final co
 </select>
 </div>
 <div class="att-rule-box" data-pdf-keep-with-next="true" style="font-size:11.5px; font-weight:700; color:#4338ca; background:#eef2ff; border:1px solid #c7d2fe; border-radius:8px; padding:6px 10px; margin-bottom:10px;">
-📌 [한국어 (Korean)] 출석률 랭킹은 73번째 노래(No.073)부터 별도 집계됩니다 · 출석 미입력(0명) 곡 제외. (KR ranking from Song #073)
+📌 [인도네시아어 (Indonesian)] 출석률 랭킹은 1번째 노래(No.001)부터 별도 집계됩니다 · 출석 미입력(0명) 곡 제외. (ID ranking from Song #001)
 </div>
 <div class="print-block att-podium-grid" data-pdf-atomic="att-podium" style="display:grid; grid-template-columns:repeat(1, 1fr); gap:10px; margin-bottom:10px; break-inside:avoid; page-break-inside:avoid;">
 
 <div style="display:flex; align-items:center; gap:10px; padding:10px; border-radius:10px; background:#fffbeb; border:1px solid #fcd34d;">
-<img src="data:image/png;base64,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" style="width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid #ffffff;" />
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEoUlEQVR4AeyZW4jUVhjH/yeZzOzsusLaC9aullqsUESKbaG7fWgrLVJoqyKCN3xQ0DfBFx/0QXxQ0SffvKOgqKAoCiqCCiKKCLoqIl5RvKAieN3Zy0xmjucsZnEmWeLGZL4kfsMcknxnzvmS348vySRGYRskNzoGBvhDSoAFkOIHWAALICZAnJ4rgAUQEyBOzxXAAogJEKfnCmABBARilJIrgFgGC2ABxASI03MFsABiAsTpuQJYADEB4vRcASyAmABxeq6AT0cA8ZHGND1XALEYFsACiAkQp+cKYAHEBIjTcwWwAGICxOm5AlgAMQHi9FwBEQvwm54F+BGKuJ8FRAzYb3oW4Eco4v5YCsi2b0TD5Mv+7f8O5CbuhzVhJcyvJkaMKprpYylANH8Ho2W8fxv2I8xRU2GNX4rcpOPIz3qO3J/7YA7/IxpaEcwaSwHBjlNAZFtgfjMNub+PIvf7boim1mBT1XFUigS8R81sgPntDDRMOgnz63/e64jfajoFvOMsho5Btn1TrCUkSkD53l4UT8/tb6Urq1B5dg6wu94hdy/0acj6aTXE0O/dnTGIJEqALL2GfWdHfytdXIaew23oPjAW5bt7gHKPJ1KjZRysHxZ59lEHEyVgIFiy8BC9p2ai1LEcsvgKQM1HmDBb/4Xxxa81HfSbBv0uhLcHpatrUX5wEJBl16SicQTMUVNccepAqgRomPb19dAVodermmHB/LK9KhSHjdQJ0Bdl3bzgiqaRMD7/xauLLJY6AZpk5eU1dUHu1avVTf1RM9StaXWQdiuVAuSb2+oy4L4jEmYWorGVlnhN9nQK6H4C2J01h6o21d0QrCFqJT7fVAqID17/PWEB/owi/QULiBSv/+SpFCDyw4GMx7leSqBi+1Op4y+M8HLFZyZ9p6PveGr3SFaKkJ13a8Ok26kUYKg3ZVDvBFxk1XOiSuc9V5gykDoB+rGz+GyCYipUq/7Kwn1Unp6uDhJvpU6ANXYhjObRbqyygsrzDnecOJIqAfr1o34VCfXgrZar7HmmnpQerg2Tb6dGQGbMfGR/26IeNYzwgCrVqecUyo+OevTRhhItQDS1whq3BA3/XUC2bcMA8AH9eNq+sZGW9ADZEyUgM3oW8rNf97XGOQXkp9+H9fMaGPqia2Q8D1EWX0K/Oy4/PunZTx1MlACYeQirua8h06jYue90VLD/K0tvYF9bB/vGhv5Y3FaSJWAQ9PRpp3R+MUqXVgxiVP1/mjoBsvgC9q1t6DnSppZbIyf6sQkSLkA927ELfRfZ8oNDKJ5dgO5dw1A8M68v9rFw6jE+lgJ6j/2Fru3iA5qBrp1D0L13JHpPTIZ9c3M9mIWaI5YCQj3CmE/GAogFsQAWQEyAOD1XAAsgJkCcniuABRATIE6fzAoghhZmehYQJs0Ac7GAANDCHMICwqQZYC4WEABamENYQJg0A8zFAgJAC3MICwiTZoC5WEAAaGEOYQFh0gwwFwsIAC3MIYMQEGZansshwAIcEkRLFkAE3knLAhwSREsWQATeScsCHBJESxZABN5JywIcEkRLFkAE3knLAhwSREsW4AM+6u63AAAA//+r/KKMAAAABklEQVQDAN2l6/C92E2aAAAAAElFTkSuQmCC" style="width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid #ffffff;" />
 <div>
 <div style="font-size:11px; font-weight:800; color:#3b5bdb;">🥇 공동 1위</div>
-<div style="font-size:14px; font-weight:800; color:#0f172a;">Sharon</div>
-<div style="font-size:11px; color:#475569;">출석 (Attended) 2/2 (<strong>100%</strong>) · 가입 (Joined) 2025-02-09</div>
+<div style="font-size:14px; font-weight:800; color:#0f172a;">Dee</div>
+<div style="font-size:11px; color:#475569;">출석 (Attended) 2/2 (<strong>100%</strong>) · 가입 (Joined) -</div>
 </div>
 </div>
 
@@ -3849,7 +3937,7 @@ Attach '-던' directly to the stem of verbs or adjectives regardless of final co
 <div>
 <div style="font-size:11px; font-weight:800; color:#3b5bdb;">🥇 공동 1위</div>
 <div style="font-size:14px; font-weight:800; color:#0f172a;">Dinda</div>
-<div style="font-size:11px; color:#475569;">출석 (Attended) 2/2 (<strong>100%</strong>) · 가입 (Joined) 2025-08-31</div>
+<div style="font-size:11px; color:#475569;">출석 (Attended) 2/2 (<strong>100%</strong>) · 가입 (Joined) -</div>
 </div>
 </div>
 
@@ -3857,8 +3945,8 @@ Attach '-던' directly to the stem of verbs or adjectives regardless of final co
 <img src="data:image/png;base64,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" style="width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid #ffffff;" />
 <div>
 <div style="font-size:11px; font-weight:800; color:#3b5bdb;">🥇 공동 1위</div>
-<div style="font-size:14px; font-weight:800; color:#0f172a;">Sherson</div>
-<div style="font-size:11px; color:#475569;">출석 (Attended) 2/2 (<strong>100%</strong>) · 가입 (Joined) 2025-09-21</div>
+<div style="font-size:14px; font-weight:800; color:#0f172a;">Sharon</div>
+<div style="font-size:11px; color:#475569;">출석 (Attended) 2/2 (<strong>100%</strong>) · 가입 (Joined) -</div>
 </div>
 </div>
 
@@ -3875,9 +3963,9 @@ Attach '-던' directly to the stem of verbs or adjectives regardless of final co
 <tr data-pdf-atomic="table-row" style="border-bottom:1px solid #e2e8f0; break-inside:avoid; page-break-inside:avoid;">
 <td style="padding:6px; width:74px; font-weight:700; text-align:center;">공동 1위</td>
 <td style="padding:6px; display:flex; align-items:center; gap:8px;">
-<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEoUlEQVR4AeyZW4jUVhjH/yeZzOzsusLaC9aullqsUESKbaG7fWgrLVJoqyKCN3xQ0DfBFx/0QXxQ0SffvKOgqKAoCiqCCiKKCLoqIl5RvKAieN3Zy0xmjucsZnEmWeLGZL4kfsMcknxnzvmS348vySRGYRskNzoGBvhDSoAFkOIHWAALICZAnJ4rgAUQEyBOzxXAAogJEKfnCmABBARilJIrgFgGC2ABxASI03MFsABiAsTpuQJYADEB4vRcASyAmABxeq6AT0cA8ZHGND1XALEYFsACiAkQp+cKYAHEBIjTcwWwAGICxOm5AlgAMQHi9FwBEQvwm54F+BGKuJ8FRAzYb3oW4Eco4v5YCsi2b0TD5Mv+7f8O5CbuhzVhJcyvJkaMKprpYylANH8Ho2W8fxv2I8xRU2GNX4rcpOPIz3qO3J/7YA7/IxpaEcwaSwHBjlNAZFtgfjMNub+PIvf7boim1mBT1XFUigS8R81sgPntDDRMOgnz63/e64jfajoFvOMsho5Btn1TrCUkSkD53l4UT8/tb6Urq1B5dg6wu94hdy/0acj6aTXE0O/dnTGIJEqALL2GfWdHfytdXIaew23oPjAW5bt7gHKPJ1KjZRysHxZ59lEHEyVgIFiy8BC9p2ai1LEcsvgKQM1HmDBb/4Xxxa81HfSbBv0uhLcHpatrUX5wEJBl16SicQTMUVNccepAqgRomPb19dAVodermmHB/LK9KhSHjdQJ0Bdl3bzgiqaRMD7/xauLLJY6AZpk5eU1dUHu1avVTf1RM9StaXWQdiuVAuSb2+oy4L4jEmYWorGVlnhN9nQK6H4C2J01h6o21d0QrCFqJT7fVAqID17/PWEB/owi/QULiBSv/+SpFCDyw4GMx7leSqBi+1Op4y+M8HLFZyZ9p6PveGr3SFaKkJ13a8Ok26kUYKg3ZVDvBFxk1XOiSuc9V5gykDoB+rGz+GyCYipUq/7Kwn1Unp6uDhJvpU6ANXYhjObRbqyygsrzDnecOJIqAfr1o34VCfXgrZar7HmmnpQerg2Tb6dGQGbMfGR/26IeNYzwgCrVqecUyo+OevTRhhItQDS1whq3BA3/XUC2bcMA8AH9eNq+sZGW9ADZEyUgM3oW8rNf97XGOQXkp9+H9fMaGPqia2Q8D1EWX0K/Oy4/PunZTx1MlACYeQirua8h06jYue90VLD/K0tvYF9bB/vGhv5Y3FaSJWAQ9PRpp3R+MUqXVgxiVP1/mjoBsvgC9q1t6DnSppZbIyf6sQkSLkA927ELfRfZ8oNDKJ5dgO5dw1A8M68v9rFw6jE+lgJ6j/2Fru3iA5qBrp1D0L13JHpPTIZ9c3M9mIWaI5YCQj3CmE/GAogFsQAWQEyAOD1XAAsgJkCcniuABRATIE6fzAoghhZmehYQJs0Ac7GAANDCHMICwqQZYC4WEABamENYQJg0A8zFAgJAC3MICwiTZoC5WEAAaGEOYQFh0gwwFwsIAC3MIYMQEGZansshwAIcEkRLFkAE3knLAhwSREsWQATeScsCHBJESxZABN5JywIcEkRLFkAE3knLAhwSREsW4AM+6u63AAAA//+r/KKMAAAABklEQVQDAN2l6/C92E2aAAAAAElFTkSuQmCC" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
-<strong>Dee</strong>
-<span style="color:#64748b; font-size:11px;">(가입/Joined 2026-02-01)</span>
+<img src="data:image/png;base64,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" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
+<strong>Sherson</strong>
+<span style="color:#64748b; font-size:11px;">(가입/Joined -)</span>
 </td>
 <td style="padding:6px; text-align:right;">2/2회 (<strong>100%</strong>)</td>
 </tr>
@@ -3885,9 +3973,9 @@ Attach '-던' directly to the stem of verbs or adjectives regardless of final co
 <tr data-pdf-atomic="table-row" style="border-bottom:1px solid #e2e8f0; break-inside:avoid; page-break-inside:avoid;">
 <td style="padding:6px; width:74px; font-weight:700; text-align:center;">공동 5위</td>
 <td style="padding:6px; display:flex; align-items:center; gap:8px;">
-<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACsUlEQVR4AeyavUpdQRhFR6+5cNOE/JEIIZA+CeQRkiYkpEuRV0iRPECCoFY2toJaib2IjdpoI4K2For2/lQiinpVUFEYUDxwnDkzZ8/gEoYjHr/Zd9ZiN8Pt3PrWd8HSMeg0/EgJIECK3xgEIEBMQBxPAxAgJiCOpwEIEBMQx9MABAgIJBRJA8QyEIAAMQFxPA1AgJiAOJ4GIEBMQBxPAxAgJiCOpwEPR4D4pInG0wCxGAQgQExAHE8DECAmII6nAQgQExDH0wAEiAmI42lAZAFl2yOgjFDk9wiIDLhsewSUEYr8PmkBT/7+MC+GfldeT3t+Rcbov33SAhrdz8yjd68qr643z/0JRZ5MWkDksyexPQLEGhCAAHcC7YVVszc4eWsdTi2b4/mVwtVeWncPqWkiywacH53cAb0/MntLyE1BB2NzNeF0j8lSQOkxM/oHBIhlIQABYgLieBqAAHcCrc8fzOuJf6Xr5egf03z/1j2gxoksG9DR7DIdrea9lmk0asTpHpWlAPdjpjuBALEbBCDAnUDRXdDNqwf7+/7wjDnb2HQPqHEiYAPq+9RFd0FFF3HtxTVzcXxa3wfzSMpSgMc5kx1BgFgNAhAgJiCOpwEIEBMQx2fZgMdfP5nu6d57r6uLu9aXj2LUxfFZCig+Sp5/RYDYGwIqCqg6joCqBCvOJy1g9/+42f7eX3nt/By4/h5RRVZRxpMWEOXEiW2KALEQBCBATEAcTwMQICYgjqcBCBATEMfn2QAxtJDxCAhJ02MvBHhACzmCgJA0PfZCgAe0kCMICEnTYy8EeEALOYKAkDQ99kKAB7SQIwgISdNjLwR4QAs54iAgZCx7WQIIsCRETwSIwNtYBFgSoicCROBtLAIsCdETASLwNhYBloToiQAReBuLAEtC9ERACfjYry8BAAD//yLf738AAAAGSURBVAMAmQfUEIuGw7oAAAAASUVORK5CYII=" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
-<strong>Edwina</strong>
-<span style="color:#64748b; font-size:11px;">(가입/Joined 2025-01-19)</span>
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAFhElEQVR4AeyaS28bVRTHTxw7cZyH7dhO3IQ+BQUJEaBqG0IoqIJFxQKxQOIrsOEjsOQ7FNh0y3vBhkWlqhISEoIskhJEVRRBH5A0LzdJndROwv1bGfd6asfu9DrnjHoiX8+9d2bOyfz+PsfXZyaSuvjtrjY+BhHSP1YCKgArfiIVQAVgJsDsXiNABWAmwOxeI0AFYCbA7F4jQAVgICDIpUYAsxgqgArATIDZvUaACsBMgNm9RoAKwEyA2b1GgArATIDZvUbA0yMA85UKda8RwCyMCqACMBNgdq8RoAIwE2B2rxGgAjATYHavEaACMBNgdq8R0GYBmplXAZoRavN+FaDNgJuZVwGaEWrz/tAJ8OnEGP30wdt129fvTtKzyb42I3NrPlQCAO6Fo3l6MZOs28aHB+lsPuOWUJuthUqAt54ZouFEvCGSvq4YTagADfk88Q7ATcSiDe10mD2nTRT07XOMOUTUKzQRAKhIPYDsEdw1nZ1dvJvO3iuf6KELRw/tjeRvQiPAeydGabS3p4bonfUi3TLNnhzoitLrh7L2lOh+aARA+kGOt2ne3rhPvy8V7CmKdHTQqaF0zZzkQSgEQPoZy6bITj9IPdOLBbq2XKAHOzs1jI/0J+h9EzE1k0IHoRDgncPDdNhAtRlubm/T9dU1mjURsFEq27soaVZDkyO5mjmpg1AIAJiAakNcLD6g3+aX6fLNeZq/v2nvqqShsWyyZk7qIBQCnDFLS+R2G+LcvXWaurtC6+bTP1fYsHdV+scH+kKxGhIvAJaUI77VT3lnl2ZM6qmQNm/1vgdS3TEaD8GPMvECTI5kKd3dZTA/fBXLZfpj+V51YmphhQpbpeoYnVgkQihNoC+5iRfgrEk/0Yi9/iG6W9yiX/5bqnL98e9/6c5GsTr2OscGeunNUdlfxqIFwOrnmMnlHlBv++fKGt0orHvDynZmcZVqfxMTZXq66Q3hqyHRAkwaeGmTyyuE996w5kfO3xtWN9PmOwGpqTphOl0mDSGCTFfsS7QAr+ZSFDMQbXrI9cj59hz6WJJiaYq+3U6YCEKBzp6T1BcrAHL3yVT/I6yWNrcoaaLiw5NHyG7Ppftpwfd7ACfnEt10zkQS+hKbQwHcXh5yN3K43+oL6QG6eP503Vbvkx7v7KQzQ4N+M2LGYgV4OZsi5HAXpFDGPpVLuzDl3IZIAQALn3RXVztkVkPnhC5HRQoAWIDmSoB4tJNQTXVlz6UdkQKMD2cI0OwLRfnh6u0F+vL6P/u2K7cWqOQrT8POK9mUyCcmIvjnJDU8+fC8WdH4/6e1Uokuzc7RR1d+3bd9fu0vWvWVJWAr3xun86asjb6kJk4AQAIsPySUnFF69s/7x43KEj3RqMjakDgBXjMVzISB5Qc7a4pvKD375+uN65UlUE3C9wAirN45XHOiBACclzKP3kjZLG/TtKn1tAqpXlkC5+YTcZL24JYoAfDglb/2D3Br5qYLCnDot9IalSVwUx8391uxcVDHiBIAK5V6D16h1Izc3ioU3CnDHTP/8UhD+LWMm/z+fUHHT3qeGAEABXAAyb4olJiR0+25Vvq4Y4alq//YvLAHt8QIgC/Yia8uU/qz72raoBl/fHXKz7Hp+JOfZyj3xfc1tmD7+KUf6JsbN5uef1AHiBHgoC5Ymh8VgFkRFUAFYCbA7F4jQAVgJsDsXiNABWAmwOw+nBHADM2lexXAJc0AtlSAANBcnqICuKQZwJYKEACay1NUAJc0A9hSAQJAc3mKCuCSZgBbKkAAaC5PUQFc0gxgSwUIAM3lKY8hgEu3assjoAJ4JJi2KgATeM+tCuCRYNqqAEzgPbcqgEeCaasCMIH33KoAHgmmrQrABN5zqwJ4JJi2KkAT8O3e/T8AAAD//yjPG68AAAAGSURBVAMA2QIoX0gzq9wAAAAASUVORK5CYII=" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
+<strong>Antonella</strong>
+<span style="color:#64748b; font-size:11px;">(가입/Joined -)</span>
 </td>
 <td style="padding:6px; text-align:right;">1/2회 (<strong>50%</strong>)</td>
 </tr>
@@ -3895,9 +3983,9 @@ Attach '-던' directly to the stem of verbs or adjectives regardless of final co
 <tr data-pdf-atomic="table-row" style="border-bottom:1px solid #e2e8f0; break-inside:avoid; page-break-inside:avoid;">
 <td style="padding:6px; width:74px; font-weight:700; text-align:center;">공동 5위</td>
 <td style="padding:6px; display:flex; align-items:center; gap:8px;">
-<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAFhElEQVR4AeyaS28bVRTHTxw7cZyH7dhO3IQ+BQUJEaBqG0IoqIJFxQKxQOIrsOEjsOQ7FNh0y3vBhkWlqhISEoIskhJEVRRBH5A0LzdJndROwv1bGfd6asfu9DrnjHoiX8+9d2bOyfz+PsfXZyaSuvjtrjY+BhHSP1YCKgArfiIVQAVgJsDsXiNABWAmwOxeI0AFYCbA7F4jQAVgICDIpUYAsxgqgArATIDZvUaACsBMgNm9RoAKwEyA2b1GgArATIDZvUbA0yMA85UKda8RwCyMCqACMBNgdq8RoAIwE2B2rxGgAjATYHavEaACMBNgdq8R0GYBmplXAZoRavN+FaDNgJuZVwGaEWrz/tAJ8OnEGP30wdt129fvTtKzyb42I3NrPlQCAO6Fo3l6MZOs28aHB+lsPuOWUJuthUqAt54ZouFEvCGSvq4YTagADfk88Q7ATcSiDe10mD2nTRT07XOMOUTUKzQRAKhIPYDsEdw1nZ1dvJvO3iuf6KELRw/tjeRvQiPAeydGabS3p4bonfUi3TLNnhzoitLrh7L2lOh+aARA+kGOt2ne3rhPvy8V7CmKdHTQqaF0zZzkQSgEQPoZy6bITj9IPdOLBbq2XKAHOzs1jI/0J+h9EzE1k0IHoRDgncPDdNhAtRlubm/T9dU1mjURsFEq27soaVZDkyO5mjmpg1AIAJiAakNcLD6g3+aX6fLNeZq/v2nvqqShsWyyZk7qIBQCnDFLS+R2G+LcvXWaurtC6+bTP1fYsHdV+scH+kKxGhIvAJaUI77VT3lnl2ZM6qmQNm/1vgdS3TEaD8GPMvECTI5kKd3dZTA/fBXLZfpj+V51YmphhQpbpeoYnVgkQihNoC+5iRfgrEk/0Yi9/iG6W9yiX/5bqnL98e9/6c5GsTr2OscGeunNUdlfxqIFwOrnmMnlHlBv++fKGt0orHvDynZmcZVqfxMTZXq66Q3hqyHRAkwaeGmTyyuE996w5kfO3xtWN9PmOwGpqTphOl0mDSGCTFfsS7QAr+ZSFDMQbXrI9cj59hz6WJJiaYq+3U6YCEKBzp6T1BcrAHL3yVT/I6yWNrcoaaLiw5NHyG7Ppftpwfd7ACfnEt10zkQS+hKbQwHcXh5yN3K43+oL6QG6eP503Vbvkx7v7KQzQ4N+M2LGYgV4OZsi5HAXpFDGPpVLuzDl3IZIAQALn3RXVztkVkPnhC5HRQoAWIDmSoB4tJNQTXVlz6UdkQKMD2cI0OwLRfnh6u0F+vL6P/u2K7cWqOQrT8POK9mUyCcmIvjnJDU8+fC8WdH4/6e1Uokuzc7RR1d+3bd9fu0vWvWVJWAr3xun86asjb6kJk4AQAIsPySUnFF69s/7x43KEj3RqMjakDgBXjMVzISB5Qc7a4pvKD375+uN65UlUE3C9wAirN45XHOiBACclzKP3kjZLG/TtKn1tAqpXlkC5+YTcZL24JYoAfDglb/2D3Br5qYLCnDot9IalSVwUx8391uxcVDHiBIAK5V6D16h1Izc3ioU3CnDHTP/8UhD+LWMm/z+fUHHT3qeGAEABXAAyb4olJiR0+25Vvq4Y4alq//YvLAHt8QIgC/Yia8uU/qz72raoBl/fHXKz7Hp+JOfZyj3xfc1tmD7+KUf6JsbN5uef1AHiBHgoC5Ymh8VgFkRFUAFYCbA7F4jQAVgJsDsXiNABWAmwOw+nBHADM2lexXAJc0AtlSAANBcnqICuKQZwJYKEACay1NUAJc0A9hSAQJAc3mKCuCSZgBbKkAAaC5PUQFc0gxgSwUIAM3lKY8hgEu3assjoAJ4JJi2KgATeM+tCuCRYNqqAEzgPbcqgEeCaasCMIH33KoAHgmmrQrABN5zqwJ4JJi2KkAT8O3e/T8AAAD//yjPG68AAAAGSURBVAMA2QIoX0gzq9wAAAAASUVORK5CYII=" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
-<strong>Antonella</strong>
-<span style="color:#64748b; font-size:11px;">(가입/Joined 2026-12-06)</span>
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACsUlEQVR4AeyavUpdQRhFR6+5cNOE/JEIIZA+CeQRkiYkpEuRV0iRPECCoFY2toJaib2IjdpoI4K2For2/lQiinpVUFEYUDxwnDkzZ8/gEoYjHr/Zd9ZiN8Pt3PrWd8HSMeg0/EgJIECK3xgEIEBMQBxPAxAgJiCOpwEIEBMQx9MABAgIJBRJA8QyEIAAMQFxPA1AgJiAOJ4GIEBMQBxPAxAgJiCOpwEPR4D4pInG0wCxGAQgQExAHE8DECAmII6nAQgQExDH0wAEiAmI42lAZAFl2yOgjFDk9wiIDLhsewSUEYr8PmkBT/7+MC+GfldeT3t+Rcbov33SAhrdz8yjd68qr643z/0JRZ5MWkDksyexPQLEGhCAAHcC7YVVszc4eWsdTi2b4/mVwtVeWncPqWkiywacH53cAb0/MntLyE1BB2NzNeF0j8lSQOkxM/oHBIhlIQABYgLieBqAAHcCrc8fzOuJf6Xr5egf03z/1j2gxoksG9DR7DIdrea9lmk0asTpHpWlAPdjpjuBALEbBCDAnUDRXdDNqwf7+/7wjDnb2HQPqHEiYAPq+9RFd0FFF3HtxTVzcXxa3wfzSMpSgMc5kx1BgFgNAhAgJiCOpwEIEBMQx2fZgMdfP5nu6d57r6uLu9aXj2LUxfFZCig+Sp5/RYDYGwIqCqg6joCqBCvOJy1g9/+42f7eX3nt/By4/h5RRVZRxpMWEOXEiW2KALEQBCBATEAcTwMQICYgjqcBCBATEMfn2QAxtJDxCAhJ02MvBHhACzmCgJA0PfZCgAe0kCMICEnTYy8EeEALOYKAkDQ99kKAB7SQIwgISdNjLwR4QAs54iAgZCx7WQIIsCRETwSIwNtYBFgSoicCROBtLAIsCdETASLwNhYBloToiQAReBuLAEtC9ERACfjYry8BAAD//yLf738AAAAGSURBVAMAmQfUEIuGw7oAAAAASUVORK5CYII=" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
+<strong>Edwina</strong>
+<span style="color:#64748b; font-size:11px;">(가입/Joined -)</span>
 </td>
 <td style="padding:6px; text-align:right;">1/2회 (<strong>50%</strong>)</td>
 </tr>
@@ -3905,9 +3993,9 @@ Attach '-던' directly to the stem of verbs or adjectives regardless of final co
 <tr data-pdf-atomic="table-row" style="border-bottom:1px solid #e2e8f0; break-inside:avoid; page-break-inside:avoid;">
 <td style="padding:6px; width:74px; font-weight:700; text-align:center;">공동 7위</td>
 <td style="padding:6px; display:flex; align-items:center; gap:8px;">
-<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEuklEQVR4Aeya+UtVQRTHT68sacFMyyWtqPAHI5CQyOwniwqlXyLoz+jfSYogSMhKkfYiKmz5oeWHQFvcem7Pfd+eT582x7xy71sYwcYz177y5t0zZ+6dc+/3887cmcHA7us1iyhyGgQIf6IKAICo/EQAAADCCgiHRwYAgLACwuGRAQAgrIBweGQAAAgoYFFIZIAwDAAAAGEFhMMjAwBAWAHh8MgAABBWQDg8MgAAhBUQDo8M+H8ACD+ppeGRAcJgAAAAhBUQDo8MAABhBYTDIwMAQFgB4fDIAAAQVkA4PDLAMABd9wCgU8hwOwAYFljXPQDoFDLcbh2AyrJien/lbFypulBCO1O2rEqOa0UFVJ+gj5qKUjqWkbaqPtbrJOsAhKbCVJC+a0koFsspp3My6eLBHK0uDOnykTw6roR2ruVjoapHogvUODSm7WM9T7AOQNXPIAXHp+I0SNuWogBkx/ljHVcLDtCRtJ2xbhqbnaOalq44v7TDOgAtY5P0sqOX5hYWPNpsUrWTWRlUnLVHWck/5w9k044EQ9WnviF60NKZ/EKhFusAsA51bd0Umpph01Oyd6RSxaFcj89dOZefRUV7092uJXssMkdPg6El27YvKwF86Rum1539tLC46NErJRCgsrx9SV/G5QpOZupWzzVc+a7G/ds/gmxaV6wEwCrVtXVR33SYTU/h8Z3HeY9TVY6qcf9MbiYFNvFgpRzLn6m5eapptW/sX749shZAffcAfewZJG8O0NL4zuO88wDO8dLh/ZS/a/vfquu7aXSCqps6XB67TGsBsEx3lXADM7NsegqP8zzeu52nsjModfNmt4vC0Sg9+h2iSZUFngaLKlYDeNXZRx9CA3FZkK6mpKW5e1dkZBgMZcWxbDSNTNCNhtblmp0HqwGwZI/V7GV0NsLmSol9GSd6+UbUNPaFms7a/OvnB7IeQK1aPH1WsyK+WXdxXsbJXr7tajF3Tw1h7mtstK0HwKLdb+6kUbWSZdsp29Viq0SN+4levryIexLsIV7UOefbevQFAF7Bfhsc8WjIk01eGZcfyol7+XZMTBO/wD0XWFrxBQDWjmczPKdn2yl5atp5ImblG1WLtzdd/fRrZNw5zeqjbwDwXL5BrWjdanIWxC68QpMzVN1s77zfff9s+wYAz2aet/dSeD7K952w8NYFT115KyPhCRY6fQOAtbvZ2EpNamXLdqIyGI5Yu+mW6H7Z9w8BcHdmC2dBndop5RVubCTesnjX3U+cAbFtNtd9BYCF/No/TCPql862u0yr7Ya3av/I7fOD7TsAyUTlDOD5f7J2W/0bBoCtAuvuCwB0ChluBwDDAuu6BwCdQobbAcCwwLruAUCnkOF2ADAssK57ANAppGlfazMArFXBNV7vOwD87yqFd55RemWtp+Tfeki8Zb1GPdb9ct8BWHeFDAcEAMMC67oHAJ1ChtsBwLDAuu4BQKeQ4XYAMCywrnsA0ClkuB0ADAus696fAHRP5aN2ABCGBQAAIKyAcHhkAAAIKyAcHhkAAMIKCIdHBgCAsALC4ZEB/gEgfKcbNDwyQBgsAACAsALC4ZEBACCsgHB4ZAAACCsgHB4ZAADCCgiHRwZoAJhu/gMAAP//F/xc0QAAAAZJREFUAwArovtQh46j3QAAAABJRU5ErkJggg==" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
-<strong>Yunizar</strong>
-<span style="color:#64748b; font-size:11px;">(가입/Joined 2025-11-30)</span>
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEo0lEQVR4AeyaSWgTURjHv4ypqdm0RUUEF1zBg2hdqehBbWtBEbogXlRU9CKoBxEPgiDqwYMHL26guFtBqIoLam3Rg+KCaCkqKJRqsbV72oYmmY7z0jbMy6Smi+n3zfiFvOS9770338z/l3/mZSZKbf4RjQueBgrwA1UBBoAqPwADYADICiCnZwcwAGQFkNOzAxgAsgLI6dkBDABBAUIp2QHIMBgAA0BWADk9O4ABICuAnJ4dwACQFUBOzw5gAMgKIKdnB/w/AJCPlGh6dgAyGAbAAJAVQE7PDmAAyAogp2cHMABkBZDTswMYALICyOnZASkGkGzzDCCZQinuZwApFjjZ5hlAMoVS3M8AUixwss2TBaBkemHs3g1S8RavSHY8sX5PUbY0V2zLv3sdgFOJjaFQobU3BkUUTzq487Kk4lo6xzCi/6p7/RLwb8+R5rpzsyBS0wAQ6e5/IkIPWQBD1cKVNRP8O3NN0ztKX0Hng7emOHbAVgCckzNh3IECcIx2Srp2vf8GbeceSzEqDdsAcHhckHF4Eyhj3ZK2kep6aD5xW4pRatgGQMahYnBOmyhp293aCc1Hb4HW0SXFKTVsAcC/Kw/Ed39MWL2ihSLQcvIORGqb9Bbdp+UBuPMXgWfjcllhDaDt7CMQ3/1yB72WpQGMnj8domt7hyxsx93X0PnwnRwk2rIsALHiyThYmHjFo3/6iept2i1LAnC40npWPBle6YCor3ikne1tWBLAOP2TH7/i0cIqNB8rIb3i6dVceqMLQNPPpNKu9jTEJYb05XN7GoZXR9oocC2ZDVZ70AXgiDuz6sqmzZ4MnsJsvZb46S1aAeIHWeJemlG6ABLoFb3EYOYSG6no5wTfltWxthUqlgIQL6jaGIgPRa+AOqfLv4hNgwgFLAtArW+Fxv0XIPSpWpJTuEScJ6Qg4cY/BDByR6kFQ9B8vATUhjZou/gUQJWv8bsWz4L0ZQO7dzBye504k/UA6GK3nr4H4a+10SMKf/4BwYrKaN344tNvyBjbVOuWAxC4Vg7BclnwwJXnpvW/c8p4GMwtTCxAlgIQ/vIT2m++MGml1rWAuP4T3yGWrIp/THyYVNtSALSI2q94gRsVIE7MxgGK3w2+bWuNIXJ1SwH4q3r6zfbA5TLTEPfaBZA2Y5IpTiVgHwC6osGyjxCqqtFrhqdTAd+OHEOAVtVWAIS0gUvPzMvShTMgfeU80U2u2A5AqLIagi+rTEL7tq4xxSgEbAdAiCpcIH6siXpfETdwvJtX9TXJvNsSQHRZev+NSWRvQTYomV5TfDiB4c61JQAhSvt1fVn6u1VUY0VcqvYTW5aSBaCFIxD+XicVdRB/MdG6whC4Wi7NF9tzTp1AygVkAai/WqBhzxmptJwqjX2aB1IJPvkgzY9ub9956G5qH8j0ERlDFsCIHD2BJAwAGQIDYADICiCnZwcwAGQFkNOzAxjAEBSw0RR2ADJMBsAAkBVATs8OYADICiCnZwcwAGQFkNOzAxgAsgLI6dkB1gGAvKc2Tc8OQAbLABgAsgLI6dkBDABZAeT07AAGgKwAcnp2AANAVgA5PTsgCYBUd/8BAAD//1nmLyQAAAAGSURBVAMAo1ILH+h482UAAAAASUVORK5CYII=" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
+<strong>Kay</strong>
+<span style="color:#64748b; font-size:11px;">(가입/Joined -)</span>
 </td>
 <td style="padding:6px; text-align:right;">0/2회 (<strong>0%</strong>)</td>
 </tr>
@@ -3915,9 +4003,9 @@ Attach '-던' directly to the stem of verbs or adjectives regardless of final co
 <tr data-pdf-atomic="table-row" style="border-bottom:1px solid #e2e8f0; break-inside:avoid; page-break-inside:avoid;">
 <td style="padding:6px; width:74px; font-weight:700; text-align:center;">공동 7위</td>
 <td style="padding:6px; display:flex; align-items:center; gap:8px;">
-<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEo0lEQVR4AeyaSWgTURjHv4ypqdm0RUUEF1zBg2hdqehBbWtBEbogXlRU9CKoBxEPgiDqwYMHL26guFtBqIoLam3Rg+KCaCkqKJRqsbV72oYmmY7z0jbMy6Smi+n3zfiFvOS9770338z/l3/mZSZKbf4RjQueBgrwA1UBBoAqPwADYADICiCnZwcwAGQFkNOzAxgAsgLI6dkBDABBAUIp2QHIMBgAA0BWADk9O4ABICuAnJ4dwACQFUBOzw5gAMgKIKdnB/w/AJCPlGh6dgAyGAbAAJAVQE7PDmAAyAogp2cHMABkBZDTswMYALICyOnZASkGkGzzDCCZQinuZwApFjjZ5hlAMoVS3M8AUixwss2TBaBkemHs3g1S8RavSHY8sX5PUbY0V2zLv3sdgFOJjaFQobU3BkUUTzq487Kk4lo6xzCi/6p7/RLwb8+R5rpzsyBS0wAQ6e5/IkIPWQBD1cKVNRP8O3NN0ztKX0Hng7emOHbAVgCckzNh3IECcIx2Srp2vf8GbeceSzEqDdsAcHhckHF4Eyhj3ZK2kep6aD5xW4pRatgGQMahYnBOmyhp293aCc1Hb4HW0SXFKTVsAcC/Kw/Ed39MWL2ihSLQcvIORGqb9Bbdp+UBuPMXgWfjcllhDaDt7CMQ3/1yB72WpQGMnj8domt7hyxsx93X0PnwnRwk2rIsALHiyThYmHjFo3/6iept2i1LAnC40npWPBle6YCor3ikne1tWBLAOP2TH7/i0cIqNB8rIb3i6dVceqMLQNPPpNKu9jTEJYb05XN7GoZXR9oocC2ZDVZ70AXgiDuz6sqmzZ4MnsJsvZb46S1aAeIHWeJemlG6ABLoFb3EYOYSG6no5wTfltWxthUqlgIQL6jaGIgPRa+AOqfLv4hNgwgFLAtArW+Fxv0XIPSpWpJTuEScJ6Qg4cY/BDByR6kFQ9B8vATUhjZou/gUQJWv8bsWz4L0ZQO7dzBye504k/UA6GK3nr4H4a+10SMKf/4BwYrKaN344tNvyBjbVOuWAxC4Vg7BclnwwJXnpvW/c8p4GMwtTCxAlgIQ/vIT2m++MGml1rWAuP4T3yGWrIp/THyYVNtSALSI2q94gRsVIE7MxgGK3w2+bWuNIXJ1SwH4q3r6zfbA5TLTEPfaBZA2Y5IpTiVgHwC6osGyjxCqqtFrhqdTAd+OHEOAVtVWAIS0gUvPzMvShTMgfeU80U2u2A5AqLIagi+rTEL7tq4xxSgEbAdAiCpcIH6siXpfETdwvJtX9TXJvNsSQHRZev+NSWRvQTYomV5TfDiB4c61JQAhSvt1fVn6u1VUY0VcqvYTW5aSBaCFIxD+XicVdRB/MdG6whC4Wi7NF9tzTp1AygVkAai/WqBhzxmptJwqjX2aB1IJPvkgzY9ub9956G5qH8j0ERlDFsCIHD2BJAwAGQIDYADICiCnZwcwAGQFkNOzAxjAEBSw0RR2ADJMBsAAkBVATs8OYADICiCnZwcwAGQFkNOzAxgAsgLI6dkB1gGAvKc2Tc8OQAbLABgAsgLI6dkBDABZAeT07AAGgKwAcnp2AANAVgA5PTsgCYBUd/8BAAD//1nmLyQAAAAGSURBVAMAo1ILH+h482UAAAAASUVORK5CYII=" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
-<strong>Kay</strong>
-<span style="color:#64748b; font-size:11px;">(가입/Joined 2026-12-20)</span>
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEuklEQVR4Aeya+UtVQRTHT68sacFMyyWtqPAHI5CQyOwniwqlXyLoz+jfSYogSMhKkfYiKmz5oeWHQFvcem7Pfd+eT582x7xy71sYwcYz177y5t0zZ+6dc+/3887cmcHA7us1iyhyGgQIf6IKAICo/EQAAADCCgiHRwYAgLACwuGRAQAgrIBweGQAAAgoYFFIZIAwDAAAAGEFhMMjAwBAWAHh8MgAABBWQDg8MgAAhBUQDo8M+H8ACD+ppeGRAcJgAAAAhBUQDo8MAABhBYTDIwMAQFgB4fDIAAAQVkA4PDLAMABd9wCgU8hwOwAYFljXPQDoFDLcbh2AyrJien/lbFypulBCO1O2rEqOa0UFVJ+gj5qKUjqWkbaqPtbrJOsAhKbCVJC+a0koFsspp3My6eLBHK0uDOnykTw6roR2ruVjoapHogvUODSm7WM9T7AOQNXPIAXHp+I0SNuWogBkx/ljHVcLDtCRtJ2xbhqbnaOalq44v7TDOgAtY5P0sqOX5hYWPNpsUrWTWRlUnLVHWck/5w9k044EQ9WnviF60NKZ/EKhFusAsA51bd0Umpph01Oyd6RSxaFcj89dOZefRUV7092uJXssMkdPg6El27YvKwF86Rum1539tLC46NErJRCgsrx9SV/G5QpOZupWzzVc+a7G/ds/gmxaV6wEwCrVtXVR33SYTU/h8Z3HeY9TVY6qcf9MbiYFNvFgpRzLn6m5eapptW/sX749shZAffcAfewZJG8O0NL4zuO88wDO8dLh/ZS/a/vfquu7aXSCqps6XB67TGsBsEx3lXADM7NsegqP8zzeu52nsjModfNmt4vC0Sg9+h2iSZUFngaLKlYDeNXZRx9CA3FZkK6mpKW5e1dkZBgMZcWxbDSNTNCNhtblmp0HqwGwZI/V7GV0NsLmSol9GSd6+UbUNPaFms7a/OvnB7IeQK1aPH1WsyK+WXdxXsbJXr7tajF3Tw1h7mtstK0HwKLdb+6kUbWSZdsp29Viq0SN+4levryIexLsIV7UOefbevQFAF7Bfhsc8WjIk01eGZcfyol7+XZMTBO/wD0XWFrxBQDWjmczPKdn2yl5atp5ImblG1WLtzdd/fRrZNw5zeqjbwDwXL5BrWjdanIWxC68QpMzVN1s77zfff9s+wYAz2aet/dSeD7K952w8NYFT115KyPhCRY6fQOAtbvZ2EpNamXLdqIyGI5Yu+mW6H7Z9w8BcHdmC2dBndop5RVubCTesnjX3U+cAbFtNtd9BYCF/No/TCPql862u0yr7Ya3av/I7fOD7TsAyUTlDOD5f7J2W/0bBoCtAuvuCwB0ChluBwDDAuu6BwCdQobbAcCwwLruAUCnkOF2ADAssK57ANAppGlfazMArFXBNV7vOwD87yqFd55RemWtp+Tfeki8Zb1GPdb9ct8BWHeFDAcEAMMC67oHAJ1ChtsBwLDAuu4BQKeQ4XYAMCywrnsA0ClkuB0ADAus696fAHRP5aN2ABCGBQAAIKyAcHhkAAAIKyAcHhkAAMIKCIdHBgCAsALC4ZEB/gEgfKcbNDwyQBgsAACAsALC4ZEBACCsgHB4ZAAACCsgHB4ZAADCCgiHRwZoAJhu/gMAAP//F/xc0QAAAAZJREFUAwArovtQh46j3QAAAABJRU5ErkJggg==" style="width:26px; height:26px; border-radius:50%; object-fit:cover;" />
+<strong>Yunizar</strong>
+<span style="color:#64748b; font-size:11px;">(가입/Joined -)</span>
 </td>
 <td style="padding:6px; text-align:right;">0/2회 (<strong>0%</strong>)</td>
 </tr>
@@ -3985,6 +4073,45 @@ applyDisplayLangClasses();
 function showAllDisplayLangs() {
 visibleLangs = { en: true, id: true, jp: true, es: true, fr: true, de: true };
 applyDisplayLangClasses();
+}
+// Ver.1.54: Personal Study Tools (TTS playback & controls) Bulk Toggle — Default: Hidden (false)
+let showStudyTools = false;
+function applyStudyToolsVisibility() {
+const isOn = Boolean(showStudyTools);
+document.body.classList.toggle('hide-study-tools', !isOn);
+if (!isOn && typeof stopAllSpeech === 'function') {
+try { stopAllSpeech(); } catch (_) {}
+}
+const card = document.getElementById('study-tools-card');
+if (card) card.classList.toggle('is-on', isOn);
+const badge = document.getElementById('study-tools-status-badge');
+if (badge) {
+badge.textContent = isOn
+? '🎧 개인학습 버튼 표시중 (Study Tools: ON)'
+: '🧼 개인학습 버튼 숨김 (Study Tools: OFF)';
+}
+const desc = document.getElementById('study-tools-status-desc');
+if (desc) {
+desc.innerHTML = isOn
+? '모든 문장·단어·예문의 <strong>🔊 듣기 · 🔁 반복 · 🗣️ 음성/속도 제어</strong> 버튼이 표시되었습니다. <span style="color:#047857;">(Self-study audio &amp; voice controls are visible)</span>'
+: '깔끔한 파티 화면입니다. 혼자 듣기·발음 연습이 필요할 때 오른쪽 버튼을 눌러 개인학습 버튼을 켜세요. <span style="color:#64748b;">(Clean Party View · Tap button to show self-study audio controls)</span>';
+}
+const mainBtn = document.getElementById('btn-study-tools-main');
+if (mainBtn) {
+mainBtn.classList.toggle('is-on', isOn);
+mainBtn.textContent = isOn
+? '🙈 개인학습 버튼 숨기기 (Hide Study)'
+: '🎧 개인학습 버튼 표시 (Show Study)';
+}
+const barBtn = document.getElementById('btn-study-tools-bar');
+if (barBtn) {
+barBtn.className = 'reader-btn ' + (isOn ? 'reader-btn-study-on' : 'reader-btn-study-off');
+barBtn.textContent = isOn ? '🎧 개인학습 ON (숨기기)' : '🎧 개인학습 OFF (켜기)';
+}
+}
+function toggleStudyToolsVisibility(forceVal) {
+showStudyTools = (typeof forceVal === 'boolean') ? forceVal : !showStudyTools;
+applyStudyToolsVisibility();
 }
 function applyViewModeClasses() {
 document.body.classList.remove('mode-phone', 'mode-pc', 'mode-tablet', 'os-android', 'os-iphone', 'os-ios', 'os-windows', 'os-mac', 'os-other');
@@ -4820,8 +4947,8 @@ const LIVE_MEMBERS_META = [{"name":"Dinda","type":"regular","firstDate":"2025-08
 let liveRankPeriod = "ALL";
 let liveRankShowAll = false;
 const LIVE_SONG_TITLE = "두 사람";
-const LIVE_ADMIN_PW_SALT = "sal_085_a65rrini";
-const LIVE_ADMIN_PW_HASH = "755d51a5db80a1e502ef72cac8f09dc07530b9b43805402961dfd0358bbca214";
+const LIVE_ADMIN_PW_SALT = "sal_085_pppxfy4y";
+const LIVE_ADMIN_PW_HASH = "4063f9d0d555bd5943c2c126703335de5659b14c216d5ee1d5a984e9f3884541";
 const LIVE_ADMIN_GLOBAL_SALT = "salvador_global_admin_v1";
 const LIVE_ADMIN_GLOBAL_HASH = "0b0431afde66db0fcf2487d21788ce98a43d6ca9573adb958d772c4ec5dca54f";
 const LIVE_ADMIN_AUTH_STORAGE_KEY = 'salvador_admin_verified_hash_v1';
@@ -5308,131 +5435,34 @@ const LIVE_YT_ORIG_URL = "";
 const LIVE_YT_MAIN_QUERY = "Two People 린x이무진";
 const LIVE_YT_ORIG_QUERY = "Two People 린x이무진";
 const LIVE_YT_QUERY = LIVE_YT_MAIN_QUERY || LIVE_YT_ORIG_QUERY;
-const LIVE_YT_ARTIST = "린x이무진";
-let _ytBypassBgPlayEnabled = false;
-let _ytBypassIsOpen = false;
-let _ytBypassCurrentVid = "";
+let _ytMainOpenMode = "newtab";
 let _ytBypassCurrentQuery = LIVE_YT_MAIN_QUERY;
-let _ytBypassUserPlaying = false;
-let _ytBypassLastHideAt = 0;
-let _ytBypassKeepAliveCtx = null;
-let _ytBypassKeepAliveOsc = null;
-let _ytBypassKeepAliveGain = null;
-let _ytBypassWakeLock = null;
 function extractYouTubeId(u) {
 const m = String(u || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{6,})/);
 return m ? m[1] : "";
 }
-function sendYtBypassCommand(funcName, args) {
-const ifr = document.getElementById("yt-bypass-iframe");
-if (!ifr || !ifr.contentWindow) return;
-try {
-ifr.contentWindow.postMessage(JSON.stringify({ event: "command", func: funcName, args: args || [] }), "*");
-} catch (_) {}
-}
-function initYtBypassIframeListening() {
-const ifr = document.getElementById("yt-bypass-iframe");
-if (!ifr || !ifr.contentWindow) return;
-try {
-ifr.contentWindow.postMessage(JSON.stringify({ event: "listening" }), "*");
-} catch (_) {}
-}
-function startYtBgKeepAlive() {
-if (!_ytBypassBgPlayEnabled || !_ytBypassIsOpen) return;
-try {
-const AudioCtx = window.AudioContext || window.webkitAudioContext;
-if (AudioCtx && !_ytBypassKeepAliveOsc) {
-if (!_ytBypassKeepAliveCtx) _ytBypassKeepAliveCtx = new AudioCtx();
-if (_ytBypassKeepAliveCtx.state === "suspended" && typeof _ytBypassKeepAliveCtx.resume === "function") {
-_ytBypassKeepAliveCtx.resume().catch(function() {});
-}
-const osc = _ytBypassKeepAliveCtx.createOscillator();
-const gain = _ytBypassKeepAliveCtx.createGain();
-osc.type = "sine";
-osc.frequency.setValueAtTime(20, _ytBypassKeepAliveCtx.currentTime);
-gain.gain.setValueAtTime(0.00001, _ytBypassKeepAliveCtx.currentTime);
-osc.connect(gain);
-gain.connect(_ytBypassKeepAliveCtx.destination);
-osc.start();
-_ytBypassKeepAliveOsc = osc;
-_ytBypassKeepAliveGain = gain;
-}
-} catch (_) {}
-try {
-if ("mediaSession" in navigator) {
-if (typeof MediaMetadata === "function") {
-navigator.mediaSession.metadata = new MediaMetadata({
-title: LIVE_SONG_TITLE || "Salvador's Class Song",
-artist: LIVE_YT_ARTIST || "Salvador's Class",
-album: "Overseas Bypass Player"
-});
-}
-navigator.mediaSession.playbackState = "playing";
-try { navigator.mediaSession.setActionHandler("play", function() { _ytBypassUserPlaying = true; sendYtBypassCommand("playVideo"); }); } catch (_) {}
-try { navigator.mediaSession.setActionHandler("pause", function() { _ytBypassUserPlaying = false; sendYtBypassCommand("pauseVideo"); }); } catch (_) {}
-}
-} catch (_) {}
-try {
-if (navigator.wakeLock && typeof navigator.wakeLock.request === "function" && !_ytBypassWakeLock) {
-navigator.wakeLock.request("screen").then(function(lock) {
-_ytBypassWakeLock = lock;
-lock.addEventListener("release", function() { _ytBypassWakeLock = null; });
-}).catch(function() {});
-}
-} catch (_) {}
-}
-function stopYtBgKeepAlive() {
-try {
-if (_ytBypassKeepAliveOsc) {
-_ytBypassKeepAliveOsc.stop();
-_ytBypassKeepAliveOsc.disconnect();
-_ytBypassKeepAliveOsc = null;
-}
-if (_ytBypassKeepAliveGain) {
-_ytBypassKeepAliveGain.disconnect();
-_ytBypassKeepAliveGain = null;
-}
-} catch (_) {}
-try {
-if (_ytBypassWakeLock && typeof _ytBypassWakeLock.release === "function") {
-_ytBypassWakeLock.release().catch(function() {});
-_ytBypassWakeLock = null;
-}
-} catch (_) {}
-try {
-if ("mediaSession" in navigator) {
-navigator.mediaSession.playbackState = "none";
-}
-} catch (_) {}
-}
-function updateYtBypassBgStatusUI() {
-const topChk = document.getElementById("yt-bypass-bg-play-chk");
-const panelChk = document.getElementById("yt-bypass-bg-play-panel-chk");
-const statusEl = document.getElementById("yt-bypass-bg-status");
-if (topChk && topChk.checked !== _ytBypassBgPlayEnabled) topChk.checked = _ytBypassBgPlayEnabled;
-if (panelChk && panelChk.checked !== _ytBypassBgPlayEnabled) panelChk.checked = _ytBypassBgPlayEnabled;
-if (statusEl) {
-if (_ytBypassBgPlayEnabled) {
-statusEl.textContent = "🔊 창이 바뀌어도 계속재생 ON · 창을 내리거나 다른 탭으로 이동해도 재생을 유지합니다 (Background Play Active · PC는 [🪟 미니창 분리]도 가능)";
-statusEl.style.background = "rgba(16,185,129,0.18)";
-statusEl.style.borderColor = "#34d399";
-statusEl.style.color = "#a7f3d0";
-} else {
-statusEl.textContent = "⏸️ 기본 모드 (미체크) · HTML 창을 내리거나 다른 탭으로 이동하면 일시정지됩니다 (Default: Pauses when window is hidden)";
-statusEl.style.background = "rgba(148,163,184,0.14)";
-statusEl.style.borderColor = "#475569";
-statusEl.style.color = "#cbd5e1";
+function onYtMainOpenModeChange(val) {
+_ytMainOpenMode = (val === "embed") ? "embed" : "newtab";
+const mainBtn = document.getElementById("yt-main-play-link");
+if (mainBtn) {
+mainBtn.title = _ytMainOpenMode === "embed" ? "HTML 화면 안에서 YouTube 임베드 재생 (In-Page Embed)" : "YouTube 새창/앱으로 열기 (Open in New Tab · Default)";
 }
 }
+function onMainYoutubeBtnClick(ev, kind) {
+const sel = document.getElementById("yt-main-open-mode");
+const mode = sel ? sel.value : _ytMainOpenMode;
+if (mode !== "embed") return true;
+if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
+toggleOverseasYtBypass(kind === "orig" ? "orig_std" : "main_std");
+return false;
 }
-function onYtBypassBgPlayToggle(checked) {
-_ytBypassBgPlayEnabled = Boolean(checked);
-updateYtBypassBgStatusUI();
-if (_ytBypassBgPlayEnabled && _ytBypassIsOpen) {
-startYtBgKeepAlive();
-} else {
-stopYtBgKeepAlive();
-}
+function toggleYtBypassDetailGuide() {
+const box = document.getElementById("yt-bypass-detail-guide");
+const btn = document.getElementById("yt-bypass-guide-toggle-btn");
+if (!box) return;
+const willOpen = (box.style.display === "none" || !box.style.display);
+box.style.display = willOpen ? "block" : "none";
+if (btn) btn.textContent = willOpen ? "📖 상세안내 접기 ▴" : "📖 상세안내 보기 ▾";
 }
 function copyYtBypassTitle(btn) {
 const text = String(_ytBypassCurrentQuery || LIVE_YT_MAIN_QUERY || LIVE_SONG_TITLE || "").trim();
@@ -5466,108 +5496,38 @@ navigator.clipboard.writeText(text).then(showDone).catch(fallbackCopy);
 fallbackCopy();
 }
 }
-function openYtBypassPopoutWindow() {
-const vid = _ytBypassCurrentVid || extractYouTubeId(LIVE_YT_MAIN_URL || LIVE_YT_ORIG_URL);
-if (!vid) {
-showPrettyNoticeModal({
-theme: "warn",
-icon: "🎬",
-titleKr: "재생할 영상 ID를 찾을 수 없습니다",
-titleEn: "YouTube Video ID Not Found",
-pillText: "🔍 제목 검색 이용 권장",
-bodyKr: "현재 곡에 유효한 YouTube 영상 ID가 없습니다. [🔍 제목 검색 (Search Title)] 버튼을 이용해 주세요.",
-bodyEn: "No valid YouTube video ID found for this song. Please use the [Search Title] button instead."
-});
-return;
-}
-_ytBypassUserPlaying = false;
-sendYtBypassCommand("pauseVideo");
-const popUrl = "https://www.youtube-nocookie.com/embed/" + vid + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
-const win = window.open(popUrl, "salvador_yt_mini_player", "width=440,height=285,menubar=no,toolbar=no,location=no,status=no,resizable=yes");
-if (!win) {
-window.open(popUrl, "_blank", "noopener");
-}
-}
 function toggleOverseasYtBypass(kind) {
 const panel = document.getElementById("yt-overseas-bypass-panel");
 const wrap = document.getElementById("yt-bypass-frame-wrap");
 const titleEl = document.getElementById("yt-bypass-title");
 const searchEl = document.getElementById("yt-bypass-search-link");
 if (!panel || !wrap) return;
-const targetUrl = (kind === "orig" && LIVE_YT_ORIG_URL) ? LIVE_YT_ORIG_URL : LIVE_YT_MAIN_URL;
 if (!kind && panel.style.display === "block") {
 panel.style.display = "none";
 wrap.innerHTML = "";
-_ytBypassIsOpen = false;
-_ytBypassCurrentVid = "";
-_ytBypassUserPlaying = false;
-stopYtBgKeepAlive();
 return;
 }
+const isOrig = (kind === "orig" || kind === "orig_std");
+const isStandardEmbed = (kind === "main_std" || kind === "orig_std");
+const targetUrl = (isOrig && LIVE_YT_ORIG_URL) ? LIVE_YT_ORIG_URL : LIVE_YT_MAIN_URL;
 const vid = extractYouTubeId(targetUrl);
-_ytBypassCurrentVid = vid;
-_ytBypassCurrentQuery = (kind === "orig" ? (LIVE_YT_ORIG_QUERY || LIVE_YT_MAIN_QUERY) : (LIVE_YT_MAIN_QUERY || LIVE_YT_ORIG_QUERY));
-if (titleEl) titleEl.textContent = (kind === "orig" ? "🎼 원곡 해외 우회 재생 (Original Bypass)" : "🌐 해외 시청 우회 재생 (Overseas Bypass)");
+_ytBypassCurrentQuery = (isOrig ? (LIVE_YT_ORIG_QUERY || LIVE_YT_MAIN_QUERY) : (LIVE_YT_MAIN_QUERY || LIVE_YT_ORIG_QUERY));
+if (titleEl) {
+if (isStandardEmbed) {
+titleEl.textContent = isOrig ? "🎼 원곡 화면내 재생 (Original · In-Page)" : "▶ 학습곡 화면내 재생 (Study Song · In-Page)";
+} else {
+titleEl.textContent = isOrig ? "🌐 원곡 우회 재생 (Original Bypass)" : "🌐 해외 우회 재생 (Region-Bypass)";
+}
+}
 if (searchEl) searchEl.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(_ytBypassCurrentQuery);
 if (vid) {
-const origParam = (location.protocol === "http:" || location.protocol === "https:") ? ("&origin=" + encodeURIComponent(location.origin)) : "";
-wrap.innerHTML = '<iframe id="yt-bypass-iframe" onload="initYtBypassIframeListening()" src="https://www.youtube-nocookie.com/embed/' + vid + '?rel=0&modestbranding=1&enablejsapi=1&playsinline=1' + origParam + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>';
+const host = isStandardEmbed ? "https://www.youtube.com/embed/" : "https://www.youtube-nocookie.com/embed/";
+wrap.innerHTML = '<iframe id="yt-bypass-iframe" src="' + host + vid + '?rel=0&modestbranding=1&playsinline=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>';
 } else {
 wrap.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#e2e8f0;font-size:12.5px;">영상 ID를 인식하지 못했습니다. 위 [🔍 제목 검색 (Search Title)]를 눌러 시청하세요.</div>';
 }
-_ytBypassIsOpen = true;
-_ytBypassUserPlaying = false;
 panel.style.display = "block";
-updateYtBypassBgStatusUI();
-if (_ytBypassBgPlayEnabled) {
-startYtBgKeepAlive();
 }
-}
-window.addEventListener("message", function(ev) {
-if (!_ytBypassIsOpen || !ev || typeof ev.data !== "string") return;
-if (ev.origin && ev.origin.indexOf("youtube") < 0) return;
-try {
-const msg = JSON.parse(ev.data);
-let pState = null;
-if (msg && msg.event === "onStateChange" && typeof msg.info === "number") {
-pState = msg.info;
-} else if (msg && msg.event === "infoDelivery" && msg.info && typeof msg.info.playerState === "number") {
-pState = msg.info.playerState;
-}
-if (pState === 1) {
-_ytBypassUserPlaying = true;
-if (_ytBypassBgPlayEnabled) startYtBgKeepAlive();
-} else if (pState === 0) {
-_ytBypassUserPlaying = false;
-} else if (pState === 2) {
-if (_ytBypassBgPlayEnabled && document.hidden && _ytBypassUserPlaying && (Date.now() - _ytBypassLastHideAt < 2500)) {
-sendYtBypassCommand("playVideo");
-} else if (!document.hidden) {
-_ytBypassUserPlaying = false;
-}
-}
-} catch (_) {}
-});
-document.addEventListener("visibilitychange", function() {
-if (!_ytBypassIsOpen) return;
-if (document.hidden) {
-if (!_ytBypassBgPlayEnabled) {
-sendYtBypassCommand("pauseVideo");
-} else {
-_ytBypassLastHideAt = Date.now();
-startYtBgKeepAlive();
-if (_ytBypassUserPlaying) {
-setTimeout(function() {
-if (_ytBypassIsOpen && _ytBypassBgPlayEnabled && _ytBypassUserPlaying && document.hidden) {
-sendYtBypassCommand("playVideo");
-}
-}, 350);
-}
-}
-} else if (_ytBypassBgPlayEnabled) {
-startYtBgKeepAlive();
-}
-});
 function escLiveHtml(str) {
 return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -5875,8 +5835,22 @@ return true;
 } catch (_) {}
 return false;
 }
+function canUseAdminKaraokeClap() {
+return Boolean(
+(typeof isAdminAuthenticatedDevice === 'function' && isAdminAuthenticatedDevice()) ||
+(typeof isAdminPanelOpen === 'function' && isAdminPanelOpen()) ||
+(typeof liveAdminTestMode !== 'undefined' && liveAdminTestMode)
+);
+}
 function updateAdminVerifiedBadgeUI() {
 const isAuth = isAdminAuthenticatedDevice();
+const isAdminClapAllowed = canUseAdminKaraokeClap();
+if (document.body) {
+document.body.classList.toggle('live-admin-verified', isAdminClapAllowed);
+}
+if (!isAdminClapAllowed && typeof _karaokeClapActiveLine !== 'undefined' && _karaokeClapActiveLine && typeof stopKaraokeClap === 'function') {
+stopKaraokeClap();
+}
 const pill = document.getElementById('live-admin-verified-pill');
 if (pill) pill.style.display = isAuth ? 'inline-block' : 'none';
 const pinEl = document.getElementById('admin-speaker-pin-display');
@@ -6749,13 +6723,38 @@ if (data.presenters && typeof data.presenters === 'object') {
 livePresenters = Object.assign({}, data.presenters);
 safeSetLocal('salvador_presenters_' + LIVE_SONG_NO, JSON.stringify(livePresenters));
 }
+let syncedKaraokeState = null;
+let hasKaraokeFieldFromServer = false;
+if (data.karaokeState && typeof data.karaokeState === 'object') {
+hasKaraokeFieldFromServer = true;
+syncedKaraokeState = data.karaokeState;
+}
 if (data.practiceNotes && typeof data.practiceNotes === 'object') {
-livePracticeNotes = Object.assign({}, livePracticeNotes, data.practiceNotes);
+const cleanedNotes = {};
+Object.keys(data.practiceNotes).forEach(k => {
+if (k === '__KARAOKE__') {
+hasKaraokeFieldFromServer = true;
+if (!syncedKaraokeState) {
+syncedKaraokeState = parseKaraokeStateRaw(data.practiceNotes[k]);
+}
+} else {
+cleanedNotes[k] = data.practiceNotes[k];
+}
+});
+if (!hasKaraokeFieldFromServer) {
+hasKaraokeFieldFromServer = true;
+syncedKaraokeState = { lineNo: '', singer: '' };
+}
+livePracticeNotes = Object.assign({}, livePracticeNotes, cleanedNotes);
+delete livePracticeNotes['__KARAOKE__'];
 persistLivePracticeNotes();
 renderAllPracticeNoteInputs();
 }
 renderPartyStatusUI();
 renderLiveAttendanceUI();
+if (hasKaraokeFieldFromServer && typeof applySyncedKaraokeStateFromServer === 'function') {
+applySyncedKaraokeStateFromServer(syncedKaraokeState);
+}
 checkAndAutoPromoteGuestsInHtml(false);
 setLiveBadge(badgeText, false);
 }
@@ -6773,13 +6772,13 @@ return;
 if (liveIsSyncingNow) return;
 if (isAuto) {
 if (document.hidden) return;
-if (Date.now() - liveLastLocalEditAt < 5000) return;
+if (Date.now() - liveLastLocalEditAt < 3500) return;
 const activeTag = document.activeElement ? document.activeElement.tagName : '';
 if (activeTag === 'SELECT') return;
 }
 liveIsSyncingNow = true;
 if (!isAuto) setLiveBadge('불러오는 중... (Loading)', false);
-const reqUrl = LIVE_GSHEET_URL + '?songKey=' + encodeURIComponent(LIVE_SONG_KEY) + '&songNo=' + encodeURIComponent(LIVE_SONG_NO) + '&lang=' + encodeURIComponent(LIVE_SONG_LANG) + '&_t=' + Date.now();
+const reqUrl = LIVE_GSHEET_URL + '?songKey=' + encodeURIComponent(LIVE_SONG_KEY) + '&songNo=' + encodeURIComponent(LIVE_SONG_NO) + '&lang=' + encodeURIComponent(LIVE_SONG_LANG) + '&season=' + encodeURIComponent(LIVE_SONG_SEASON) + '&_t=' + Date.now();
 const clockTag = formatSyncClockHHMMSS();
 const okLabel = isAuto ? ('자동동기화 ✓ ' + clockTag) : ('동기화 완료 ✓ ' + clockTag);
 const okIosLabel = isAuto ? ('자동동기화 ✓ ' + clockTag) : ('동기화 완료 ✓ (iOS)');
@@ -6808,10 +6807,14 @@ liveIsSyncingNow = false;
 }
 function startLiveAutoSync() {
 if (!LIVE_GSHEET_URL) return;
-if (liveAutoSyncTimer) clearInterval(liveAutoSyncTimer);
-liveAutoSyncTimer = setInterval(function() {
-refreshLiveAttendanceFromSheet(true);
-}, 15000);
+if (liveAutoSyncTimer) clearTimeout(liveAutoSyncTimer);
+const scheduleNextPoll = function() {
+const delayMs = (livePartyStatus === 'ongoing') ? 4000 : 15000;
+liveAutoSyncTimer = setTimeout(function() {
+Promise.resolve(refreshLiveAttendanceFromSheet(true)).finally(scheduleNextPoll);
+}, delayMs);
+};
+scheduleNextPoll();
 document.addEventListener('visibilitychange', function() {
 if (!document.hidden) refreshLiveAttendanceFromSheet(true);
 });
@@ -6855,6 +6858,72 @@ num++;
 }
 return baseName + num;
 }
+let _pendingDupMemberCtx = null;
+function findCanonicalKnownMemberName(rawName) {
+const target = String(rawName || '').trim().toLowerCase();
+if (!target) return String(rawName || '').trim();
+const pools = [];
+(liveFixedMembers || []).forEach(n => pools.push(n));
+(LIVE_MEMBERS_META || []).forEach(m => { if (m && m.name) pools.push(m.name); });
+(liveAttendees || []).forEach(a => { if (a && a.name) pools.push(a.name); });
+(liveAttHistory || []).forEach(s => { (Array.isArray(s && s.attendees) ? s.attendees : []).forEach(n => pools.push(n)); });
+for (let i = 0; i < pools.length; i++) {
+const cand = String(pools[i] || '').trim();
+if (cand && cand.toLowerCase() === target) return cand;
+}
+return String(rawName || '').trim();
+}
+function openDuplicateNameModal(rawName, canonicalName, numberedName, isListener, inputEl) {
+const modal = document.getElementById('live-dup-name-modal');
+if (!modal) {
+finalizeAddLiveNewMember(canonicalName, isListener, inputEl);
+return;
+}
+_pendingDupMemberCtx = { rawName: rawName, canonicalName: canonicalName, numberedName: numberedName, isListener: isListener, inputEl: inputEl };
+const qKr = document.getElementById('dup-name-question-kr');
+const qEn = document.getElementById('dup-name-question-en');
+const yTitle = document.getElementById('dup-yes-title');
+const yDesc = document.getElementById('dup-yes-desc');
+const nTitle = document.getElementById('dup-no-title');
+const nDesc = document.getElementById('dup-no-desc');
+const safeCanon = escLiveHtml(canonicalName);
+const safeNum = escLiveHtml(numberedName);
+if (qKr) qKr.textContent = '이전에 Salvador 파티에 참석한 적이 있는 기존 "' + canonicalName + '" 본인인가요?';
+if (qEn) qEn.textContent = 'Are you the existing "' + canonicalName + '" who has attended Salvador\'s party before?';
+if (yTitle) yTitle.textContent = '✅ YES — 네, 기존 "' + canonicalName + '" 본인입니다 (Yes, Existing Member)';
+if (yDesc) {
+const roleDescKr = isListener
+? '리스너 출석 기록으로 이어서 집계됩니다. (리스너는 정기멤버 승급 대상 제외)'
+: '과거 출석 횟수와 합산되어 누적 출석률·순위 및 Rising Star / Regular(정기멤버) 등급이 자동 연동됩니다.';
+const roleDescEn = isListener
+? 'Continues existing Listener attendance count (Listeners are not promoted to Regular).'
+: 'Merges with past attendance history, rank, and Rising Star / Regular status.';
+yDesc.innerHTML =
+'• <strong>등록 이름:</strong> 기존 <strong>' + safeCanon + '</strong> 그대로 출석 체크<br/>' +
+'• <strong>적용 결과:</strong> ' + roleDescKr + '<br/>' +
+'<span style="font-size:10.5px; color:#15803d; font-weight:600;">Result: Checked in as existing "' + safeCanon + '". ' + roleDescEn + '</span>';
+}
+if (nTitle) nTitle.textContent = '🆕 NO — 아니요, 처음 온 동명이인(신규)입니다 (No, New Person)';
+if (nDesc) {
+nDesc.innerHTML =
+'• <strong>등록 이름:</strong> 구분 번호가 자동 부여된 <strong>' + safeNum + '</strong> 이름으로 신규 등록<br/>' +
+'• <strong>적용 결과:</strong> 기존 ' + safeCanon + '님의 출석 기록과 섞이지 않고, 오늘부터 신규 1회 출석으로 별도 집계됩니다.<br/>' +
+'<span style="font-size:10.5px; color:#1d4ed8; font-weight:600;">Result: Registered separately as "' + safeNum + '" starting fresh (1 session) so records never mix.</span>';
+}
+modal.style.display = 'flex';
+}
+function closeDuplicateNameModal() {
+const modal = document.getElementById('live-dup-name-modal');
+if (modal) modal.style.display = 'none';
+_pendingDupMemberCtx = null;
+}
+function confirmDuplicateNameChoice(choice) {
+const ctx = _pendingDupMemberCtx;
+closeDuplicateNameModal();
+if (!ctx) return;
+const chosenName = (choice === 'yes') ? ctx.canonicalName : ctx.numberedName;
+finalizeAddLiveNewMember(chosenName, ctx.isListener, ctx.inputEl);
+}
 function addLiveNewMember(zoneMode) {
 if (!checkAttendanceAllowedWithAlert()) return;
 const roleSel = document.getElementById('live-new-member-role');
@@ -6864,19 +6933,17 @@ const input = document.getElementById(zoneMode === 'listener' ? 'live-new-listen
 const rawName = (input ? input.value : '').trim();
 if (!rawName) return;
 const knownSet = getAllKnownServerMemberNamesLower();
-let finalName = rawName;
 if (knownSet.has(rawName.toLowerCase())) {
-const isYes = confirm(
-'Salvador 파티가 처음인가요? (서버에 "' + rawName + '" 이름이 이미 있습니다)\n' +
-'Is this your first time at Salvador\'s party? (Name "' + rawName + '" already exists on server)\n\n' +
-'• [확인 / Yes]: 기존 "' + rawName + '" 출석률 집계 및 등급 분류' + (isListener ? ' (리스너는 정규멤버 승급 불가)' : ' (Rising Star / Regular 자동 반영)') + '\n' +
-'• [취소 / No]: 신규 인원으로 이름 뒤에 번호 자동 부여 (예: ' + generateNumberedNewMemberName(rawName, knownSet) + ')'
-);
-if (!isYes) {
-finalName = generateNumberedNewMemberName(rawName, knownSet);
+const canonicalName = findCanonicalKnownMemberName(rawName);
+const numberedName = generateNumberedNewMemberName(rawName, knownSet);
+openDuplicateNameModal(rawName, canonicalName, numberedName, isListener, input);
+return;
 }
+finalizeAddLiveNewMember(rawName, isListener, input);
 }
-const lowerNm = finalName.toLowerCase();
+function finalizeAddLiveNewMember(finalName, isListener, input) {
+const lowerNm = String(finalName || '').trim().toLowerCase();
+if (!lowerNm) return;
 if (isListener) {
 liveListeners.add(lowerNm);
 } else {
@@ -6908,9 +6975,25 @@ if (curIdx >= 0) liveAttendees[curIdx].type = '고정멤버';
 renderLiveAttendanceUI();
 syncAttendanceToSheet('add', finalName, memberType);
 if (promoted.some(p => p.name.toLowerCase() === lowerNm) || (memberType === '고정멤버' && totalDays >= promoDays)) {
-alert('🎉 축하합니다! "' + finalName + '" 님이 출석 ' + promoDays + '회 이상을 달성하여 Regular(정기멤버)로 승급·고정되었습니다!\nCongratulations! "' + finalName + '" is now permanently a Regular Member!');
+showPrettyNoticeModal({
+theme: 'ok',
+icon: '🎉',
+titleKr: '정기멤버(Regular) 자동 승급 축하합니다!',
+titleEn: 'Promoted to Regular Member!',
+pillText: '👑 ' + finalName + ' · 누적 ' + totalDays + '회',
+bodyKr: '"' + finalName + '" 님이 스피커 출석 ' + promoDays + '회 이상을 달성하여 Regular(정기멤버)로 승급·고정되었습니다!',
+bodyEn: 'Congratulations! "' + finalName + '" reached ' + promoDays + '+ Speaker sessions and is now a Regular Member!'
+});
 } else if (memberType !== '고정멤버' && totalDays >= risingMin) {
-alert('✨ "' + finalName + '" 님은 누적 ' + totalDays + '회 출석으로 Rising Star로 분류되었습니다! (Rising Star: ' + totalDays + ' sessions)');
+showPrettyNoticeModal({
+theme: 'ok',
+icon: '✨',
+titleKr: 'Rising Star(라이징 스타) 분류 완료!',
+titleEn: 'Classified as Rising Star!',
+pillText: '✨ ' + finalName + ' · 누적 ' + totalDays + '회',
+bodyKr: '"' + finalName + '" 님은 누적 ' + totalDays + '회 출석으로 라이징 스타(Rising Star)로 분류되었습니다.',
+bodyEn: '"' + finalName + '" is classified as a Rising Star with ' + totalDays + ' Speaker sessions.'
+});
 }
 } else {
 renderLiveAttendanceUI();
@@ -7549,6 +7632,48 @@ let _karaokeClapTimer = null;
 let _karaokeClapTickInterval = null;
 let _karaokeClapActiveLine = '';
 let _karaokeClapPlayToken = 0;
+let _karaokeActiveLineNo = '';
+let _karaokeActiveSinger = '';
+let _karaokeLastLocalToggleAt = 0;
+function parseKaraokeStateRaw(rawVal) {
+  const s = String(rawVal || '').trim();
+  if (!s) return { lineNo: '', singer: '' };
+  try {
+    const obj = JSON.parse(s);
+    if (obj && typeof obj === 'object') {
+      return {
+        lineNo: String(obj.lineNo || '').trim(),
+        singer: String(obj.singer || '').trim()
+      };
+    }
+  } catch (_) {}
+  const m = s.match(/^(\d+)(?:\|(.*))?$/);
+  if (m) return { lineNo: m[1], singer: String(m[2] || '').trim() };
+  return { lineNo: '', singer: '' };
+}
+async function syncKaraokeStateToSheet(lineNo, singerLabel) {
+  if (liveAdminTestMode) return;
+  if (!LIVE_GSHEET_URL) return;
+  const ln = String(lineNo || '').trim();
+  const payloadNote = ln ? JSON.stringify({ lineNo: ln, singer: String(singerLabel || '').trim(), ts: Date.now() }) : '';
+  try {
+    await fetch(LIVE_GSHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'savePracticeNote',
+        songKey: LIVE_SONG_KEY || LIVE_SONG_ID,
+        lang: LIVE_SONG_LANG,
+        season: LIVE_SONG_SEASON,
+        songNo: LIVE_SONG_NO,
+        lineNo: '__KARAOKE__',
+        author: String(singerLabel || 'Speaker'),
+        note: payloadNote
+      })
+    });
+  } catch (_) {}
+}
 
 function getKaraokeAudioContext() {
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -7636,6 +7761,9 @@ function updateKaraokeClapControlsUI(lineNo, isPlaying, remainingSec) {
 }
 
 function stopKaraokeClap(btnOrLineNo) {
+  if (btnOrLineNo && btnOrLineNo.nodeType === 1 && !canUseAdminKaraokeClap()) {
+    return;
+  }
   _karaokeClapPlayToken++;
   if (_karaokeClapTimer) {
     clearTimeout(_karaokeClapTimer);
@@ -7678,6 +7806,19 @@ function stopKaraokeClap(btnOrLineNo) {
 }
 
 function playKaraokeClap(btn) {
+  if (!canUseAdminKaraokeClap()) {
+    stopKaraokeClap();
+    showPrettyNoticeModal({
+      theme: 'closed',
+      icon: '👑',
+      titleKr: '관리자 전용 박수 기능입니다',
+      titleEn: 'Admin-Only Applause Feature',
+      pillText: '👑 관리자 전용 (Admin Only)',
+      bodyKr: '박수·환호 사운드 버튼은 관리자(Salvador)만 볼 수 있고 사용할 수 있습니다.',
+      bodyEn: 'The applause sound button is visible and available to the Admin (Salvador) only.'
+    });
+    return;
+  }
   const lineNo = String((btn && btn.getAttribute('data-line-no')) || '');
   if (!lineNo) return;
   stopKaraokeClap();
@@ -7972,6 +8113,8 @@ function getKaraokeSingAccessState() {
 }
 
 function deactivateAllKaraokeRows() {
+  _karaokeActiveLineNo = '';
+  _karaokeActiveSinger = '';
   document.querySelectorAll('tr.lyric-tts-row.karaoke-mode-active').forEach(row => {
     const rNo = String(row.getAttribute('data-line-no') || '');
     row.classList.remove('karaoke-mode-active');
@@ -7987,13 +8130,13 @@ function renderMyRoleStatusBar(access) {
   const statusEl = document.getElementById('live-my-role-status');
   if (!statusEl) return;
   if (access.reason === 'admin_test') {
-    statusEl.innerHTML = '🧪 <strong style="color:#1d4ed8;">관리자 테스트 강제활성 (Admin Force Unlock)</strong> · 노래방 모드 자유 테스트 가능 (Test Active)';
+    statusEl.innerHTML = '🧪 <strong style="color:#1d4ed8;">관리자 테스트 강제활성 (Admin Force Unlock)</strong> · 노래방 모드 &amp; 박수 테스트 가능 (Test Active)';
   } else if (access.reason === 'party_before') {
     statusEl.innerHTML = '⏳ <strong style="color:#0369a1;">파티전 (Before Party)</strong> · <code>I wanna sing!</code>은 파티중 스피커·관리자만 활성 (Ongoing Only)';
   } else if (access.reason === 'party_closed') {
     statusEl.innerHTML = '🔒 <strong style="color:#9f1239;">파티종결 (Party Closed)</strong> · <code>I wanna sing!</code> 비활성화 (Disabled)';
   } else if (access.reason === 'admin_verified') {
-    statusEl.innerHTML = '👑 <strong style="color:#1d4ed8;">관리자 인증됨 (Admin Verified)</strong> · 추가 인증 없이 <code>I wanna sing!</code> 활성화 가능 ✓';
+    statusEl.innerHTML = '👑 <strong style="color:#1d4ed8;">관리자 인증됨 (Admin Verified)</strong> · 스피커가 노래방 모드를 켜면 해당 행에 박수 버튼이 자동 표시됩니다 ✓';
   } else if (access.reason === 'listener_blocked') {
     const who = liveMyIdentityName ? (' · ' + escLiveHtml(liveMyIdentityName)) : '';
     statusEl.innerHTML = '🎧 <strong style="color:#6b21a8;">리스너 (Listener' + who + ')</strong> · 보고 듣기 전용 (Watch &amp; Listen Only · Speakers &amp; Admin Only)';
@@ -8008,7 +8151,7 @@ function renderAllKaraokeSingButtons() {
   updateAdminVerifiedBadgeUI();
   const access = getKaraokeSingAccessState();
   renderMyRoleStatusBar(access);
-  if (access.disabled) {
+  if (!liveAdminTestMode && livePartyStatus !== 'ongoing') {
     deactivateAllKaraokeRows();
   }
   document.querySelectorAll('.lyric-sing-btn').forEach(btn => {
@@ -8022,6 +8165,8 @@ function renderAllKaraokeSingButtons() {
     btn.classList.toggle('sing-admin-test', access.reason === 'admin_test' && !isActive);
     if (isActive && !access.disabled) {
       btn.textContent = '🛑 노래방 모드 종료 (Exit Karaoke)';
+    } else if (isActive && access.disabled) {
+      btn.textContent = '🎤 노래방 진행중 (Singing Now)';
     } else if (access.reason === 'listener_blocked') {
       btn.textContent = '🔒 I wanna sing! (스피커 전용)';
     } else if (access.reason === 'party_before') {
@@ -8131,43 +8276,78 @@ function clearMyLiveIdentityFromModal() {
   setMyLiveIdentity('', '');
 }
 
+function setKaraokeStageDOMState(lineNo, singerLabel, opts) {
+  const o = opts || {};
+  const targetLine = String(lineNo || '').trim();
+  const prevLine = _karaokeActiveLineNo;
+  document.querySelectorAll('tr.lyric-tts-row.karaoke-mode-active').forEach(other => {
+    const otherNo = String(other.getAttribute('data-line-no') || '');
+    if (otherNo && otherNo !== targetLine) {
+      other.classList.remove('karaoke-mode-active');
+      if (_karaokeClapActiveLine === otherNo) stopKaraokeClap(otherNo);
+    }
+  });
+  if (targetLine) {
+    const row = document.querySelector('tr.lyric-tts-row[data-line-no="' + targetLine + '"]');
+    if (!row) {
+      _karaokeActiveLineNo = '';
+      _karaokeActiveSinger = '';
+      renderAllKaraokeSingButtons();
+      return;
+    }
+    row.classList.add('karaoke-mode-active');
+    const presenterName = String((livePresenters && livePresenters[targetLine]) || '').trim();
+    const stageSinger = String(singerLabel || '').trim() || presenterName || '';
+    _karaokeActiveLineNo = targetLine;
+    _karaokeActiveSinger = stageSinger;
+    const titleEl = row.querySelector('.karaoke-stage-title');
+    if (titleEl) {
+      titleEl.textContent = stageSinger
+        ? ('✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #' + targetLine + ' · ' + stageSinger + ') ✨')
+        : ('✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #' + targetLine + ' · Sing Along!) ✨');
+    }
+    updateKaraokeClapControlsUI(targetLine, _karaokeClapActiveLine === targetLine);
+    renderAllKaraokeSingButtons();
+    if (o.scroll && (o.forceScroll || prevLine !== targetLine)) {
+      try { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {}
+    }
+  } else {
+    if (prevLine && _karaokeClapActiveLine === prevLine) stopKaraokeClap(prevLine);
+    _karaokeActiveLineNo = '';
+    _karaokeActiveSinger = '';
+    renderAllKaraokeSingButtons();
+  }
+}
+
+function applySyncedKaraokeStateFromServer(stateObj) {
+  if (liveAdminTestMode) return;
+  if (Date.now() - _karaokeLastLocalToggleAt < 4500) return;
+  if (livePartyStatus !== 'ongoing') {
+    if (_karaokeActiveLineNo) deactivateAllKaraokeRows();
+    return;
+  }
+  const remoteLine = String((stateObj && stateObj.lineNo) || '').trim();
+  const remoteSinger = String((stateObj && stateObj.singer) || '').trim();
+  if (remoteLine !== _karaokeActiveLineNo || remoteSinger !== _karaokeActiveSinger) {
+    setKaraokeStageDOMState(remoteLine, remoteSinger, { scroll: Boolean(remoteLine && remoteLine !== _karaokeActiveLineNo) });
+  }
+}
+
 function applyKaraokeToggleForLine(lineNo) {
   const row = document.querySelector('tr.lyric-tts-row[data-line-no="' + lineNo + '"]');
   if (!row) return;
   const willActivate = !row.classList.contains('karaoke-mode-active');
-
-  document.querySelectorAll('tr.lyric-tts-row.karaoke-mode-active').forEach(other => {
-    const otherNo = String(other.getAttribute('data-line-no') || '');
-    if (otherNo && otherNo !== lineNo) {
-      other.classList.remove('karaoke-mode-active');
-      const otherBtn = other.querySelector('.lyric-sing-btn');
-      if (otherBtn) otherBtn.textContent = '🎤 I wanna sing!';
-      if (_karaokeClapActiveLine === otherNo) stopKaraokeClap(otherNo);
-    }
-  });
-
+  _karaokeLastLocalToggleAt = Date.now();
+  liveLastLocalEditAt = Date.now();
   if (willActivate) {
-    row.classList.add('karaoke-mode-active');
     const access = getKaraokeSingAccessState();
     const presenterName = String((livePresenters && livePresenters[lineNo]) || '').trim();
     const stageSinger = presenterName || access.singerLabel || '';
-    const titleEl = row.querySelector('.karaoke-stage-title');
-    if (titleEl) {
-      titleEl.textContent = stageSinger
-        ? ('✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #' + lineNo + ' · ' + stageSinger + ') ✨')
-        : ('✨ 🎤 KARAOKE STAGE · 노래방 모드 (Line #' + lineNo + ' · Sing Along!) ✨');
-    }
-    const singBtn = row.querySelector('.lyric-sing-btn');
-    if (singBtn) singBtn.textContent = '🛑 노래방 모드 종료 (Exit Karaoke)';
-    updateKaraokeClapControlsUI(lineNo, _karaokeClapActiveLine === lineNo);
-    try {
-      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } catch (_) {}
+    setKaraokeStageDOMState(lineNo, stageSinger, { scroll: true, forceScroll: true });
+    syncKaraokeStateToSheet(lineNo, stageSinger);
   } else {
-    row.classList.remove('karaoke-mode-active');
-    const singBtn = row.querySelector('.lyric-sing-btn');
-    if (singBtn) singBtn.textContent = '🎤 I wanna sing!';
-    if (_karaokeClapActiveLine === lineNo) stopKaraokeClap(lineNo);
+    setKaraokeStageDOMState('', '', { scroll: false });
+    syncKaraokeStateToSheet('', '');
   }
 }
 
@@ -8176,10 +8356,6 @@ function toggleKaraokeSingMode(btn) {
   if (!lineNo) return;
   const row = document.querySelector('tr.lyric-tts-row[data-line-no="' + lineNo + '"]');
   if (!row) return;
-  if (row.classList.contains('karaoke-mode-active')) {
-    applyKaraokeToggleForLine(lineNo);
-    return;
-  }
   const access = getKaraokeSingAccessState();
   if (access.reason === 'party_before' || access.reason === 'party_closed') {
     showPartyStateLockPrettyModal('🎤 I wanna sing! 노래방 모드', 'I wanna sing! Karaoke Mode');
@@ -8250,6 +8426,7 @@ livePresenters = Object.assign({}, livePresenters, parsedPres);
 }
 try { loadMyLiveIdentity(); } catch (_) {}
 try { applyViewModeClasses(); } catch (_) {}
+try { applyStudyToolsVisibility(); } catch (_) {}
 try { updateLivePromotionNoticeUI(); } catch (_) {}
 try { updateLevelCheckHeaderBadge(); } catch (_) {}
 try { renderLiveFixedMemberButtons(); } catch (_) {}

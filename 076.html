@@ -4,6 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>076.html</title>
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; }
@@ -23,6 +26,108 @@ button, select, input, a {
 touch-action: manipulation;
 }
 button { font-family: inherit; }
+body.html-simple-mode .sticky-reader-bar,
+body.html-simple-mode #song-share-link-top-bar,
+body.html-simple-mode #study-tools-main-bar,
+body.html-simple-mode #line-yt-cues-main-bar {
+display: none !important;
+}
+.simple-top-menu {
+position: sticky;
+top: 0;
+z-index: 60;
+background: rgba(15, 23, 42, 0.96);
+backdrop-filter: blur(8px);
+padding: 8px 10px;
+border-bottom: 1px solid #334155;
+box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+}
+.simple-top-grid {
+max-width: 860px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 6px;
+}
+@media (max-width: 520px) {
+.simple-top-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.simple-cat {
+background: #1e293b;
+border: 1px solid #475569;
+border-radius: 10px;
+color: #f8fafc;
+overflow: hidden;
+}
+.simple-cat[open] {
+grid-column: 1 / -1;
+background: #0f172a;
+border-color: #38bdf8;
+}
+.simple-cat > summary {
+list-style: none;
+cursor: pointer;
+padding: 7px 10px;
+font-size: 12px;
+font-weight: 800;
+text-align: center;
+color: #f8fafc;
+user-select: none;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 5px;
+}
+.simple-cat > summary::-webkit-details-marker { display: none; }
+.simple-cat[open] > summary {
+background: #1e293b;
+border-bottom: 1px solid #334155;
+color: #38bdf8;
+justify-content: space-between;
+padding: 8px 12px;
+}
+.simple-cat-body {
+padding: 10px 12px;
+font-size: 12px;
+color: #e2e8f0;
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+align-items: center;
+}
+.simple-pill-btn {
+background: #334155;
+color: #f8fafc;
+border: 1px solid #64748b;
+border-radius: 8px;
+padding: 5px 10px;
+font-size: 11.5px;
+font-weight: 700;
+cursor: pointer;
+}
+.simple-pill-btn.active {
+background: #2563eb;
+border-color: #60a5fa;
+color: #ffffff;
+}
+.simple-chk-lbl {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+background: #1e293b;
+border: 1px solid #475569;
+border-radius: 8px;
+padding: 5px 9px;
+font-size: 11.5px;
+font-weight: 700;
+color: #f1f5f9;
+cursor: pointer;
+}
+body.hide-lang-kr [data-lang="kr"] { display: none !important; }
+body.simple-hide-appx-vocab .simple-appx-vocab-el { display: none !important; }
+body.simple-hide-appx-grammar .simple-appx-grammar-el { display: none !important; }
+body.simple-hide-appx-sentences .simple-appx-sentences-el { display: none !important; }
+body.simple-hide-appx-attendance .simple-appx-attendance-el { display: none !important; }
 .sticky-reader-bar {
 position: sticky;
 top: 0;
@@ -726,6 +831,11 @@ body.hide-study-tools .tts-btn,
 body.hide-study-tools .study-tools-only {
   display: none !important;
 }
+/* Ver.1.59: Per-Line YouTube Cue Buttons Bulk Hide/Show (Separate from Personal Study Tools · Default: Hidden) */
+body.hide-line-yt-cues .line-yt-cue-wrap,
+body.hide-line-yt-cues .line-yt-cue-btn {
+  display: none !important;
+}
 #study-tools-main-bar {
   max-width: 1020px;
   margin: 10px auto 0 auto;
@@ -891,6 +1001,7 @@ body.mode-phone .song-share-link-bar { max-width: 100%; padding: 0 10px; }
 </style>
 </head>
 <body class="mode-phone os-android hide-study-tools">
+
 <div class="sticky-reader-bar no-print">
 <!-- Row 1: View Mode (Phone/Tablet/PC + Phone OS Android/iPhone) & Font Size (Bilingual KR/EN) -->
 <div class="bar-row">
@@ -969,9 +1080,16 @@ body.mode-phone .song-share-link-bar { max-width: 100%; padding: 0 10px; }
 깔끔한 파티 화면입니다. 혼자 듣기·발음 연습이 필요할 때 오른쪽 버튼을 눌러 개인학습 버튼을 켜세요. <span style="color:#64748b;">(Clean Party View · Tap button to show self-study audio controls)</span>
 </div>
 </div>
+<div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
 <button type="button" id="btn-study-tools-main" class="study-tools-toggle-btn" onclick="toggleStudyToolsVisibility()">
 🎧 개인학습 버튼 표시 (Show Study)
 </button>
+<div id="line-yt-cues-switch-box" style="display:inline-flex; align-items:center; gap:5px; padding:4px 8px; border-radius:999px; border:1.5px solid #fca5a5; background:#fff1f2; flex-wrap:wrap;">
+<span style="font-size:11.5px; font-weight:900; color:#881337;">🎬 행별 YT 재생버튼:</span>
+<button type="button" id="btn-line-yt-cues-on" onclick="toggleLineYtCuesVisibility(true)" style="padding:4px 11px; border-radius:999px; border:1.5px solid #dc2626; background:#dc2626; color:#ffffff; font-size:11.5px; font-weight:900; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">ON</button>
+<button type="button" id="btn-line-yt-cues-off" onclick="toggleLineYtCuesVisibility(false)" style="padding:4px 11px; border-radius:999px; border:1.5px solid #cbd5e1; background:#ffffff; color:#475569; font-size:11.5px; font-weight:900; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">OFF</button>
+</div>
+</div>
 </div>
 </div>
 <!-- Top Device-Specific TTS Engine Installation Guide -->
@@ -1656,6 +1774,21 @@ style="padding:4px 10px; border-radius:7px; border:1px solid #cbd5e1; background
 </button>
 </div>
 <span id="admin-test-mode-badge" style="font-size:10.5px; font-weight:800; color:#475569;">대기 중 · Idle (파티 잠금 강제해제 테스트 / Test Unlock)</span>
+</div>
+<!-- Ver.1.62: Admin Control for Per-Line YouTube Cue Button Enable / Lock -->
+<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:9px; padding:8px 10px; border-radius:8px; background:#fff1f2; border:1.5px solid #fda4af;">
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+<span style="font-size:11.5px; font-weight:900; color:#9f1239;">🎬 행별 YT 구간재생 버튼 기능:</span>
+<button type="button" id="btn-admin-yt-cue-unlock" onclick="setAdminLineYtCueLock(false)"
+style="padding:4px 10px; border-radius:7px; border:none; background:#16a34a; color:#ffffff; font-size:11px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+🔓 활성화 (Unlock)
+</button>
+<button type="button" id="btn-admin-yt-cue-lock" onclick="setAdminLineYtCueLock(true)"
+style="padding:4px 10px; border-radius:7px; border:1px solid #cbd5e1; background:#ffffff; color:#9f1239; font-size:11px; font-weight:800; cursor:pointer; -webkit-appearance:none; touch-action:manipulation;">
+🔒 잠금 (Lock)
+</button>
+</div>
+<span id="admin-yt-cue-lock-badge" style="font-size:10.5px; font-weight:800; color:#15803d;">🔓 현재: 활성화 (스피커·관리자 재생 가능)</span>
 </div>
 <!-- Daily Speaker PIN & Persistent Admin Auth Status -->
 <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:9px; padding:8px 10px; border-radius:8px; background:#fdf2f8; border:1.5px solid #f9a8d4;">
@@ -3754,7 +3887,7 @@ Attached directly to the end of a noun.
 
 
 <div class="appx-divider-dotted" style="margin-top:7px; padding-top:6px; border-top:1px dashed #c7d2fe; line-height:1.52;">
-<div style="font-weight:700; color:#0f172a; margin-top:0;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문1</span>나도 너를 좋아해.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="나도 너를 좋아해." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="나도 너를 좋아해." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">I like you too.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="I like you too." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="I like you too." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="font-weight:700; color:#0f172a; margin-top:5px;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문2</span>사과도 사고 포도도 샀어요.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="사과도 사고 포도도 샀어요." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="사과도 사고 포도도 샀어요." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">I bought apples and also bought grapes.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="I bought apples and also bought grapes." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="I bought apples and also bought grapes." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
+<div style="font-weight:700; color:#0f172a; margin-top:0;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문1</span>나도 너를 좋아해.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="나도 너를 좋아해." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="나도 너를 좋아해." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">I like you too.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="I like you too." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 번역 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="I like you too." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="font-weight:700; color:#0f172a; margin-top:5px;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문2</span>사과도 사고 포도도 샀어요.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="사과도 사고 포도도 샀어요." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="사과도 사고 포도도 샀어요." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">I bought apples and also bought grapes.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="I bought apples and also bought grapes." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 번역 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="I bought apples and also bought grapes." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
 </div>
 
 </td>
@@ -3780,7 +3913,7 @@ Attached to a noun to modify the noun that follows.
 
 
 <div class="appx-divider-dotted" style="margin-top:7px; padding-top:6px; border-top:1px dashed #c7d2fe; line-height:1.52;">
-<div style="font-weight:700; color:#0f172a; margin-top:0;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문1</span>천사 같은 아이가 웃고 있어요.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="천사 같은 아이가 웃고 있어요." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="천사 같은 아이가 웃고 있어요." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">A child like an angel is smiling.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="A child like an angel is smiling." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="A child like an angel is smiling." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="font-weight:700; color:#0f172a; margin-top:5px;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문2</span>그녀는 꿈 같은 시간을 보냈어요.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="그녀는 꿈 같은 시간을 보냈어요." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="그녀는 꿈 같은 시간을 보냈어요." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">She spent a time like a dream.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="She spent a time like a dream." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="She spent a time like a dream." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
+<div style="font-weight:700; color:#0f172a; margin-top:0;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문1</span>천사 같은 아이가 웃고 있어요.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="천사 같은 아이가 웃고 있어요." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="천사 같은 아이가 웃고 있어요." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">A child like an angel is smiling.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="A child like an angel is smiling." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 번역 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="A child like an angel is smiling." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="font-weight:700; color:#0f172a; margin-top:5px;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문2</span>그녀는 꿈 같은 시간을 보냈어요.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="그녀는 꿈 같은 시간을 보냈어요." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="그녀는 꿈 같은 시간을 보냈어요." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">She spent a time like a dream.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="She spent a time like a dream." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 번역 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="She spent a time like a dream." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
 </div>
 
 </td>
@@ -3806,7 +3939,7 @@ Attached to the stem of a verb or an adjective.
 
 
 <div class="appx-divider-dotted" style="margin-top:7px; padding-top:6px; border-top:1px dashed #c7d2fe; line-height:1.52;">
-<div style="font-weight:700; color:#0f172a; margin-top:0;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문1</span>어제 내가 말했잖아.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="어제 내가 말했잖아." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="어제 내가 말했잖아." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">I told you yesterday, you know.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="I told you yesterday, you know." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="I told you yesterday, you know." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="font-weight:700; color:#0f172a; margin-top:5px;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문2</span>우리 친구잖아.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="우리 친구잖아." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="우리 친구잖아." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">We are friends, aren't we?<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="We are friends, aren't we?" data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="We are friends, aren't we?" data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
+<div style="font-weight:700; color:#0f172a; margin-top:0;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문1</span>어제 내가 말했잖아.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="어제 내가 말했잖아." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="어제 내가 말했잖아." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">I told you yesterday, you know.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="I told you yesterday, you know." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 번역 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="I told you yesterday, you know." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="font-weight:700; color:#0f172a; margin-top:5px;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문2</span>우리 친구잖아.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="우리 친구잖아." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="우리 친구잖아." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">We are friends, aren't we?<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="We are friends, aren't we?" data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 번역 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="We are friends, aren't we?" data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
 </div>
 
 </td>
@@ -3832,7 +3965,7 @@ Use '-아도' if the stem vowel is 'ㅏ, ㅗ', otherwise use '-어도'.
 
 
 <div class="appx-divider-dotted" style="margin-top:7px; padding-top:6px; border-top:1px dashed #c7d2fe; line-height:1.52;">
-<div style="font-weight:700; color:#0f172a; margin-top:0;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문1</span>비가 와도 산책을 갈 거예요.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="비가 와도 산책을 갈 거예요." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="비가 와도 산책을 갈 거예요." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">I will go for a walk even if it rains.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="I will go for a walk even if it rains." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="I will go for a walk even if it rains." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="font-weight:700; color:#0f172a; margin-top:5px;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문2</span>피곤해도 숙제는 해야 해요.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="피곤해도 숙제는 해야 해요." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="피곤해도 숙제는 해야 해요." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">I have to do my homework even though I am tired.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="I have to do my homework even though I am tired." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="I have to do my homework even though I am tired." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
+<div style="font-weight:700; color:#0f172a; margin-top:0;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문1</span>비가 와도 산책을 갈 거예요.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="비가 와도 산책을 갈 거예요." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="비가 와도 산책을 갈 거예요." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">I will go for a walk even if it rains.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="I will go for a walk even if it rains." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 번역 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="I will go for a walk even if it rains." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="font-weight:700; color:#0f172a; margin-top:5px;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문2</span>피곤해도 숙제는 해야 해요.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="피곤해도 숙제는 해야 해요." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="피곤해도 숙제는 해야 해요." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">I have to do my homework even though I am tired.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="I have to do my homework even though I am tired." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 번역 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="I have to do my homework even though I am tired." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
 </div>
 
 </td>
@@ -3858,7 +3991,7 @@ Attached to nouns; use '이지' after a consonant and '지' after a vowel.
 
 
 <div class="appx-divider-dotted" style="margin-top:7px; padding-top:6px; border-top:1px dashed #c7d2fe; line-height:1.52;">
-<div style="font-weight:700; color:#0f172a; margin-top:0;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문1</span>이게 바로 행복이지.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="이게 바로 행복이지." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="이게 바로 행복이지." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">This is exactly what happiness is.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="This is exactly what happiness is." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="This is exactly what happiness is." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="font-weight:700; color:#0f172a; margin-top:5px;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문2</span>우리는 최고의 팀이지.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="우리는 최고의 팀이지." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="우리는 최고의 팀이지." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">We are the best team, right?<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="We are the best team, right?" data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="We are the best team, right?" data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
+<div style="font-weight:700; color:#0f172a; margin-top:0;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문1</span>이게 바로 행복이지.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="이게 바로 행복이지." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="이게 바로 행복이지." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">This is exactly what happiness is.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="This is exactly what happiness is." data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 번역 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="This is exactly what happiness is." data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="font-weight:700; color:#0f172a; margin-top:5px;"><span class="appx-badge" style="display:inline-block; font-size:0.74em; font-weight:800; color:#1e40af; background:#dbeafe; border:1px solid #bfdbfe; border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:baseline;">예문2</span>우리는 최고의 팀이지.<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="우리는 최고의 팀이지." data-tts-lang="ko-KR" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="우리는 최고의 팀이지." data-tts-lang="ko-KR" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div><div style="color:#475569; font-weight:500; margin-top:1px; padding-left:46px;">We are the best team, right?<span class="no-print tts-ctrl-group" style="display:inline-flex; flex-wrap:nowrap; align-items:center; gap:3px; margin-left:6px; vertical-align:middle; white-space:nowrap;"><button type="button" data-tts-text="We are the best team, right?" data-tts-lang="en-US" onclick="speakFromButton(this)" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#eef2ff; color:#1e40af; border:1px solid #c7d2fe; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="예문 번역 듣기 (재생/Play)">🔊▶</button><button type="button" data-tts-text="We are the best team, right?" data-tts-lang="en-US" onclick="toggleRepeatSpeakFromButton(this)" class="tts-btn tts-repeat-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:2px 6px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="반복 재생 (Repeat)">🔁</button><button type="button" onclick="stopAllSpeech()" class="tts-btn" style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:999px; padding:2px 5px; font-size:10.5px; line-height:1.2; font-weight:700; cursor:pointer;" title="정지 (Stop)">⏹</button></span></div>
 </div>
 
 </td>
@@ -4119,8 +4252,485 @@ function showAllDisplayLangs() {
 visibleLangs = { en: true, id: true, jp: true, es: true, fr: true, de: true };
 applyDisplayLangClasses();
 }
+const SIMPLE_HTML_MODE = false;
+const SIMPLE_BASE_LANG = "kr";
+function setSimpleLangVisible(code, isOn) {
+if (code === 'kr') {
+document.body.classList.toggle('hide-lang-kr', !isOn);
+} else if (['en', 'id', 'jp', 'es', 'fr', 'de'].includes(code)) {
+visibleLangs[code] = Boolean(isOn);
+applyDisplayLangClasses();
+}
+}
+function toggleSimpleAppendix(key, isOn) {
+document.body.classList.toggle('simple-hide-appx-' + key, !isOn);
+const cb = document.getElementById('simple-chk-appx-' + key);
+if (cb) cb.checked = Boolean(isOn);
+}
+function openSimpleAttendanceSection() {
+toggleSimpleAppendix('attendance', true);
+const det = document.getElementById('simple-cat-attendance');
+if (det) det.open = false;
+const target = document.querySelector('.simple-appx-attendance-el');
+if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function syncSimpleSettingsUI() {
+['phone', 'tablet', 'pc'].forEach(m => {
+const b = document.getElementById('simple-btn-view-' + m);
+if (b) b.classList.toggle('active', document.body.classList.contains('mode-' + m));
+});
+}
+function initSimpleHtmlMode() {
+if (!SIMPLE_HTML_MODE) return;
+// 1. Default languages: Base + English only
+visibleLangs = {
+en: true,
+id: SIMPLE_BASE_LANG === 'id',
+jp: SIMPLE_BASE_LANG === 'jp',
+es: false,
+fr: false,
+de: false
+};
+applyDisplayLangClasses();
+document.body.classList.toggle('hide-lang-kr', SIMPLE_BASE_LANG !== 'kr');
+// 2. Tag appendix headers & blocks so they stay hidden until checked in Settings
+function tagAppendixBlock(tableId, cls) {
+const el = document.getElementById(tableId);
+if (!el) return;
+el.classList.add(cls);
+let prev = el.previousElementSibling;
+let guard = 0;
+while (prev && guard < 4) {
+if (prev.classList && prev.classList.contains('doc-section-header')) {
+prev.classList.add(cls);
+break;
+}
+prev.classList.add(cls);
+prev = prev.previousElementSibling;
+guard++;
+}
+}
+tagAppendixBlock('part-vocab-table', 'simple-appx-vocab-el');
+tagAppendixBlock('part-grammar-table', 'simple-appx-grammar-el');
+tagAppendixBlock('part-sentences-table', 'simple-appx-sentences-el');
+const attWrap = document.getElementById('live-attendance-wrap') || document.getElementById('live-attendance-card');
+if (attWrap) {
+attWrap.classList.add('simple-appx-attendance-el');
+let prev = attWrap.previousElementSibling;
+let guard = 0;
+while (prev && guard < 4) {
+if (prev.classList && prev.classList.contains('doc-section-header')) {
+prev.classList.add('simple-appx-attendance-el');
+break;
+}
+prev.classList.add('simple-appx-attendance-el');
+prev = prev.previousElementSibling;
+guard++;
+}
+}
+// 3. English UI labels for buttons & section headers (preserving base-language lyrics)
+document.querySelectorAll('.line-yt-cue-btn').forEach(b => {
+b.textContent = b.textContent.replace(/재생/g, 'Play');
+});
+document.querySelectorAll('.line-yt-stop-btn').forEach(b => {
+b.textContent = '⏹ Stop';
+});
+document.querySelectorAll('.doc-section-header').forEach(h => {
+const txt = h.textContent || '';
+if (txt.includes('Summary')) h.textContent = '📖 Song Summary';
+else if (txt.includes('Lyrics')) h.textContent = '🎶 Line-by-Line Lyrics';
+else if (txt.includes('Appendix 1-2') || txt.includes('문법')) h.textContent = '📘 Appendix 1-2: Key Grammar & Examples';
+else if (txt.includes('Appendix 1') || txt.includes('핵심단어')) h.textContent = '📖 Appendix 1: Key Words & Expressions';
+else if (txt.includes('Appendix 2') || txt.includes('영작')) h.textContent = '✍️ Appendix 2: Words & Sentences';
+else if (txt.includes('Appendix 3') || txt.includes('출석')) h.textContent = '🏆 Appendix 3: Attendance & Rank';
+});
+// Keep only one top category open at a time for a tidy mobile view
+const cats = Array.from(document.querySelectorAll('#simple-top-accordion details.simple-cat'));
+cats.forEach(d => {
+d.addEventListener('toggle', function() {
+if (d.open) cats.forEach(o => { if (o !== d) o.open = false; });
+});
+});
+syncSimpleSettingsUI();
+if (SMART_HTML_MODE) initSmartCountryLocalization();
+}
+const SMART_HTML_MODE = false;
+const SMART_UI_DICT = {
+kr: {
+name: '한국어', intro: '📖 소개', settings: '⚙️ 설정', attendance: '📋 출석부', language: '🌐 언어설정',
+partyGuide: '📖 파티 가이드', levelCheck: '🎯 레벨 테스트', copyLink: '📋 공유 링크 복사',
+introHint: 'Smart 모드: 접속 국가에 맞춰 메뉴와 설명이 자동 번역됩니다. (가사·Summary·부록 원문 유지)',
+viewLbl: '화면:', phone: '📱 휴대폰', tablet: '📟 태블릿', pc: '🖥️ PC', fontLbl: '글자:',
+toolsLbl: '도구:', studyTools: '🎧 듣기/TTS 도구', ytCue: '🎬 행별 YT 재생',
+appxLbl: '부록 (기본 숨김):', appxVocab: '📖 부록 1: 핵심단어', appxGrammar: '📘 부록 1-2: 핵심문법',
+appxSent: '✍️ 부록 2: 영작문장', appxAtt: '🏆 부록 3: 출석부',
+showAtt: '✅ 출석부 열기 및 이동', hideAtt: '🙈 출석부 숨기기',
+langHint: 'Summary 및 가사 번역부에 표시할 언어를 선택하세요:',
+play: '재생', stop: '⏹ 중지',
+secSummary: '📖 곡 줄거리 (Summary)', secLyrics: '🎶 행별 가사 및 번역',
+secVocab: '📖 부록 1: 핵심단어 및 표현', secGrammar: '📘 부록 1-2: 핵심 문법 및 예문',
+secSent: '✍️ 부록 2: 선택 단어 및 영작', secAtt: '🏆 부록 3: 출석부 및 순위'
+},
+en: {
+name: 'English', intro: '📖 Intro', settings: '⚙️ Settings', attendance: '📋 Attendance', language: '🌐 Language',
+partyGuide: '📖 Party Guide', levelCheck: '🎯 Level Check', copyLink: '📋 Copy Share Link',
+introHint: 'Smart Mode: Menus & descriptions automatically adapt to your country.',
+viewLbl: 'View:', phone: '📱 Phone', tablet: '📟 Tablet', pc: '🖥️ PC', fontLbl: 'Font:',
+toolsLbl: 'Tools:', studyTools: '🎧 Audio / TTS Tools', ytCue: '🎬 Per-Line YT Cue',
+appxLbl: 'Appendixes (Hidden by default):', appxVocab: '📖 Appendix 1: Key Words', appxGrammar: '📘 Appendix 1-2: Grammar',
+appxSent: '✍️ Appendix 2: Sentences', appxAtt: '🏆 Appendix 3: Attendance',
+showAtt: '✅ Show & Go to Attendance', hideAtt: '🙈 Hide Attendance',
+langHint: 'Select languages to show in Summary & Lyrics:',
+play: 'Play', stop: '⏹ Stop',
+secSummary: '📖 Song Summary', secLyrics: '🎶 Line-by-Line Lyrics',
+secVocab: '📖 Appendix 1: Key Words & Expressions', secGrammar: '📘 Appendix 1-2: Key Grammar & Examples',
+secSent: '✍️ Appendix 2: Words & Sentences', secAtt: '🏆 Appendix 3: Attendance & Rank'
+},
+id: {
+name: 'Bahasa Indonesia', intro: '📖 Pengantar', settings: '⚙️ Pengaturan', attendance: '📋 Absensi', language: '🌐 Bahasa',
+partyGuide: '📖 Panduan Pesta', levelCheck: '🎯 Cek Level', copyLink: '📋 Salin Tautan',
+introHint: 'Mode Smart: Menu & keterangan otomatis menyesuaikan negara Anda.',
+viewLbl: 'Tampilan:', phone: '📱 Ponsel', tablet: '📟 Tablet', pc: '🖥️ PC', fontLbl: 'Huruf:',
+toolsLbl: 'Alat:', studyTools: '🎧 Alat Audio / TTS', ytCue: '🎬 Putar YT per Baris',
+appxLbl: 'Lampiran (Tersembunyi):', appxVocab: '📖 Lampiran 1: Kosakata', appxGrammar: '📘 Lampiran 1-2: Tata Bahasa',
+appxSent: '✍️ Lampiran 2: Kalimat', appxAtt: '🏆 Lampiran 3: Absensi',
+showAtt: '✅ Buka & Ke Absensi', hideAtt: '🙈 Sembunyikan Absensi',
+langHint: 'Pilih bahasa untuk Ringkasan & Terjemahan Lirik:',
+play: 'Putar', stop: '⏹ Berhenti',
+secSummary: '📖 Ringkasan Lagu', secLyrics: '🎶 Lirik & Terjemahan',
+secVocab: '📖 Lampiran 1: Kata & Ungkapan Kunci', secGrammar: '📘 Lampiran 1-2: Tata Bahasa',
+secSent: '✍️ Lampiran 2: Kata & Kalimat', secAtt: '🏆 Lampiran 3: Absensi & Peringkat'
+},
+jp: {
+name: '日本語', intro: '📖 紹介', settings: '⚙️ 設定', attendance: '📋 出席簿', language: '🌐 言語設定',
+partyGuide: '📖 パーティー案内', levelCheck: '🎯 レベル確認', copyLink: '📋 共有リンクコピー',
+introHint: 'Smartモード：アクセス国に合わせてメニューと説明を自動表示します。',
+viewLbl: '表示:', phone: '📱 スマホ', tablet: '📟 タブレット', pc: '🖥️ PC', fontLbl: '文字:',
+toolsLbl: 'ツール:', studyTools: '🎧 音声/TTSツール', ytCue: '🎬 行別YT再生',
+appxLbl: '付録（初期非表示）:', appxVocab: '📖 付録1：重要単語', appxGrammar: '📘 付録1-2：重要文法',
+appxSent: '✍️ 付録2：英作文', appxAtt: '🏆 付録3：出席簿',
+showAtt: '✅ 出席簿を表示・移動', hideAtt: '🙈 出席簿を隠す',
+langHint: 'あらすじ・歌詞翻訳に表示する言語を選択してください:',
+play: '再生', stop: '⏹ 停止',
+secSummary: '📖 曲のあらすじ (Summary)', secLyrics: '🎶 行別歌詞・翻訳',
+secVocab: '📖 付録1：重要単語と表現', secGrammar: '📘 付録1-2：重要文法と例文',
+secSent: '✍️ 付録2：選択単語と例文', secAtt: '🏆 付録3：出席簿とランキング'
+},
+es: {
+name: 'Español', intro: '📖 Introducción', settings: '⚙️ Ajustes', attendance: '📋 Asistencia', language: '🌐 Idioma',
+partyGuide: '📖 Guía de la Fiesta', levelCheck: '🎯 Nivel', copyLink: '📋 Copiar Enlace',
+introHint: 'Modo Smart: Los menús y descripciones se adaptan automáticamente a tu país.',
+viewLbl: 'Vista:', phone: '📱 Móvil', tablet: '📟 Tableta', pc: '🖥️ PC', fontLbl: 'Texto:',
+toolsLbl: 'Herramientas:', studyTools: '🎧 Audio / TTS', ytCue: '🎬 YT por Línea',
+appxLbl: 'Apéndices (Ocultos):', appxVocab: '📖 Apéndice 1: Vocabulario', appxGrammar: '📘 Apéndice 1-2: Gramática',
+appxSent: '✍️ Apéndice 2: Oraciones', appxAtt: '🏆 Apéndice 3: Asistencia',
+showAtt: '✅ Ver e Ir a Asistencia', hideAtt: '🙈 Ocultar Asistencia',
+langHint: 'Selecciona idiomas para Resumen y Traducción de Letra:',
+play: 'Reproducir', stop: '⏹ Detener',
+secSummary: '📖 Resumen de la Canción', secLyrics: '🎶 Letra y Traducción',
+secVocab: '📖 Apéndice 1: Palabras Clave', secGrammar: '📘 Apéndice 1-2: Gramática Clave',
+secSent: '✍️ Apéndice 2: Palabras y Oraciones', secAtt: '🏆 Apéndice 3: Asistencia y Ranking'
+},
+fr: {
+name: 'Français', intro: '📖 Intro', settings: '⚙️ Paramètres', attendance: '📋 Présence', language: '🌐 Langue',
+partyGuide: '📖 Guide de la Fête', levelCheck: '🎯 Niveau', copyLink: '📋 Copier le Lien',
+introHint: 'Mode Smart : Les menus et descriptions s’adaptent automatiquement à votre pays.',
+viewLbl: 'Vue :', phone: '📱 Mobile', tablet: '📟 Tablette', pc: '🖥️ PC', fontLbl: 'Texte :',
+toolsLbl: 'Outils :', studyTools: '🎧 Audio / TTS', ytCue: '🎬 YT par Ligne',
+appxLbl: 'Annexes (Masquées) :', appxVocab: '📖 Annexe 1 : Mots-clés', appxGrammar: '📘 Annexe 1-2 : Grammaire',
+appxSent: '✍️ Annexe 2 : Phrases', appxAtt: '🏆 Annexe 3 : Présence',
+showAtt: '✅ Afficher la Présence', hideAtt: '🙈 Masquer la Présence',
+langHint: 'Choisissez les langues pour le Résumé et les Paroles :',
+play: 'Lire', stop: '⏹ Arrêter',
+secSummary: '📖 Résumé de la Chanson', secLyrics: '🎶 Paroles et Traduction',
+secVocab: '📖 Annexe 1 : Mots et Expressions', secGrammar: '📘 Annexe 1-2 : Grammaire Clé',
+secSent: '✍️ Annexe 2 : Mots et Phrases', secAtt: '🏆 Annexe 3 : Présence et Classement'
+},
+de: {
+name: 'Deutsch', intro: '📖 Info', settings: '⚙️ Einstellungen', attendance: '📋 Anwesenheit', language: '🌐 Sprache',
+partyGuide: '📖 Party-Guide', levelCheck: '🎯 Level-Check', copyLink: '📋 Link kopieren',
+introHint: 'Smart-Modus: Menüs und Beschreibungen passen sich automatisch Ihrem Land an.',
+viewLbl: 'Ansicht:', phone: '📱 Handy', tablet: '📟 Tablet', pc: '🖥️ PC', fontLbl: 'Schrift:',
+toolsLbl: 'Tools:', studyTools: '🎧 Audio / TTS', ytCue: '🎬 YT pro Zeile',
+appxLbl: 'Anhänge (Ausgeblendet):', appxVocab: '📖 Anhang 1: Vokabeln', appxGrammar: '📘 Anhang 1-2: Grammatik',
+appxSent: '✍️ Anhang 2: Sätze', appxAtt: '🏆 Anhang 3: Anwesenheit',
+showAtt: '✅ Anwesenheit anzeigen', hideAtt: '🙈 Ausblenden',
+langHint: 'Sprachen für Zusammenfassung & Liedtext auswählen:',
+play: 'Abspielen', stop: '⏹ Stopp',
+secSummary: '📖 Lied-Zusammenfassung', secLyrics: '🎶 Liedtext & Übersetzung',
+secVocab: '📖 Anhang 1: Schlüsselwörter', secGrammar: '📘 Anhang 1-2: Grammatik',
+secSent: '✍️ Anhang 2: Wörter & Sätze', secAtt: '🏆 Anhang 3: Anwesenheit & Rang'
+}
+};
+function mapCountryToClosestLang(cc) {
+const c = String(cc || '').trim().toUpperCase();
+if (['KR','KP'].includes(c)) return 'kr';
+if (['JP'].includes(c)) return 'jp';
+if (['ID','MY','BN','TL'].includes(c)) return 'id';
+if (['ES','MX','AR','CO','CL','PE','VE','EC','GT','CU','BO','DO','HN','PY','SV','NI','CR','PA','UY','PR','GQ','PT','BR','IT','RO'].includes(c)) return 'es';
+if (['FR','BE','LU','MC','SN','CI','CM','CD','CG','ML','BF','NE','TD','MG','HT','MA','DZ','TN','LB'].includes(c)) return 'fr';
+if (['DE','AT','CH','LI','NL','DK','NO','SE','PL','CZ','SK','HU'].includes(c)) return 'de';
+return 'en';
+}
+function mapBrowserLocaleToClosestLang() {
+const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']).map(x => String(x || '').toLowerCase());
+for (const l of langs) {
+if (l.startsWith('ko')) return { lang: 'kr', cc: 'KR' };
+if (l.startsWith('ja')) return { lang: 'jp', cc: 'JP' };
+if (l.startsWith('id') || l.startsWith('ms')) return { lang: 'id', cc: 'ID' };
+if (l.startsWith('es') || l.startsWith('pt') || l.startsWith('it') || l.startsWith('ro')) return { lang: 'es', cc: l.slice(0,2).toUpperCase() };
+if (l.startsWith('fr')) return { lang: 'fr', cc: 'FR' };
+if (l.startsWith('de') || l.startsWith('nl') || l.startsWith('da') || l.startsWith('sv') || l.startsWith('no')) return { lang: 'de', cc: 'DE' };
+if (l.startsWith('en')) return { lang: 'en', cc: 'EN' };
+}
+return { lang: 'en', cc: 'INTL' };
+}
+function applySmartUiLanguage(langCode, detectedCc) {
+const t = SMART_UI_DICT[langCode] || SMART_UI_DICT.en;
+const q = sel => document.querySelector(sel);
+if (q('#simple-cat-intro > summary')) q('#simple-cat-intro > summary').textContent = t.intro;
+if (q('#simple-cat-settings > summary')) q('#simple-cat-settings > summary').textContent = t.settings;
+if (q('#simple-cat-attendance > summary')) q('#simple-cat-attendance > summary').textContent = t.attendance;
+if (q('#simple-cat-lang > summary')) q('#simple-cat-lang > summary').textContent = t.language;
+const introBtns = document.querySelectorAll('#simple-cat-intro .simple-pill-btn');
+if (introBtns[0]) introBtns[0].textContent = t.partyGuide;
+if (introBtns[1]) introBtns[1].textContent = t.levelCheck;
+if (introBtns[2]) introBtns[2].textContent = t.copyLink;
+const introSpan = q('#simple-cat-intro .simple-cat-body > span');
+if (introSpan) introSpan.textContent = '🌍 [' + (detectedCc || langCode.toUpperCase()) + ' → ' + t.name + '] ' + t.introHint;
+if (q('#simple-btn-view-phone')) q('#simple-btn-view-phone').textContent = t.phone;
+if (q('#simple-btn-view-tablet')) q('#simple-btn-view-tablet').textContent = t.tablet;
+if (q('#simple-btn-view-pc')) q('#simple-btn-view-pc').textContent = t.pc;
+const attBtns = document.querySelectorAll('#simple-cat-attendance .simple-pill-btn');
+if (attBtns[0]) attBtns[0].textContent = t.showAtt;
+if (attBtns[1]) attBtns[1].textContent = t.hideAtt;
+const langSpan = q('#simple-cat-lang .simple-cat-body > span');
+if (langSpan) langSpan.textContent = t.langHint;
+const chkLabels = [
+['#simple-chk-study', t.studyTools], ['#simple-chk-ytcue', t.ytCue],
+['#simple-chk-appx-vocab', t.appxVocab], ['#simple-chk-appx-grammar', t.appxGrammar],
+['#simple-chk-appx-sentences', t.appxSent], ['#simple-chk-appx-attendance', t.appxAtt]
+];
+chkLabels.forEach(([id, txt]) => {
+const inp = q(id);
+if (inp && inp.parentElement) {
+while (inp.nextSibling) inp.parentElement.removeChild(inp.nextSibling);
+inp.parentElement.appendChild(document.createTextNode(' ' + txt));
+}
+});
+document.querySelectorAll('.line-yt-cue-btn').forEach(b => {
+b.textContent = b.textContent.replace(/(재생|Play|Putar|Reproducir|Lire|Abspielen)/g, t.play);
+});
+document.querySelectorAll('.line-yt-stop-btn').forEach(b => { b.textContent = t.stop; });
+document.querySelectorAll('.doc-section-header').forEach(h => {
+const txt = h.textContent || '';
+if (txt.includes('Summary') || txt.includes('줄거리') || txt.includes('Ringkasan') || txt.includes('あらすじ') || txt.includes('Resumen') || txt.includes('Résumé') || txt.includes('Zusammenfassung')) h.textContent = t.secSummary;
+else if (txt.includes('Lyrics') || txt.includes('가사') || txt.includes('Lirik') || txt.includes('歌詞') || txt.includes('Letra') || txt.includes('Paroles') || txt.includes('Liedtext')) h.textContent = t.secLyrics;
+else if (txt.includes('1-2')) h.textContent = t.secGrammar;
+else if (txt.includes('1:') || txt.includes('1：')) h.textContent = t.secVocab;
+else if (txt.includes('2:') || txt.includes('2：')) h.textContent = t.secSent;
+else if (txt.includes('3:') || txt.includes('3：')) h.textContent = t.secAtt;
+});
+}
+function initSmartCountryLocalization() {
+const fallback = mapBrowserLocaleToClosestLang();
+applySmartUiLanguage(fallback.lang, fallback.cc);
+try {
+fetch('https://www.cloudflare.com/cdn-cgi/trace', { cache: 'no-store' })
+.then(r => r.ok ? r.text() : '')
+.then(txt => {
+const m = txt.match(/loc=([A-Z]{2})/);
+if (m && m[1]) {
+const cc = m[1];
+const mapped = mapCountryToClosestLang(cc);
+applySmartUiLanguage(mapped, cc);
+}
+})
+.catch(() => {});
+} catch (_) {}
+}
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', initSimpleHtmlMode);
+} else {
+setTimeout(initSimpleHtmlMode, 0);
+}
 // Ver.1.54: Personal Study Tools (TTS playback & controls) Bulk Toggle — Default: Hidden (false)
 let showStudyTools = false;
+let showLineYtCues = true;
+let liveLineYtCueLocked = (function() {
+try { return localStorage.getItem('salvador_line_yt_cue_locked_' + LIVE_SONG_NO) === '1'; } catch (_) { return false; }
+})();
+function isCurrentDeviceSpeakerOrAdminForLineYt() {
+if (typeof isAdminAuthenticatedDevice === 'function' && isAdminAuthenticatedDevice()) return { ok: true, role: 'admin' };
+if (typeof isAdminPanelOpen === 'function' && isAdminPanelOpen()) return { ok: true, role: 'admin' };
+if (typeof liveAdminTestMode !== 'undefined' && liveAdminTestMode) return { ok: true, role: 'admin' };
+if (document.body && document.body.classList.contains('live-admin-verified')) return { ok: true, role: 'admin' };
+const myRole = (typeof liveMyIdentityRole !== 'undefined') ? String(liveMyIdentityRole || '').trim().toLowerCase() : '';
+const myName = (typeof liveMyIdentityName !== 'undefined') ? String(liveMyIdentityName || '').trim() : '';
+if (myRole === 'listener' || (myName && typeof isListenerZoneMember === 'function' && isListenerZoneMember(myName))) {
+return { ok: false, reason: 'listener' };
+}
+if (myRole === 'speaker' && myName) {
+if (typeof getCheckedInSpeakerNamesForSing === 'function') {
+const speakers = getCheckedInSpeakerNamesForSing();
+const myLower = myName.toLowerCase();
+if (speakers.some(s => String(s || '').trim().toLowerCase() === myLower)) {
+return { ok: true, role: 'speaker' };
+}
+} else {
+return { ok: true, role: 'speaker' };
+}
+}
+return { ok: false, reason: 'unverified' };
+}
+function applyLineYtCueLockUI() {
+const badge = document.getElementById('admin-yt-cue-lock-badge');
+const uBtn = document.getElementById('btn-admin-yt-cue-unlock');
+const lBtn = document.getElementById('btn-admin-yt-cue-lock');
+if (badge) {
+badge.textContent = liveLineYtCueLocked ? '🔒 현재: 잠금됨 (관리자만 재생 가능)' : '🔓 현재: 활성화 (스피커·관리자 재생 가능)';
+badge.style.color = liveLineYtCueLocked ? '#be123c' : '#15803d';
+}
+if (uBtn) {
+uBtn.style.background = liveLineYtCueLocked ? '#ffffff' : '#16a34a';
+uBtn.style.color = liveLineYtCueLocked ? '#15803d' : '#ffffff';
+}
+if (lBtn) {
+lBtn.style.background = liveLineYtCueLocked ? '#e11d48' : '#ffffff';
+lBtn.style.color = liveLineYtCueLocked ? '#ffffff' : '#9f1239';
+}
+document.querySelectorAll('.line-yt-cue-btn').forEach(b => {
+b.style.opacity = liveLineYtCueLocked ? '0.55' : '1';
+b.style.background = liveLineYtCueLocked ? '#64748b' : '#dc2626';
+});
+}
+function setAdminLineYtCueLock(locked) {
+liveLineYtCueLocked = Boolean(locked);
+try { localStorage.setItem('salvador_line_yt_cue_locked_' + LIVE_SONG_NO, liveLineYtCueLocked ? '1' : '0'); } catch (_) {}
+applyLineYtCueLockUI();
+}
+function applyLineYtCuesVisibility() {
+document.body.classList.toggle('hide-line-yt-cues', !showLineYtCues);
+const onBtn = document.getElementById('btn-line-yt-cues-on');
+const offBtn = document.getElementById('btn-line-yt-cues-off');
+const box = document.getElementById('line-yt-cues-switch-box');
+if (onBtn) {
+onBtn.style.background = showLineYtCues ? '#dc2626' : '#ffffff';
+onBtn.style.color = showLineYtCues ? '#ffffff' : '#475569';
+onBtn.style.borderColor = showLineYtCues ? '#dc2626' : '#cbd5e1';
+}
+if (offBtn) {
+offBtn.style.background = showLineYtCues ? '#ffffff' : '#334155';
+offBtn.style.color = showLineYtCues ? '#475569' : '#ffffff';
+offBtn.style.borderColor = showLineYtCues ? '#cbd5e1' : '#334155';
+}
+if (box) {
+box.style.background = showLineYtCues ? '#fff1f2' : '#f1f5f9';
+box.style.borderColor = showLineYtCues ? '#fca5a5' : '#cbd5e1';
+}
+applyLineYtCueLockUI();
+}
+function toggleLineYtCuesVisibility(forceVal) {
+showLineYtCues = (typeof forceVal === 'boolean') ? forceVal : !showLineYtCues;
+applyLineYtCuesVisibility();
+}
+function playLineYoutubeAt(btn, sec, lineNo) {
+const perm = isCurrentDeviceSpeakerOrAdminForLineYt();
+const isAdmin = perm.ok && perm.role === 'admin';
+if (liveLineYtCueLocked && !isAdmin) {
+if (typeof showPrettyNoticeModal === 'function') {
+showPrettyNoticeModal({
+icon: '🔒',
+title: '행별 YT 구간재생 잠금 (Locked by Admin)',
+body: '현재 관리자가 행별 YouTube 구간재생 기능을 잠금 설정했습니다.\n맨 상단의 [▶ 학습곡 YouTube 듣기]는 누구나 자유롭게 재생할 수 있습니다.',
+sub: 'Per-line YouTube playback is currently locked by Admin. Top YouTube links remain available for everyone.'
+});
+} else {
+alert('🔒 현재 관리자가 행별 YouTube 구간재생 기능을 잠금 설정했습니다.\n(Per-line YouTube playback is currently locked by Admin.)');
+}
+return;
+}
+if (!perm.ok) {
+if (perm.reason === 'listener') {
+if (typeof showPrettyNoticeModal === 'function') {
+showPrettyNoticeModal({
+icon: '🎤',
+title: '스피커 전용 기능 (Speakers Only)',
+body: '행별 YouTube 구간재생은 출석한 스피커(및 관리자)만 재생할 수 있습니다.\n맨 상단의 [▶ 학습곡 YouTube 듣기] 버튼은 누구나 자유롭게 재생 가능합니다.',
+sub: 'Per-line YouTube playback is for Speakers & Admin only. Top YouTube links are open to everyone.'
+});
+} else {
+alert('🎤 행별 YouTube 구간재생은 스피커(및 관리자)만 재생할 수 있습니다.\n맨 상단 YouTube 링크는 모두 재생 가능합니다.');
+}
+return;
+}
+if (typeof showSpeakerPinRequiredModal === 'function') {
+showSpeakerPinRequiredModal('line_yt', lineNo, 'unverified');
+} else {
+alert('🎤 행별 YouTube 구간재생은 출석 체크(또는 PIN 인증)된 스피커만 사용할 수 있습니다.\n맨 상단 YouTube 링크는 누구나 재생 가능합니다.');
+}
+return;
+}
+const s = parseInt(sec, 10) || 0;
+const panel = document.getElementById('yt-overseas-bypass-panel');
+const wrap = document.getElementById('yt-bypass-frame-wrap');
+const titleEl = document.getElementById('yt-bypass-title');
+const vid = extractYouTubeId(LIVE_YT_MAIN_URL);
+if (!vid || !panel || !wrap) {
+if (LIVE_YT_MAIN_URL) {
+const sep = LIVE_YT_MAIN_URL.includes('?') ? '&' : '?';
+window.open(LIVE_YT_MAIN_URL + sep + 't=' + s, '_blank', 'noopener');
+}
+return;
+}
+if (typeof _ensureLiveYtAutoBypassListener === 'function') _ensureLiveYtAutoBypassListener();
+if (typeof _liveYtEmbedState !== 'undefined') {
+_liveYtEmbedState = { vid: vid, isOrig: false, isStandard: true, autoBypassed: false };
+}
+const _prevScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+const _prevPanelH = panel.offsetHeight || 0;
+const _timeLbl = Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+if (titleEl) titleEl.textContent = '▶ 행별 YouTube 구간 재생 (Line #' + lineNo + ' · ' + _timeLbl + ')';
+const existingIframe = document.getElementById('yt-bypass-iframe');
+if (existingIframe && existingIframe.getAttribute('data-yt-vid') === vid && existingIframe.contentWindow) {
+panel.style.display = 'block';
+const _deltaH = (panel.offsetHeight || 0) - _prevPanelH;
+if (_deltaH > 0 && _prevScrollY > 80) {
+window.scrollTo({ top: _prevScrollY + _deltaH, behavior: 'auto' });
+}
+try {
+existingIframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [s, true] }), '*');
+existingIframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
+} catch (_) {}
+return;
+}
+wrap.innerHTML = '<iframe id="yt-bypass-iframe" data-yt-vid="' + vid + '" src="https://www.youtube.com/embed/' + vid + '?start=' + s + '&autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>';
+panel.style.display = 'block';
+const _deltaH = (panel.offsetHeight || 0) - _prevPanelH;
+if (_deltaH > 0 && _prevScrollY > 80) {
+window.scrollTo({ top: _prevScrollY + _deltaH, behavior: 'auto' });
+}
+}
+function stopLineYoutubePlayback() {
+const existingIframe = document.getElementById('yt-bypass-iframe');
+const titleEl = document.getElementById('yt-bypass-title');
+if (existingIframe && existingIframe.contentWindow) {
+try {
+existingIframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+} catch (_) {}
+if (titleEl) titleEl.textContent = '⏹ 일시정지됨 (Paused · 다음 행 클릭 시 즉시 재생)';
+return;
+}
+const panel = document.getElementById('yt-overseas-bypass-panel');
+const wrap = document.getElementById('yt-bypass-frame-wrap');
+const _prevScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+const _prevPanelH = (panel && panel.offsetHeight) ? panel.offsetHeight : 0;
+if (wrap) wrap.innerHTML = '';
+if (panel) panel.style.display = 'none';
+if (_prevPanelH > 0 && _prevScrollY > _prevPanelH) {
+window.scrollTo({ top: Math.max(0, _prevScrollY - _prevPanelH), behavior: 'auto' });
+}
+}
 function applyStudyToolsVisibility() {
 const isOn = Boolean(showStudyTools);
 document.body.classList.toggle('hide-study-tools', !isOn);
@@ -4157,6 +4767,7 @@ barBtn.textContent = isOn ? '🎧 개인학습 ON (숨기기)' : '🎧 개인학
 function toggleStudyToolsVisibility(forceVal) {
 showStudyTools = (typeof forceVal === 'boolean') ? forceVal : !showStudyTools;
 applyStudyToolsVisibility();
+applyLineYtCuesVisibility();
 }
 function applyViewModeClasses() {
 document.body.classList.remove('mode-phone', 'mode-pc', 'mode-tablet', 'os-android', 'os-iphone', 'os-ios', 'os-windows', 'os-mac', 'os-other');
@@ -4992,8 +5603,8 @@ const LIVE_MEMBERS_META = [{"name":"Dinda","type":"regular","firstDate":"2025-08
 let liveRankPeriod = "ALL";
 let liveRankShowAll = false;
 const LIVE_SONG_TITLE = "당신이 좋아";
-const LIVE_ADMIN_PW_SALT = "sal_076_lhxktlwu";
-const LIVE_ADMIN_PW_HASH = "9046c999fd1ded64ab88ae7eefa923b1d27227de6a47450a054e40bd82f85b36";
+const LIVE_ADMIN_PW_SALT = "sal_076_gj8sbtbr";
+const LIVE_ADMIN_PW_HASH = "7057d7ee4dc1259e1907d7ccac6a1dd68746894448b5667af9faaf02dea71606";
 const LIVE_ADMIN_GLOBAL_SALT = "salvador_global_admin_v1";
 const LIVE_ADMIN_GLOBAL_HASH = "0b0431afde66db0fcf2487d21788ce98a43d6ca9573adb958d772c4ec5dca54f";
 const LIVE_ADMIN_AUTH_STORAGE_KEY = 'salvador_admin_verified_hash_v1';
@@ -5549,7 +6160,36 @@ navigator.clipboard.writeText(text).then(showDone).catch(fallbackCopy);
 fallbackCopy();
 }
 }
+let _liveYtEmbedState = { vid: "", isOrig: false, isStandard: false, autoBypassed: false };
+let _liveYtMsgBound = false;
+function _ensureLiveYtAutoBypassListener() {
+if (_liveYtMsgBound) return;
+_liveYtMsgBound = true;
+window.addEventListener("message", function (ev) {
+if (!ev || !ev.origin || !/youtube(-nocookie)?.com$/i.test(ev.origin)) return;
+let data = ev.data;
+if (typeof data === "string") {
+try { data = JSON.parse(data); } catch (_) { return; }
+}
+if (!data || data.event !== "onError") return;
+if (_liveYtEmbedState.isStandard && !_liveYtEmbedState.autoBypassed && _liveYtEmbedState.vid) {
+_liveYtEmbedState.autoBypassed = true;
+_liveYtEmbedState.isStandard = false;
+const wrap = document.getElementById("yt-bypass-frame-wrap");
+const titleEl = document.getElementById("yt-bypass-title");
+if (titleEl) {
+titleEl.textContent = _liveYtEmbedState.isOrig
+? "🌐 원곡 자동 우회 재생 적용됨 (Auto Bypass)"
+: "🌐 학습곡 자동 우회 재생 적용됨 (Auto Region-Bypass)";
+}
+if (wrap) {
+wrap.innerHTML = '<iframe id="yt-bypass-iframe" src="https://www.youtube-nocookie.com/embed/' + _liveYtEmbedState.vid + '?rel=0&modestbranding=1&playsinline=1&autoplay=1&enablejsapi=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>';
+}
+}
+});
+}
 function toggleOverseasYtBypass(kind) {
+_ensureLiveYtAutoBypassListener();
 const panel = document.getElementById("yt-overseas-bypass-panel");
 const wrap = document.getElementById("yt-bypass-frame-wrap");
 const titleEl = document.getElementById("yt-bypass-title");
@@ -5558,6 +6198,7 @@ if (!panel || !wrap) return;
 if (!kind && panel.style.display === "block") {
 panel.style.display = "none";
 wrap.innerHTML = "";
+_liveYtEmbedState = { vid: "", isOrig: false, isStandard: false, autoBypassed: false };
 return;
 }
 const isOrig = (kind === "orig" || kind === "orig_std");
@@ -5565,9 +6206,10 @@ const isStandardEmbed = (kind === "main_std" || kind === "orig_std");
 const targetUrl = (isOrig && LIVE_YT_ORIG_URL) ? LIVE_YT_ORIG_URL : LIVE_YT_MAIN_URL;
 const vid = extractYouTubeId(targetUrl);
 _ytBypassCurrentQuery = (isOrig ? (LIVE_YT_ORIG_QUERY || LIVE_YT_MAIN_QUERY) : (LIVE_YT_MAIN_QUERY || LIVE_YT_ORIG_QUERY));
+_liveYtEmbedState = { vid: vid || "", isOrig: isOrig, isStandard: isStandardEmbed, autoBypassed: false };
 if (titleEl) {
 if (isStandardEmbed) {
-titleEl.textContent = isOrig ? "🎼 원곡 화면내 재생 (Original · In-Page)" : "▶ 학습곡 화면내 재생 (Study Song · In-Page)";
+titleEl.textContent = isOrig ? "🎼 원곡 화면내 재생 (실패 시 자동 우회)" : "▶ 학습곡 화면내 재생 (실패 시 자동 우회)";
 } else {
 titleEl.textContent = isOrig ? "🌐 원곡 우회 재생 (Original Bypass)" : "🌐 해외 우회 재생 (Region-Bypass)";
 }
@@ -5575,7 +6217,21 @@ titleEl.textContent = isOrig ? "🌐 원곡 우회 재생 (Original Bypass)" : "
 if (searchEl) searchEl.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(_ytBypassCurrentQuery);
 if (vid) {
 const host = isStandardEmbed ? "https://www.youtube.com/embed/" : "https://www.youtube-nocookie.com/embed/";
-wrap.innerHTML = '<iframe id="yt-bypass-iframe" src="' + host + vid + '?rel=0&modestbranding=1&playsinline=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>';
+wrap.innerHTML = '<iframe id="yt-bypass-iframe" src="' + host + vid + '?rel=0&modestbranding=1&playsinline=1&enablejsapi=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>';
+const ifr = document.getElementById("yt-bypass-iframe");
+if (ifr && isStandardEmbed) {
+ifr.addEventListener("load", function () {
+try {
+ifr.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
+ifr.contentWindow.postMessage(JSON.stringify({ event: "command", func: "addEventListener", args: ["onError"] }), "*");
+} catch (_) {}
+});
+ifr.addEventListener("error", function () {
+if (_liveYtEmbedState.isStandard && !_liveYtEmbedState.autoBypassed) {
+toggleOverseasYtBypass(isOrig ? "orig" : "main");
+}
+});
+}
 } else {
 wrap.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#e2e8f0;font-size:12.5px;">영상 ID를 인식하지 못했습니다. 위 [🔍 제목 검색 (Search Title)]를 눌러 시청하세요.</div>';
 }
@@ -8483,7 +9139,8 @@ livePresenters = Object.assign({}, livePresenters, parsedPres);
 }
 try { loadMyLiveIdentity(); } catch (_) {}
 try { applyViewModeClasses(); } catch (_) {}
-try { applyStudyToolsVisibility(); } catch (_) {}
+try { applyStudyToolsVisibility();
+applyLineYtCuesVisibility(); } catch (_) {}
 try { updateLivePromotionNoticeUI(); } catch (_) {}
 try { updateLevelCheckHeaderBadge(); } catch (_) {}
 try { renderLiveFixedMemberButtons(); } catch (_) {}

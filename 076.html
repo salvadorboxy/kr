@@ -5931,8 +5931,8 @@ const LIVE_MEMBERS_META = [{"name":"Dinda","type":"regular","firstDate":"2025-08
 let liveRankPeriod = "ALL";
 let liveRankShowAll = false;
 const LIVE_SONG_TITLE = "당신이 좋아";
-const LIVE_ADMIN_PW_SALT = "sal_076_1b16n6vt";
-const LIVE_ADMIN_PW_HASH = "24aec73049e0f8483da57ba9750ba3e32f0afc32aff26dc74111dd7854d668c1";
+const LIVE_ADMIN_PW_SALT = "sal_076_a99tplj7";
+const LIVE_ADMIN_PW_HASH = "3968a0af87de18909bbe906bc6c56a52b6928a0f8677ff328da092ae22e6d061";
 const LIVE_ADMIN_GLOBAL_SALT = "salvador_global_admin_v1";
 const LIVE_ADMIN_GLOBAL_HASH = "0b0431afde66db0fcf2487d21788ce98a43d6ca9573adb958d772c4ec5dca54f";
 const LIVE_ADMIN_AUTH_STORAGE_KEY = 'salvador_admin_verified_hash_v1';
@@ -7446,9 +7446,13 @@ const validDate = normalizeLiveDateYYYYMMDD(h.date);
 const cleanAtt = Array.isArray(h.attendees)
 ? Array.from(new Set(h.attendees.map(n => String(n || '').trim()).filter(Boolean)))
 : [];
+const cleanList = Array.isArray(h.listenerAttendees)
+? Array.from(new Set(h.listenerAttendees.map(n => String(n || '').trim()).filter(Boolean)))
+: [];
 if (map[sk]) {
 if (validDate) map[sk].date = validDate;
 if (cleanAtt.length > 0) map[sk].attendees = cleanAtt;
+if (cleanList.length > 0) map[sk].listenerAttendees = cleanList;
 if (h.songKey) map[sk].songKey = h.songKey;
 } else {
 map[sk] = {
@@ -7457,7 +7461,8 @@ season: hSeason,
 songNo: hNo,
 songKey: h.songKey || '',
 date: validDate,
-attendees: cleanAtt
+attendees: cleanAtt,
+listenerAttendees: cleanList
 };
 }
 });
@@ -7474,16 +7479,17 @@ const refDate = normalizeLiveDateYYYYMMDD(liveSongDate);
 const curAttNames = liveAttendees.map(a => String((a && a.name) || '').trim()).filter(Boolean);
 const curOrd = (LIVE_SONG_SEASON - 1) * LIVE_SONGS_PER_SEASON + (parseInt(String(LIVE_SONG_NO || '0').replace(/\D/g, ''), 10) || 0);
 let foundCur = false;
+const curListenerArr = Array.from(liveListeners);
 const sessions = liveAttHistory.map(s => {
 const isSameCur = (s.id === LIVE_SONG_ID) || (getLiveSongOrdinal(s) === curOrd);
 if (isSameCur) {
 foundCur = true;
-return { id: s.id || LIVE_SONG_ID, season: LIVE_SONG_SEASON, songNo: LIVE_SONG_NO, date: refDate, attendees: curAttNames };
+return { id: s.id || LIVE_SONG_ID, season: LIVE_SONG_SEASON, songNo: LIVE_SONG_NO, date: refDate, attendees: curAttNames, listenerAttendees: curListenerArr };
 }
 return s;
 });
 if (!foundCur) {
-sessions.push({ id: LIVE_SONG_ID, season: LIVE_SONG_SEASON, songNo: LIVE_SONG_NO, date: refDate, attendees: curAttNames });
+sessions.push({ id: LIVE_SONG_ID, season: LIVE_SONG_SEASON, songNo: LIVE_SONG_NO, date: refDate, attendees: curAttNames, listenerAttendees: curListenerArr });
 }
 const hasStartNoPlus = LIVE_ATT_START_NO <= 1 ? false : sessions.some(s => getLiveSongOrdinal(s) >= LIVE_ATT_START_NO);
 const effStartNo = hasStartNoPlus ? LIVE_ATT_START_NO : 1;
@@ -7524,7 +7530,12 @@ const isSessionListenerRecord = (s, nm) => {
 const lang = String(LIVE_SONG_LANG || 'KR').toUpperCase();
 const noNum = parseInt(String((s && s.songNo) || '0').replace(/\D/g, ''), 10) || 0;
 const low = String(nm || '').trim().toLowerCase();
-return lang === 'KR' && noNum === 75 && KR_075_LISTENER_ZONE_NAMES.has(low);
+if (!low) return false;
+if (Array.isArray(s && s.listenerAttendees) && s.listenerAttendees.some(x => String(x || '').trim().toLowerCase() === low)) return true;
+const isCurSess = (s && s.id === LIVE_SONG_ID) || (getLiveSongOrdinal(s) === curOrd);
+if (isCurSess && isListenerZoneMember(nm)) return true;
+if (lang === 'KR' && noNum === 75 && KR_075_LISTENER_ZONE_NAMES.has(low)) return true;
+return false;
 };
 LIVE_MEMBERS_META.forEach(m => {
 if (m && m.name && m.name.trim().toLowerCase() !== LIVE_HOST_LOWER) {
@@ -7548,6 +7559,16 @@ speakerCountMap[nm] = (speakerCountMap[nm] || 0) + 1;
 hasSpeakerHistorySet.add(nm.toLowerCase());
 }
 });
+});
+Object.keys(listenerCountMap).forEach(nm => {
+if ((listenerCountMap[nm] || 0) === 0 && (speakerCountMap[nm] || 0) > 0) {
+delete listenerCountMap[nm];
+}
+});
+Object.keys(speakerCountMap).forEach(nm => {
+if ((speakerCountMap[nm] || 0) === 0 && (listenerCountMap[nm] || 0) > 0) {
+delete speakerCountMap[nm];
+}
 });
 const buildRankedList = (countObj, zoneName) => {
 const arr = Object.keys(countObj).map(name => {

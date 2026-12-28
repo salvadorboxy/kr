@@ -14,7 +14,10 @@ html, body {
 margin: 0;
 padding: 0;
 max-width: 100%;
-overflow-x: hidden;
+overflow-x: clip;
+overflow-y: auto;
+-webkit-overflow-scrolling: touch;
+touch-action: manipulation;
 background: #f1f5f9;
 font-family: 'Plus Jakarta Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 color: #1e293b;
@@ -36,11 +39,11 @@ display: none !important;
 position: sticky;
 top: 0;
 z-index: 60;
-background: rgba(15, 23, 42, 0.96);
-backdrop-filter: blur(8px);
+background: #0f172a;
 padding: 8px 10px;
 border-bottom: 1px solid #334155;
 box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+touch-action: manipulation;
 }
 .simple-top-grid {
 max-width: 860px;
@@ -188,7 +191,8 @@ font-size: 15px;
 line-height: 1.6;
 word-break: break-word;
 overflow-wrap: anywhere;
-overflow-x: hidden;
+overflow-x: clip;
+touch-action: manipulation;
 transition: max-width 0.2s ease;
 }
 body.mode-pc #reader-content {
@@ -6011,8 +6015,8 @@ const LIVE_MEMBERS_META = [{"name":"Dinda","type":"regular","firstDate":"2025-08
 let liveRankPeriod = "ALL";
 let liveRankShowAll = false;
 const LIVE_SONG_TITLE = "당신이 좋아";
-const LIVE_ADMIN_PW_SALT = "sal_076_8ikvxjp8";
-const LIVE_ADMIN_PW_HASH = "61c9809822018e2d696f4926308be84c1504de46a6aa7a94c8e8ee579227cb13";
+const LIVE_ADMIN_PW_SALT = "sal_076_s0aaqc0f";
+const LIVE_ADMIN_PW_HASH = "e1be7d754173cfff6b7ce94c0683d943da2e705f641e0f58840ec829cd6ec9d4";
 const LIVE_ADMIN_GLOBAL_SALT = "salvador_global_admin_v1";
 const LIVE_ADMIN_GLOBAL_HASH = "0b0431afde66db0fcf2487d21788ce98a43d6ca9573adb958d772c4ec5dca54f";
 const LIVE_ADMIN_AUTH_STORAGE_KEY = 'salvador_admin_verified_hash_v1';
@@ -6063,6 +6067,7 @@ const LIVE_ATT_START_NO = 73;
 const LIVE_ATT_EXCLUDE_ZERO = true;
 let liveFixedMembers = ["Edwina","Sharon","Dinda","Sherson","Yunizar","Dee"];
 let LIVE_FIXED_SET = new Set(liveFixedMembers);
+const LIVE_EXPORT_GENERATED_AT = 1798463720805;
 let liveSongDate = "2026-12-27";
 let livePartyStatus = "closed";
 let liveAttendanceClosed = false;
@@ -7218,8 +7223,11 @@ return;
 }
 livePartyStatus = newStatus;
 liveSongDate = newDate;
+safeSetLocal('salvador_party_status_' + LIVE_SONG_KEY, livePartyStatus);
 safeSetLocal('salvador_party_status_' + LIVE_SONG_NO, livePartyStatus);
+safeSetLocal('salvador_study_date_' + LIVE_SONG_KEY, liveSongDate);
 safeSetLocal('salvador_study_date_' + LIVE_SONG_NO, liveSongDate);
+safeSetLocal('salvador_meta_ts_' + LIVE_SONG_KEY, String(Date.now()));
 renderPartyStatusUI();
 renderLiveAttendanceUI();
 await postAdminMetaToSheet('학습일·상태 시트 저장 ✓ (Saved)');
@@ -7889,7 +7897,9 @@ safeSetLocal('salvador_study_date_' + LIVE_SONG_NO, liveSongDate);
 }
 if (data.meta.partyStatus === 'before' || data.meta.partyStatus === 'ongoing' || data.meta.partyStatus === 'closed') {
 livePartyStatus = data.meta.partyStatus;
+safeSetLocal('salvador_party_status_' + LIVE_SONG_KEY, livePartyStatus);
 safeSetLocal('salvador_party_status_' + LIVE_SONG_NO, livePartyStatus);
+safeSetLocal('salvador_meta_ts_' + LIVE_SONG_KEY, String(Date.now()));
 }
 if (typeof data.meta.attendanceClosed === 'boolean') {
 liveAttendanceClosed = data.meta.attendanceClosed;
@@ -9590,19 +9600,42 @@ mergeSheetHistoryIntoLive(parsedHist, false);
 }
 } catch (e) {}
 }
-const savedStatus = safeGetLocal('salvador_party_status_' + LIVE_SONG_NO) || safeGetLocal('salvador_party_status_' + LIVE_SONG_KEY);
+// Mobile touch & modal safety unlock on startup
+try {
+document.documentElement.style.overflowY = 'auto';
+document.documentElement.style.pointerEvents = 'auto';
+document.body.style.overflowY = 'auto';
+document.body.style.pointerEvents = 'auto';
+['party-guide-modal', 'level-check-modal', 'live-dup-name-modal', 'live-pretty-notice-modal', 'karaoke-speaker-verify-modal'].forEach(function(mid) {
+var mel = document.getElementById(mid);
+if (mel) mel.style.display = 'none';
+});
+} catch (_) {}
+// Only trust cached localStorage partyStatus/date if saved AFTER this HTML was generated
+const savedMetaTs = parseInt(safeGetLocal('salvador_meta_ts_' + LIVE_SONG_KEY) || '0', 10) || 0;
+if (savedMetaTs > LIVE_EXPORT_GENERATED_AT) {
+const savedStatus = safeGetLocal('salvador_party_status_' + LIVE_SONG_KEY) || safeGetLocal('salvador_party_status_' + LIVE_SONG_NO);
 if (savedStatus === 'before' || savedStatus === 'ongoing' || savedStatus === 'closed') {
 livePartyStatus = savedStatus;
 }
-const savedDate = safeGetLocal('salvador_study_date_' + LIVE_SONG_NO);
+const savedDate = safeGetLocal('salvador_study_date_' + LIVE_SONG_KEY) || safeGetLocal('salvador_study_date_' + LIVE_SONG_NO);
 if (savedDate && /^\d{4}-\d{2}-\d{2}$/.test(savedDate)) {
 liveSongDate = savedDate;
 }
-const savedAttClosed = safeGetLocal('salvador_att_closed_' + LIVE_SONG_NO);
+const savedAttClosed = safeGetLocal('salvador_att_closed_' + LIVE_SONG_KEY) || safeGetLocal('salvador_att_closed_' + LIVE_SONG_NO);
 if (savedAttClosed === '1' || savedAttClosed === 'true') {
 liveAttendanceClosed = true;
 } else if (savedAttClosed === '0' || savedAttClosed === 'false') {
 liveAttendanceClosed = false;
+}
+} else {
+// Sync freshly exported status/date into localStorage so stale cache never resurfaces
+safeSetLocal('salvador_party_status_' + LIVE_SONG_KEY, livePartyStatus);
+safeSetLocal('salvador_party_status_' + LIVE_SONG_NO, livePartyStatus);
+if (liveSongDate) {
+safeSetLocal('salvador_study_date_' + LIVE_SONG_KEY, liveSongDate);
+safeSetLocal('salvador_study_date_' + LIVE_SONG_NO, liveSongDate);
+}
 }
 const savedAttRaw = safeGetLocal('salvador_att_' + LIVE_SONG_NO);
 if (savedAttRaw) {
